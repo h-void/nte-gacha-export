@@ -1,0 +1,10 @@
+[package]
+name = "nte-ocr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+nte-core = { path = "../nte-core" }
+serde.workspace = true
+thiserror.workspace = true

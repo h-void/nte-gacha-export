@@ -1,0 +1,792 @@
+{
+  "banners": {
+    "ForkLottery_AnHunQu": "Спецвыпуск «Ноктюрн»",
+    "ForkLottery_Canhong": "Спецвыпуск «Зачарование»",
+    "ForkLottery_Exe": "Спецвыпуск «Шифрование»",
+    "ForkLottery_HeiYu": "Спецвыпуск «Гнездовое перо»",
+    "ForkLottery_Kaesi": "Спецвыпуск «Погоня»",
+    "ForkLottery_LingKe": "Спецвыпуск «Симфония»",
+    "ForkLottery_MingYin": "Спецвыпуск «Небосвод»",
+    "ForkLottery_Nanali": "Спецвыпуск «Тигр»",
+    "ForkLottery_Xun": "Спецвыпуск «Сияющая луна»",
+    "ForkLottery_YeErMu": "Спецвыпуск «Эхо»",
+    "ForkLottery_Yiluoyi": "Спецвыпуск «Врата грёз»",
+    "ForkLottery_Zhenhong": "Спецвыпуск «Решимость»",
+    "Lottery_Kachimingcheng_ahq": "Угасающие грёзы",
+    "Lottery_Kachimingcheng_canhong": "Соблазнительные тени",
+    "Lottery_Kachimingcheng_changzhu": "Странные встречи",
+    "Lottery_Kachimingcheng_exe": "Офлайн-уравнения",
+    "Lottery_Kachimingcheng_kaesi": "Забытый путь",
+    "Lottery_Kachimingcheng_lingke": "На волне всех каналов!",
+    "Lottery_Kachimingcheng_mingyin": "Ослепительная звезда",
+    "Lottery_Kachimingcheng_nanali": "Ити-дайме",
+    "Lottery_Kachimingcheng_xun": "Пьяный стиль Мисти",
+    "Lottery_Kachimingcheng_yeermu": "Мечты андроида",
+    "Lottery_Kachimingcheng_yiluoyi": "Путь к спасению",
+    "MangHe_005": "Впереди открытые дороги",
+    "MangHe_bsj2": "Рождённый для гонок"
+  },
+  "items": {
+    "1003": {
+      "name": "Сакири",
+      "prefixed_name": "Персонаж·Сакири"
+    },
+    "1004": {
+      "name": "Лакримоза",
+      "prefixed_name": "Персонаж·Лакримоза"
+    },
+    "1008": {
+      "name": "Ския",
+      "prefixed_name": "Персонаж·Ския"
+    },
+    "1010": {
+      "name": "Наналли",
+      "prefixed_name": "Персонаж·Наналли"
+    },
+    "1019": {
+      "name": "Минт",
+      "prefixed_name": "Персонаж·Минт"
+    },
+    "1020": {
+      "name": "Ханиэль",
+      "prefixed_name": "Персонаж·Ханиэль"
+    },
+    "1021": {
+      "name": "Эдгар",
+      "prefixed_name": "Персонаж·Эдгар"
+    },
+    "1023": {
+      "name": "Байканг",
+      "prefixed_name": "Персонаж·Байканг"
+    },
+    "1025": {
+      "name": "Хатор",
+      "prefixed_name": "Персонаж·Хатор"
+    },
+    "1033": {
+      "name": "Адлер",
+      "prefixed_name": "Персонаж·Адлер"
+    },
+    "1036": {
+      "name": "Занку",
+      "prefixed_name": "Персонаж·Занку"
+    },
+    "1039": {
+      "name": "Фадия",
+      "prefixed_name": "Персонаж·Фадия"
+    },
+    "1042": {
+      "name": "Блэкбёрд",
+      "prefixed_name": "Персонаж·Блэкбёрд"
+    },
+    "1046": {
+      "name": "Ноль",
+      "prefixed_name": "Персонаж·Ноль"
+    },
+    "1051": {
+      "name": "Ноль",
+      "prefixed_name": "Персонаж·Ноль"
+    },
+    "1052": {
+      "name": "Хотори",
+      "prefixed_name": "Персонаж·Хотори"
+    },
+    "1054": {
+      "name": "Даффодил",
+      "prefixed_name": "Персонаж·Даффодил"
+    },
+    "1055": {
+      "name": "Цзююань",
+      "prefixed_name": "Персонаж·Цзююань"
+    },
+    "1056": {
+      "name": "Лакримоза",
+      "prefixed_name": "Персонаж·Лакримоза"
+    },
+    "1057": {
+      "name": "Аканэ Рин",
+      "prefixed_name": "Персонаж·Аканэ Рин"
+    },
+    "1070": {
+      "name": "Аурелия",
+      "prefixed_name": "Персонаж·Аурелия"
+    },
+    "1071": {
+      "name": "Хаос",
+      "prefixed_name": "Персонаж·Хаос"
+    },
+    "1072": {
+      "name": "Линко",
+      "prefixed_name": "Персонаж·Линко"
+    },
+    "1073": {
+      "name": "Чиз",
+      "prefixed_name": "Персонаж·Чиз"
+    },
+    "1074": {
+      "name": "Экзе",
+      "prefixed_name": "Персонаж·Экзе"
+    },
+    "1075": {
+      "name": "Ирой",
+      "prefixed_name": "Персонаж·Ирой"
+    },
+    "1076": {
+      "name": "Шинку",
+      "prefixed_name": "Персонаж·Шинку"
+    },
+    "1090": {
+      "name": "Элимс",
+      "prefixed_name": "Персонаж·Элимс"
+    },
+    "1091": {
+      "name": "Лакримоза",
+      "prefixed_name": "Персонаж·Лакримоза"
+    },
+    "BigWorldFurniture_FortuneStall_001": {
+      "name": "Переносной дом предсказаний",
+      "prefixed_name": "Предмет·Переносной дом предсказаний"
+    },
+    "BussinessCard_MangHe_005": {
+      "name": "Открытая дорога",
+      "prefixed_name": "Предмет·Открытая дорога"
+    },
+    "BussinessCard_MangHe_bsj": {
+      "name": "Придорожная тень",
+      "prefixed_name": "Предмет·Придорожная тень"
+    },
+    "BussinessCard_MangHe_bsj2": {
+      "name": "Заряженный рёв",
+      "prefixed_name": "Предмет·Заряженный рёв"
+    },
+    "CharacterUpMaterial_lv3": {
+      "name": "Руководство элитного охотника",
+      "prefixed_name": "Предмет·Руководство элитного охотника"
+    },
+    "CityAbility_UpMaterial": {
+      "name": "Семя без снов",
+      "prefixed_name": "Предмет·Семя без снов"
+    },
+    "CumLotteryCoin_01": {
+      "name": "Монета удачи",
+      "prefixed_name": "Предмет·Монета удачи"
+    },
+    "DiceNormal": {
+      "name": "Шулерский кубик",
+      "prefixed_name": "Предмет·Шулерский кубик"
+    },
+    "Dice_ticket_01": {
+      "name": "Фрагмент искривления",
+      "prefixed_name": "Предмет·Фрагмент искривления"
+    },
+    "Dice_ticket_02": {
+      "name": "Потерянный фрагмент",
+      "prefixed_name": "Предмет·Потерянный фрагмент"
+    },
+    "Dicelimite": {
+      "name": "Твердый кубик",
+      "prefixed_name": "Предмет·Твердый кубик"
+    },
+    "Fashion_1051_rpg_level3_Base": {
+      "name": "Дни славы",
+      "prefixed_name": "Предмет·Дни славы"
+    },
+    "Fashion_1051_rpg_level3_Dye1": {
+      "name": "Дни славы (Храброе сердце)",
+      "prefixed_name": "Предмет·Дни славы (Храброе сердце)"
+    },
+    "Fashion_1051_rpg_level3_Dye2": {
+      "name": "Дни славы (Звездопад)",
+      "prefixed_name": "Предмет·Дни славы (Звездопад)"
+    },
+    "Fashion_1075_rpg_level2_Base": {
+      "name": "Архимаг",
+      "prefixed_name": "Предмет·Архимаг"
+    },
+    "Fashion_Glide_1004": {
+      "name": "Томатный дуэт",
+      "prefixed_name": "Костюм·Томатный дуэт"
+    },
+    "Fashion_Glide_1010": {
+      "name": "Младший босс младшего босса",
+      "prefixed_name": "Костюм·Младший босс младшего босса"
+    },
+    "Fashion_Glide_1036": {
+      "name": "Алая лента",
+      "prefixed_name": "Костюм·Алая лента"
+    },
+    "Fashion_Glide_1042": {
+      "name": "Предвестник",
+      "prefixed_name": "Костюм·Предвестник"
+    },
+    "Fashion_Glide_1052": {
+      "name": "Орхидеевый бриз",
+      "prefixed_name": "Костюм·Орхидеевый бриз"
+    },
+    "Fashion_Glide_1057": {
+      "name": "День по течению",
+      "prefixed_name": "Костюм·День по течению"
+    },
+    "Fashion_Glide_1071": {
+      "name": "Небесный всадник",
+      "prefixed_name": "Костюм·Небесный всадник"
+    },
+    "Fashion_Glide_1072": {
+      "name": "Суперпризрак",
+      "prefixed_name": "Костюм·Суперпризрак"
+    },
+    "Fashion_Glide_1074": {
+      "name": "Рука Y",
+      "prefixed_name": "Костюм·Рука Y"
+    },
+    "Fashion_Glide_1075": {
+      "name": "Овцелёт",
+      "prefixed_name": "Костюм·Овцелёт"
+    },
+    "Fashion_Glide_1076": {
+      "name": "Пасмурный навес",
+      "prefixed_name": "Костюм·Пасмурный навес"
+    },
+    "Fashion_Glide_1090": {
+      "name": "Буй радости",
+      "prefixed_name": "Костюм·Буй радости"
+    },
+    "Fashion_character_1004_01": {
+      "name": "Позолоченная рапсодия",
+      "prefixed_name": "Костюм·Позолоченная рапсодия"
+    },
+    "Fashion_character_1010": {
+      "name": "Удар Феникса",
+      "prefixed_name": "Костюм·Удар Феникса"
+    },
+    "Fashion_character_1010_swimsuit": {
+      "name": "Солнечный прибой",
+      "prefixed_name": "Костюм·Солнечный прибой"
+    },
+    "Fashion_character_1019_swimsuit": {
+      "name": "Солёные компэйто",
+      "prefixed_name": "Костюм·Солёные компэйто"
+    },
+    "Fashion_character_1036_03": {
+      "name": "Осенняя виньетка",
+      "prefixed_name": "Костюм·Осенняя виньетка"
+    },
+    "Fashion_character_1042_02": {
+      "name": "Красное и чёрное",
+      "prefixed_name": "Костюм·Красное и чёрное"
+    },
+    "Fashion_character_1051_07": {
+      "name": "Идеальный дуэт",
+      "prefixed_name": "Костюм·Идеальный дуэт"
+    },
+    "Fashion_character_1051_swimsuit": {
+      "name": "Безоблачное лето",
+      "prefixed_name": "Костюм·Безоблачное лето"
+    },
+    "Fashion_character_1052_01": {
+      "name": "Бесценная орхидея",
+      "prefixed_name": "Костюм·Бесценная орхидея"
+    },
+    "Fashion_character_1057_03": {
+      "name": "Блистательный кумир",
+      "prefixed_name": "Костюм·Блистательный кумир"
+    },
+    "Fashion_character_1071_01": {
+      "name": "Чистое небо",
+      "prefixed_name": "Костюм·Чистое небо"
+    },
+    "Fashion_character_1072_01": {
+      "name": "Сёрфинг среди звёзд",
+      "prefixed_name": "Костюм·Сёрфинг среди звёзд"
+    },
+    "Fashion_character_1074_01": {
+      "name": "Синий снег",
+      "prefixed_name": "Костюм·Синий снег"
+    },
+    "Fashion_character_1076_01": {
+      "name": "Ученица Терраси",
+      "prefixed_name": "Костюм·Ученица Терраси"
+    },
+    "Fashion_character_1090_02": {
+      "name": "Парящие лепестки",
+      "prefixed_name": "Костюм·Парящие лепестки"
+    },
+    "Fashion_vehicleSkin_1052_V016": {
+      "name": "Golden Breeze - Livery",
+      "prefixed_name": "Предмет·Golden Breeze - Livery"
+    },
+    "Fashion_vehicle_1004_V021": {
+      "name": "Ketchup Cruise - Livery",
+      "prefixed_name": "Детали модификации·Ketchup Cruise - Livery"
+    },
+    "Fashion_vehicle_1010_V008": {
+      "name": "Tiger Incoming! - Livery",
+      "prefixed_name": "Детали модификации·Tiger Incoming! - Livery"
+    },
+    "Fashion_vehicle_1036_V043": {
+      "name": "Sandy Mirage - Livery",
+      "prefixed_name": "Детали модификации·Sandy Mirage - Livery"
+    },
+    "Fashion_vehicle_1042_V013": {
+      "name": "Nightplume - Livery",
+      "prefixed_name": "Детали модификации·Nightplume - Livery"
+    },
+    "Fashion_vehicle_1052_V024": {
+      "name": "Autumn Haze - Livery",
+      "prefixed_name": "Детали модификации·Autumn Haze - Livery"
+    },
+    "Fashion_vehicle_1057_V013": {
+      "name": "Starbeat Rush - Livery",
+      "prefixed_name": "Детали модификации·Starbeat Rush - Livery"
+    },
+    "Fashion_vehicle_1071_V010": {
+      "name": "Hound Blitz - Livery",
+      "prefixed_name": "Детали модификации·Hound Blitz - Livery"
+    },
+    "Fashion_vehicle_1072_V013": {
+      "name": "Turbo Linko Set",
+      "prefixed_name": "Детали модификации·Turbo Linko Set"
+    },
+    "Fashion_vehicle_1074_V060b": {
+      "name": "executer - Livery",
+      "prefixed_name": "Детали модификации·executer - Livery"
+    },
+    "Fashion_vehicle_1075_V006": {
+      "name": "Three's Company - Livery",
+      "prefixed_name": "Детали модификации·Three's Company - Livery"
+    },
+    "Fashion_vehicle_1076_V024": {
+      "name": "Hidden Dragon - Livery",
+      "prefixed_name": "Детали модификации·Hidden Dragon - Livery"
+    },
+    "Fashion_vehicle_1090_V060a": {
+      "name": "+Friend & Rescue+ - Livery",
+      "prefixed_name": "Детали модификации·+Friend & Rescue+ - Livery"
+    },
+    "Fons": {
+      "name": "Фонс",
+      "prefixed_name": "Предмет·Фонс"
+    },
+    "Frame_MangHe_005": {
+      "name": "Путеводитель",
+      "prefixed_name": "Предмет·Путеводитель"
+    },
+    "Frame_MangHe_bsj": {
+      "name": "Ускользающий миг",
+      "prefixed_name": "Предмет·Ускользающий миг"
+    },
+    "Frame_MangHe_bsj2": {
+      "name": "Рывок до отсечки",
+      "prefixed_name": "Предмет·Рывок до отсечки"
+    },
+    "Frame_MangHe_shinku": {
+      "name": "Тлеющий след",
+      "prefixed_name": "Предмет·Тлеющий след"
+    },
+    "Frame_MangHe_summer_01": {
+      "name": "Бесконечное лето",
+      "prefixed_name": "Предмет·Бесконечное лето"
+    },
+    "Furniture_Gacha_Blue_001": {
+      "name": "Всадник Сердца У1 – Абсолютный навык",
+      "prefixed_name": "Предмет·Всадник Сердца У1 – Абсолютный навык"
+    },
+    "Furniture_Gacha_Blue_002": {
+      "name": "Всадник Сердца У1 – Безмолвный обет",
+      "prefixed_name": "Предмет·Всадник Сердца У1 – Безмолвный обет"
+    },
+    "Furniture_Gacha_Blue_003": {
+      "name": "Всадник Сердца У1 – Освобожденный",
+      "prefixed_name": "Предмет·Всадник Сердца У1 – Освобожденный"
+    },
+    "Furniture_Gacha_Blue_004": {
+      "name": "Всадник Сердца У1 – Великолепие",
+      "prefixed_name": "Предмет·Всадник Сердца У1 – Великолепие"
+    },
+    "Furniture_Gacha_Blue_005": {
+      "name": "Всадник Сердца У1 – Охота на метеоры",
+      "prefixed_name": "Предмет·Всадник Сердца У1 – Охота на метеоры"
+    },
+    "Furniture_Gacha_MiniBlack_001": {
+      "name": "Гигапушистик – Царство тьмы",
+      "prefixed_name": "Предмет·Гигапушистик – Царство тьмы"
+    },
+    "Furniture_Gacha_MiniBlack_002": {
+      "name": "Гигапушистик – Абсолютная власть",
+      "prefixed_name": "Предмет·Гигапушистик – Абсолютная власть"
+    },
+    "Furniture_Gacha_MiniBlack_003": {
+      "name": "Гигапушистик – Штормовой двигатель",
+      "prefixed_name": "Предмет·Гигапушистик – Штормовой двигатель"
+    },
+    "Furniture_Gacha_MiniBlack_004": {
+      "name": "Гигапушистик – Возвышенная сила",
+      "prefixed_name": "Предмет·Гигапушистик – Возвышенная сила"
+    },
+    "Furniture_Gacha_MiniBlack_005": {
+      "name": "Гигапушистик – Вечная победа",
+      "prefixed_name": "Предмет·Гигапушистик – Вечная победа"
+    },
+    "Furniture_Gacha_Pink_001": {
+      "name": "Всадник Сердца У3 – Спартанский дух",
+      "prefixed_name": "Предмет·Всадник Сердца У3 – Спартанский дух"
+    },
+    "Furniture_Gacha_Pink_002": {
+      "name": "Всадник Сердца У3 – Несгибаемый титан",
+      "prefixed_name": "Предмет·Всадник Сердца У3 – Несгибаемый титан"
+    },
+    "Furniture_Gacha_Pink_003": {
+      "name": "Всадник Сердца У3 – Военачальник",
+      "prefixed_name": "Предмет·Всадник Сердца У3 – Военачальник"
+    },
+    "Furniture_Gacha_Pink_004": {
+      "name": "Всадник Сердца У3 – Стойкий страж",
+      "prefixed_name": "Предмет·Всадник Сердца У3 – Стойкий страж"
+    },
+    "Furniture_Gacha_Pink_005": {
+      "name": "Всадник Сердца У3 – Парящий рыцарь",
+      "prefixed_name": "Предмет·Всадник Сердца У3 – Парящий рыцарь"
+    },
+    "Furniture_Gacha_Red_001": {
+      "name": "Всадник Сердца У2 – Вспышка ореола",
+      "prefixed_name": "Предмет·Всадник Сердца У2 – Вспышка ореола"
+    },
+    "Furniture_Gacha_Red_002": {
+      "name": "Всадник Сердца У2 – Огненная комета",
+      "prefixed_name": "Предмет·Всадник Сердца У2 – Огненная комета"
+    },
+    "Furniture_Gacha_Red_003": {
+      "name": "Всадник Сердца У2 – Бесстрашный лев",
+      "prefixed_name": "Предмет·Всадник Сердца У2 – Бесстрашный лев"
+    },
+    "Furniture_Gacha_Red_004": {
+      "name": "Всадник Сердца У2 – Нравится!",
+      "prefixed_name": "Предмет·Всадник Сердца У2 – Нравится!"
+    },
+    "Furniture_Gacha_Red_005": {
+      "name": "Всадник Сердца У2 – Победоносный бунтарь",
+      "prefixed_name": "Предмет·Всадник Сердца У2 – Победоносный бунтарь"
+    },
+    "Furniture_Gacha_eri_001": {
+      "name": "Асахи Инори – Лунное серебро",
+      "prefixed_name": "Предмет·Асахи Инори – Лунное серебро"
+    },
+    "Furniture_Gacha_eri_002": {
+      "name": "Асахи Инори – Текущая иллюзия",
+      "prefixed_name": "Предмет·Асахи Инори – Текущая иллюзия"
+    },
+    "Furniture_Gacha_eri_003": {
+      "name": "Асахи Инори – Серебряная маска",
+      "prefixed_name": "Предмет·Асахи Инори – Серебряная маска"
+    },
+    "Furniture_Gacha_eri_004": {
+      "name": "Асахи Инори – Луна в зеркале",
+      "prefixed_name": "Предмет·Асахи Инори – Луна в зеркале"
+    },
+    "Furniture_Gacha_eri_005": {
+      "name": "Асахи Инори – Галактическая подделка",
+      "prefixed_name": "Предмет·Асахи Инори – Галактическая подделка"
+    },
+    "Gold": {
+      "name": "Жук-монета",
+      "prefixed_name": "Предмет·Жук-монета"
+    },
+    "Pendant_8": {
+      "name": "Крошечный друг",
+      "prefixed_name": "Предмет·Крошечный друг"
+    },
+    "SpecialGift_letter": {
+      "name": "Рукописное письмо",
+      "prefixed_name": "Предмет·Рукописное письмо"
+    },
+    "SpecialGift_ticket": {
+      "name": "Билет в кинотеатр «Флоу»",
+      "prefixed_name": "Предмет·Билет в кинотеатр «Флоу»"
+    },
+    "Vehicle044": {
+      "name": "Tide",
+      "prefixed_name": "Tide"
+    },
+    "Vehicle045_Skin_3": {
+      "name": "Caution: Graffiti! - Livery",
+      "prefixed_name": "Предмет·Caution: Graffiti! - Livery"
+    },
+    "WeaponGacha": {
+      "name": "Тройной ключ",
+      "prefixed_name": "Предмет·Тройной ключ"
+    },
+    "WheelMark_10": {
+      "name": "Hyperflame",
+      "prefixed_name": "Предмет·Hyperflame"
+    },
+    "WheelSmoke_10": {
+      "name": "Neonbula",
+      "prefixed_name": "Предмет·Neonbula"
+    },
+    "fork_Arachne": {
+      "name": "Eternal Waltz",
+      "prefixed_name": "Дуга·Eternal Waltz"
+    },
+    "fork_BitGame": {
+      "name": "Blow up the Crowd",
+      "prefixed_name": "Дуга·Blow up the Crowd"
+    },
+    "fork_BitterCake": {
+      "name": "The Good, The Bad, The Bitter",
+      "prefixed_name": "Дуга·The Good, The Bad, The Bitter"
+    },
+    "fork_BlackBook": {
+      "name": "Youthful Fantasy",
+      "prefixed_name": "Дуга·Youthful Fantasy"
+    },
+    "fork_BlastCandy": {
+      "name": "Fluff of Fearlessness",
+      "prefixed_name": "Дуга·Fluff of Fearlessness"
+    },
+    "fork_BoxingCandy": {
+      "name": "Fluff of Fortitude",
+      "prefixed_name": "Дуга·Fluff of Fortitude"
+    },
+    "fork_Butterfly": {
+      "name": "Reality Refuge",
+      "prefixed_name": "Дуга·Reality Refuge"
+    },
+    "fork_Castle": {
+      "name": "Call of the Twisted City",
+      "prefixed_name": "Дуга·Call of the Twisted City"
+    },
+    "fork_Crowbar": {
+      "name": "Time Bandit",
+      "prefixed_name": "Дуга·Time Bandit"
+    },
+    "fork_DemonBlade": {
+      "name": "Ravenous Blade",
+      "prefixed_name": "Дуга·Ravenous Blade"
+    },
+    "fork_Door": {
+      "name": "The Wrong Gate",
+      "prefixed_name": "Дуга·The Wrong Gate"
+    },
+    "fork_GoldRecord": {
+      "name": "Voice of the Voyager",
+      "prefixed_name": "Дуга·Voice of the Voyager"
+    },
+    "fork_GoldWool": {
+      "name": "What's Desired",
+      "prefixed_name": "Дуга·What's Desired"
+    },
+    "fork_Kite": {
+      "name": "Watch Your Heads!",
+      "prefixed_name": "Дуга·Watch Your Heads!"
+    },
+    "fork_KnightCandy": {
+      "name": "Fluff of Ferocity",
+      "prefixed_name": "Дуга·Fluff of Ferocity"
+    },
+    "fork_LunarPhase": {
+      "name": "Blushing Mirage",
+      "prefixed_name": "Дуга·Blushing Mirage"
+    },
+    "fork_MotorCandy": {
+      "name": "Fluff of Fleetness",
+      "prefixed_name": "Дуга·Fluff of Fleetness"
+    },
+    "fork_Nakupeda": {
+      "name": "Your Happiness is Priceless",
+      "prefixed_name": "Дуга·Your Happiness is Priceless"
+    },
+    "fork_NestBird": {
+      "name": "Tears Beneath the Mask",
+      "prefixed_name": "Дуга·Tears Beneath the Mask"
+    },
+    "fork_PaperPlane": {
+      "name": "Clear Skies",
+      "prefixed_name": "Дуга·Clear Skies"
+    },
+    "fork_PoliceRat": {
+      "name": "Hethereau's Keeper",
+      "prefixed_name": "Дуга·Hethereau's Keeper"
+    },
+    "fork_Prokaryon": {
+      "name": "Us.",
+      "prefixed_name": "Дуга·Us."
+    },
+    "fork_Rose": {
+      "name": "The Last Rose",
+      "prefixed_name": "Дуга·The Last Rose"
+    },
+    "fork_ThiefCandy": {
+      "name": "Fluff of Finesse",
+      "prefixed_name": "Дуга·Fluff of Finesse"
+    },
+    "fork_TigerTally": {
+      "name": "Ready-Ready",
+      "prefixed_name": "Дуга·Ready-Ready"
+    },
+    "fork_Time": {
+      "name": "Marching Beyond Time",
+      "prefixed_name": "Дуга·Marching Beyond Time"
+    },
+    "fork_Whale": {
+      "name": "Song of the Whale",
+      "prefixed_name": "Дуга·Song of the Whale"
+    },
+    "fork_appliance": {
+      "name": "\"Real Music\"",
+      "prefixed_name": "Дуга·\"Real Music\""
+    },
+    "fork_bopu": {
+      "name": "Cosmos Daze, Wild Reverie",
+      "prefixed_name": "Дуга·Cosmos Daze, Wild Reverie"
+    },
+    "fork_dustbin": {
+      "name": "Dangerous Game",
+      "prefixed_name": "Дуга·Dangerous Game"
+    },
+    "fork_elyms": {
+      "name": "Echoes on Hold",
+      "prefixed_name": "Дуга·Echoes on Hold"
+    },
+    "fork_exe": {
+      "name": "Dotted Horizon",
+      "prefixed_name": "Дуга·Dotted Horizon"
+    },
+    "fork_jiaojuan": {
+      "name": "Shiny Days",
+      "prefixed_name": "Дуга·Shiny Days"
+    },
+    "fork_jingmotingyuan": {
+      "name": "Camellia Society",
+      "prefixed_name": "Дуга·Camellia Society"
+    },
+    "fork_koinobori": {
+      "name": "A Time Will Come",
+      "prefixed_name": "Дуга·A Time Will Come"
+    },
+    "fork_lingganzhongjiezhe": {
+      "name": "Mind Royale",
+      "prefixed_name": "Дуга·Mind Royale"
+    },
+    "fork_mamen": {
+      "name": "Contemplative Cat",
+      "prefixed_name": "Дуга·Contemplative Cat"
+    },
+    "fork_mofeikesi": {
+      "name": "Good Boy's Grand Adventure",
+      "prefixed_name": "Дуга·Good Boy's Grand Adventure"
+    },
+    "fork_moon": {
+      "name": "Stellar Veil",
+      "prefixed_name": "Дуга·Stellar Veil"
+    },
+    "fork_nonos": {
+      "name": "First Step to Success",
+      "prefixed_name": "Дуга·First Step to Success"
+    },
+    "fork_oulaquantao": {
+      "name": "Oraora!",
+      "prefixed_name": "Дуга·Oraora!"
+    },
+    "fork_prism": {
+      "name": "Far Side of the Moon",
+      "prefixed_name": "Дуга·Far Side of the Moon"
+    },
+    "fork_rishi": {
+      "name": "Day Off",
+      "prefixed_name": "Дуга·Day Off"
+    },
+    "fork_snowman": {
+      "name": "The Fools' Spring",
+      "prefixed_name": "Дуга·The Fools' Spring"
+    },
+    "fork_spider": {
+      "name": "Failing You, Heavy in My Heart",
+      "prefixed_name": "Дуга·Failing You, Heavy in My Heart"
+    },
+    "fork_tuansanlang": {
+      "name": "The Great Thief",
+      "prefixed_name": "Дуга·The Great Thief"
+    },
+    "fork_twinbirds": {
+      "name": "Crime and Punishment",
+      "prefixed_name": "Дуга·Crime and Punishment"
+    },
+    "fork_vine": {
+      "name": "Be Happy",
+      "prefixed_name": "Дуга·Be Happy"
+    },
+    "fork_worldrain": {
+      "name": "The Rain That Shook the World",
+      "prefixed_name": "Дуга·The Rain That Shook the World"
+    },
+    "fork_wuhuakuang": {
+      "name": "The Forgotten",
+      "prefixed_name": "Дуга·The Forgotten"
+    },
+    "fork_wushoutieyu": {
+      "name": "Raging Flames",
+      "prefixed_name": "Дуга·Raging Flames"
+    },
+    "fork_yaodao": {
+      "name": "Drawn Blade",
+      "prefixed_name": "Дуга·Drawn Blade"
+    },
+    "fork_yuren": {
+      "name": "Umbrella",
+      "prefixed_name": "Дуга·Umbrella"
+    },
+    "vehicle026": {
+      "name": "Porsche 918 Spyder",
+      "prefixed_name": "Porsche 918 Spyder"
+    },
+    "vehicle037": {
+      "name": "Porsche 911 Turbo (930)",
+      "prefixed_name": "Porsche 911 Turbo (930)"
+    },
+    "vehicle038": {
+      "name": "Porsche Taycan Turbo GT with Weissach Package",
+      "prefixed_name": "Porsche Taycan Turbo GT with Weissach Package"
+    },
+    "vehicle039": {
+      "name": "Draco",
+      "prefixed_name": "Draco"
+    },
+    "vehicle045": {
+      "name": "Iron Ogre",
+      "prefixed_name": "Iron Ogre"
+    },
+    "vehicle047": {
+      "name": "Prototype Land Overlord 001",
+      "prefixed_name": "Prototype Land Overlord 001"
+    },
+    "weeklycloneboss_selectbox_02": {
+      "name": "Ящик с материалами паломничества аномалии на выбор",
+      "prefixed_name": "Предмет·Ящик с материалами паломничества аномалии на выбор"
+    }
+  },
+  "labels": {
+    "arc_records": "Записи",
+    "arc_research": "Исследование дуги",
+    "arc_research_program": "План исследования дуги",
+    "board_type": "Тип доски",
+    "col_item_name": "Название предмета",
+    "col_quantity": "Количество",
+    "col_roll_result": "Результат броска",
+    "col_time": "Время получения",
+    "dice_roll_records": "История бросков",
+    "limited_board": "Эксклюзивная доска",
+    "mystery_box_record": "Записи гачи",
+    "points_gift": "Подарок за очки",
+    "prefix_arc": "Дуга",
+    "prefix_character": "Персонаж",
+    "prefix_glider": "Планер",
+    "prefix_item": "Предмет",
+    "prefix_outfit": "Костюм",
+    "prefix_vehicle_module": "Детали модификации",
+    "slumberland": "Страна сна",
+    "standard_board": "Стандартная доска"
+  },
+  "locale": "ru",
+  "schema": "nte-dict-locale",
+  "schema_version": 1
+}

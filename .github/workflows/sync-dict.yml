@@ -1,0 +1,40 @@
+name: Sync Dictionary Pack
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Sync dict-pack from Waifus-Grace/NTE_Assets
+        run: python3 tools/sync-dict/sync_dict.py --from-github --out dict-pack
+      - name: Verify dict-pack loads in Rust tests
+        run: cargo test -p nte-dict
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet dict-pack/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open PR with updated dict-pack
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/sync-dict-pack
+          title: 'chore(dict): refresh 10-locale NTE dictionary pack'
+          commit-message: 'chore(dict): refresh 10-locale NTE dictionary pack'
+          body: 'Automated refresh of `dict-pack/` from `Waifus-Grace/NTE_Assets`, verified via `cargo test -p nte-dict`.'

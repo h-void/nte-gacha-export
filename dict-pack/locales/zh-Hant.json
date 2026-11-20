@@ -1,0 +1,792 @@
+{
+  "banners": {
+    "ForkLottery_AnHunQu": "夜曲特刊",
+    "ForkLottery_Canhong": "攝心特刊",
+    "ForkLottery_Exe": "密鑰特刊",
+    "ForkLottery_HeiYu": "棲羽特刊",
+    "ForkLottery_Kaesi": "追獵特刊",
+    "ForkLottery_LingKe": "萬籟特刊",
+    "ForkLottery_MingYin": "日月星特刊",
+    "ForkLottery_Nanali": "猛虎特刊",
+    "ForkLottery_Xun": "名月特刊",
+    "ForkLottery_YeErMu": "回音特刊",
+    "ForkLottery_Yiluoyi": "啟門特刊",
+    "ForkLottery_Zhenhong": "決意特刊",
+    "Lottery_Kachimingcheng_ahq": "久夢初醒時",
+    "Lottery_Kachimingcheng_canhong": "惑心譎影",
+    "Lottery_Kachimingcheng_changzhu": "世間奇遇",
+    "Lottery_Kachimingcheng_exe": "離線的算式",
+    "Lottery_Kachimingcheng_kaesi": "無歸路",
+    "Lottery_Kachimingcheng_lingke": "全頻帶漫遊中！",
+    "Lottery_Kachimingcheng_mingyin": "燦爛的星",
+    "Lottery_Kachimingcheng_nanali": "王牌一代目",
+    "Lottery_Kachimingcheng_xun": "獨酌朧月流",
+    "Lottery_Kachimingcheng_yeermu": "電子人之夢",
+    "Lottery_Kachimingcheng_yiluoyi": "生命線",
+    "MangHe_005": "所行皆坦途",
+    "MangHe_bsj2": "駿影疾馳"
+  },
+  "items": {
+    "1003": {
+      "name": "早霧",
+      "prefixed_name": "角色·早霧"
+    },
+    "1004": {
+      "name": "安魂曲",
+      "prefixed_name": "角色·安魂曲"
+    },
+    "1008": {
+      "name": "翳",
+      "prefixed_name": "角色·翳"
+    },
+    "1010": {
+      "name": "娜娜莉",
+      "prefixed_name": "角色·娜娜莉"
+    },
+    "1019": {
+      "name": "薄荷",
+      "prefixed_name": "角色·薄荷"
+    },
+    "1020": {
+      "name": "哈尼婭",
+      "prefixed_name": "角色·哈尼婭"
+    },
+    "1021": {
+      "name": "埃德嘉",
+      "prefixed_name": "角色·埃德嘉"
+    },
+    "1023": {
+      "name": "白藏",
+      "prefixed_name": "角色·白藏"
+    },
+    "1025": {
+      "name": "哈索爾",
+      "prefixed_name": "角色·哈索爾"
+    },
+    "1033": {
+      "name": "阿德勒",
+      "prefixed_name": "角色·阿德勒"
+    },
+    "1036": {
+      "name": "殘虹",
+      "prefixed_name": "角色·殘虹"
+    },
+    "1039": {
+      "name": "法帝婭",
+      "prefixed_name": "角色·法帝婭"
+    },
+    "1042": {
+      "name": "黑羽",
+      "prefixed_name": "角色·黑羽"
+    },
+    "1046": {
+      "name": "「零」",
+      "prefixed_name": "角色·「零」"
+    },
+    "1051": {
+      "name": "「零」",
+      "prefixed_name": "角色·「零」"
+    },
+    "1052": {
+      "name": "潯",
+      "prefixed_name": "角色·潯"
+    },
+    "1054": {
+      "name": "達芙蒂爾",
+      "prefixed_name": "角色·達芙蒂爾"
+    },
+    "1055": {
+      "name": "九原",
+      "prefixed_name": "角色·九原"
+    },
+    "1056": {
+      "name": "安魂曲",
+      "prefixed_name": "角色·安魂曲"
+    },
+    "1057": {
+      "name": "明音凜",
+      "prefixed_name": "角色·明音凜"
+    },
+    "1070": {
+      "name": "海月",
+      "prefixed_name": "角色·海月"
+    },
+    "1071": {
+      "name": "卡厄斯",
+      "prefixed_name": "角色·卡厄斯"
+    },
+    "1072": {
+      "name": "靈可",
+      "prefixed_name": "角色·靈可"
+    },
+    "1073": {
+      "name": "小吱",
+      "prefixed_name": "角色·小吱"
+    },
+    "1074": {
+      "name": "Exe",
+      "prefixed_name": "角色·Exe"
+    },
+    "1075": {
+      "name": "伊洛伊",
+      "prefixed_name": "角色·伊洛伊"
+    },
+    "1076": {
+      "name": "真紅",
+      "prefixed_name": "角色·真紅"
+    },
+    "1090": {
+      "name": "曳爾沐",
+      "prefixed_name": "角色·曳爾沐"
+    },
+    "1091": {
+      "name": "安魂曲",
+      "prefixed_name": "角色·安魂曲"
+    },
+    "BigWorldFurniture_FortuneStall_001": {
+      "name": "流動占卜屋",
+      "prefixed_name": "道具·流動占卜屋"
+    },
+    "BussinessCard_MangHe_005": {
+      "name": "康莊大道",
+      "prefixed_name": "道具·康莊大道"
+    },
+    "BussinessCard_MangHe_bsj": {
+      "name": "賽道掠影",
+      "prefixed_name": "道具·賽道掠影"
+    },
+    "BussinessCard_MangHe_bsj2": {
+      "name": "電掣油馳",
+      "prefixed_name": "道具·電掣油馳"
+    },
+    "CharacterUpMaterial_lv3": {
+      "name": "特級獵人攻略",
+      "prefixed_name": "道具·特級獵人攻略"
+    },
+    "CityAbility_UpMaterial": {
+      "name": "無夢果核",
+      "prefixed_name": "道具·無夢果核"
+    },
+    "CumLotteryCoin_01": {
+      "name": "分福硬幣",
+      "prefixed_name": "道具·分福硬幣"
+    },
+    "DiceNormal": {
+      "name": "捏造骰子",
+      "prefixed_name": "道具·捏造骰子"
+    },
+    "Dice_ticket_01": {
+      "name": "失緯棋子",
+      "prefixed_name": "道具·失緯棋子"
+    },
+    "Dice_ticket_02": {
+      "name": "迷迭棋子",
+      "prefixed_name": "道具·迷迭棋子"
+    },
+    "Dicelimite": {
+      "name": "質實骰子",
+      "prefixed_name": "道具·質實骰子"
+    },
+    "Fashion_1051_rpg_level3_Base": {
+      "name": "授勳日",
+      "prefixed_name": "道具·授勳日"
+    },
+    "Fashion_1051_rpg_level3_Dye1": {
+      "name": "授勳日·赤心",
+      "prefixed_name": "道具·授勳日·赤心"
+    },
+    "Fashion_1051_rpg_level3_Dye2": {
+      "name": "授勳日·落星",
+      "prefixed_name": "道具·授勳日·落星"
+    },
+    "Fashion_1075_rpg_level2_Base": {
+      "name": "大魔導師",
+      "prefixed_name": "道具·大魔導師"
+    },
+    "Fashion_Glide_1004": {
+      "name": "好柿成雙",
+      "prefixed_name": "時裝·好柿成雙"
+    },
+    "Fashion_Glide_1010": {
+      "name": "副手的副手",
+      "prefixed_name": "時裝·副手的副手"
+    },
+    "Fashion_Glide_1036": {
+      "name": "赤練",
+      "prefixed_name": "時裝·赤練"
+    },
+    "Fashion_Glide_1042": {
+      "name": "預兆鳥",
+      "prefixed_name": "時裝·預兆鳥"
+    },
+    "Fashion_Glide_1052": {
+      "name": "幽蘭",
+      "prefixed_name": "時裝·幽蘭"
+    },
+    "Fashion_Glide_1057": {
+      "name": "迷茫日",
+      "prefixed_name": "時裝·迷茫日"
+    },
+    "Fashion_Glide_1071": {
+      "name": "天際獵手",
+      "prefixed_name": "時裝·天際獵手"
+    },
+    "Fashion_Glide_1072": {
+      "name": "超級惡靈！",
+      "prefixed_name": "時裝·超級惡靈！"
+    },
+    "Fashion_Glide_1074": {
+      "name": "Y之手",
+      "prefixed_name": "時裝·Y之手"
+    },
+    "Fashion_Glide_1075": {
+      "name": "小羊直升機",
+      "prefixed_name": "時裝·小羊直升機"
+    },
+    "Fashion_Glide_1076": {
+      "name": "蔽日之影",
+      "prefixed_name": "時裝·蔽日之影"
+    },
+    "Fashion_Glide_1090": {
+      "name": "出遊浮標",
+      "prefixed_name": "時裝·出遊浮標"
+    },
+    "Fashion_character_1004_01": {
+      "name": "鎏金交響詩",
+      "prefixed_name": "時裝·鎏金交響詩"
+    },
+    "Fashion_character_1010": {
+      "name": "華麗飛踢",
+      "prefixed_name": "時裝·華麗飛踢"
+    },
+    "Fashion_character_1010_swimsuit": {
+      "name": "燦陽逐浪",
+      "prefixed_name": "時裝·燦陽逐浪"
+    },
+    "Fashion_character_1019_swimsuit": {
+      "name": "海鹽金平糖",
+      "prefixed_name": "時裝·海鹽金平糖"
+    },
+    "Fashion_character_1036_03": {
+      "name": "秋色閒章",
+      "prefixed_name": "時裝·秋色閒章"
+    },
+    "Fashion_character_1042_02": {
+      "name": "紅與黑",
+      "prefixed_name": "時裝·紅與黑"
+    },
+    "Fashion_character_1051_07": {
+      "name": "最佳拍檔",
+      "prefixed_name": "時裝·最佳拍檔"
+    },
+    "Fashion_character_1051_swimsuit": {
+      "name": "夏日澄空",
+      "prefixed_name": "時裝·夏日澄空"
+    },
+    "Fashion_character_1052_01": {
+      "name": "蘭花不菲",
+      "prefixed_name": "時裝·蘭花不菲"
+    },
+    "Fashion_character_1057_03": {
+      "name": "舞台之星",
+      "prefixed_name": "時裝·舞台之星"
+    },
+    "Fashion_character_1071_01": {
+      "name": "放晴日",
+      "prefixed_name": "時裝·放晴日"
+    },
+    "Fashion_character_1072_01": {
+      "name": "星間漫遊",
+      "prefixed_name": "時裝·星間漫遊"
+    },
+    "Fashion_character_1074_01": {
+      "name": "藍雪",
+      "prefixed_name": "時裝·藍雪"
+    },
+    "Fashion_character_1076_01": {
+      "name": "地海高校生",
+      "prefixed_name": "時裝·地海高校生"
+    },
+    "Fashion_character_1090_02": {
+      "name": "花海追想",
+      "prefixed_name": "時裝·花海追想"
+    },
+    "Fashion_vehicleSkin_1052_V016": {
+      "name": "Golden Breeze - Livery",
+      "prefixed_name": "道具·Golden Breeze - Livery"
+    },
+    "Fashion_vehicle_1004_V021": {
+      "name": "Ketchup Cruise - Livery",
+      "prefixed_name": "改裝件·Ketchup Cruise - Livery"
+    },
+    "Fashion_vehicle_1010_V008": {
+      "name": "Tiger Incoming! - Livery",
+      "prefixed_name": "改裝件·Tiger Incoming! - Livery"
+    },
+    "Fashion_vehicle_1036_V043": {
+      "name": "Sandy Mirage - Livery",
+      "prefixed_name": "改裝件·Sandy Mirage - Livery"
+    },
+    "Fashion_vehicle_1042_V013": {
+      "name": "Nightplume - Livery",
+      "prefixed_name": "改裝件·Nightplume - Livery"
+    },
+    "Fashion_vehicle_1052_V024": {
+      "name": "Autumn Haze - Livery",
+      "prefixed_name": "改裝件·Autumn Haze - Livery"
+    },
+    "Fashion_vehicle_1057_V013": {
+      "name": "Starbeat Rush - Livery",
+      "prefixed_name": "改裝件·Starbeat Rush - Livery"
+    },
+    "Fashion_vehicle_1071_V010": {
+      "name": "Hound Blitz - Livery",
+      "prefixed_name": "改裝件·Hound Blitz - Livery"
+    },
+    "Fashion_vehicle_1072_V013": {
+      "name": "Turbo Linko Set",
+      "prefixed_name": "改裝件·Turbo Linko Set"
+    },
+    "Fashion_vehicle_1074_V060b": {
+      "name": "executer - Livery",
+      "prefixed_name": "改裝件·executer - Livery"
+    },
+    "Fashion_vehicle_1075_V006": {
+      "name": "Three's Company - Livery",
+      "prefixed_name": "改裝件·Three's Company - Livery"
+    },
+    "Fashion_vehicle_1076_V024": {
+      "name": "Hidden Dragon - Livery",
+      "prefixed_name": "改裝件·Hidden Dragon - Livery"
+    },
+    "Fashion_vehicle_1090_V060a": {
+      "name": "+Friend & Rescue+ - Livery",
+      "prefixed_name": "改裝件·+Friend & Rescue+ - Livery"
+    },
+    "Fons": {
+      "name": "方斯",
+      "prefixed_name": "道具·方斯"
+    },
+    "Frame_MangHe_005": {
+      "name": "問道",
+      "prefixed_name": "道具·問道"
+    },
+    "Frame_MangHe_bsj": {
+      "name": "怦然瞬間",
+      "prefixed_name": "道具·怦然瞬間"
+    },
+    "Frame_MangHe_bsj2": {
+      "name": "極速零百",
+      "prefixed_name": "道具·極速零百"
+    },
+    "Frame_MangHe_shinku": {
+      "name": "餘燼軌跡",
+      "prefixed_name": "道具·餘燼軌跡"
+    },
+    "Frame_MangHe_summer_01": {
+      "name": "悠悠夏日",
+      "prefixed_name": "道具·悠悠夏日"
+    },
+    "Furniture_Gacha_Blue_001": {
+      "name": "心獵鐵騎L1-必殺一擊",
+      "prefixed_name": "道具·心獵鐵騎L1-必殺一擊"
+    },
+    "Furniture_Gacha_Blue_002": {
+      "name": "心獵鐵騎L1-沉默誓言",
+      "prefixed_name": "道具·心獵鐵騎L1-沉默誓言"
+    },
+    "Furniture_Gacha_Blue_003": {
+      "name": "心獵鐵騎L1-全盛姿態",
+      "prefixed_name": "道具·心獵鐵騎L1-全盛姿態"
+    },
+    "Furniture_Gacha_Blue_004": {
+      "name": "心獵鐵騎L1-英雄風采",
+      "prefixed_name": "道具·心獵鐵騎L1-英雄風采"
+    },
+    "Furniture_Gacha_Blue_005": {
+      "name": "心獵鐵騎L1-星影狩獵",
+      "prefixed_name": "道具·心獵鐵騎L1-星影狩獵"
+    },
+    "Furniture_Gacha_MiniBlack_001": {
+      "name": "暴走棉絨絨-黑暗降臨",
+      "prefixed_name": "道具·暴走棉絨絨-黑暗降臨"
+    },
+    "Furniture_Gacha_MiniBlack_002": {
+      "name": "暴走棉絨絨-絕對力量",
+      "prefixed_name": "道具·暴走棉絨絨-絕對力量"
+    },
+    "Furniture_Gacha_MiniBlack_003": {
+      "name": "暴走棉絨絨-風馳電掣",
+      "prefixed_name": "道具·暴走棉絨絨-風馳電掣"
+    },
+    "Furniture_Gacha_MiniBlack_004": {
+      "name": "暴走棉絨絨-偉大之力",
+      "prefixed_name": "道具·暴走棉絨絨-偉大之力"
+    },
+    "Furniture_Gacha_MiniBlack_005": {
+      "name": "暴走棉絨絨-常勝之姿",
+      "prefixed_name": "道具·暴走棉絨絨-常勝之姿"
+    },
+    "Furniture_Gacha_Pink_001": {
+      "name": "心獵鐵騎L3-一以當千",
+      "prefixed_name": "道具·心獵鐵騎L3-一以當千"
+    },
+    "Furniture_Gacha_Pink_002": {
+      "name": "心獵鐵騎L3-不屈意志",
+      "prefixed_name": "道具·心獵鐵騎L3-不屈意志"
+    },
+    "Furniture_Gacha_Pink_003": {
+      "name": "心獵鐵騎L3-戰鬥之姿",
+      "prefixed_name": "道具·心獵鐵騎L3-戰鬥之姿"
+    },
+    "Furniture_Gacha_Pink_004": {
+      "name": "心獵鐵騎L3-堅毅守護",
+      "prefixed_name": "道具·心獵鐵騎L3-堅毅守護"
+    },
+    "Furniture_Gacha_Pink_005": {
+      "name": "心獵鐵騎L3-騎士飛踢",
+      "prefixed_name": "道具·心獵鐵騎L3-騎士飛踢"
+    },
+    "Furniture_Gacha_Red_001": {
+      "name": "心獵鐵騎L2-閃焰衝鋒",
+      "prefixed_name": "道具·心獵鐵騎L2-閃焰衝鋒"
+    },
+    "Furniture_Gacha_Red_002": {
+      "name": "心獵鐵騎L2-熾焰流星",
+      "prefixed_name": "道具·心獵鐵騎L2-熾焰流星"
+    },
+    "Furniture_Gacha_Red_003": {
+      "name": "心獵鐵騎L2-臨危不懼",
+      "prefixed_name": "道具·心獵鐵騎L2-臨危不懼"
+    },
+    "Furniture_Gacha_Red_004": {
+      "name": "心獵鐵騎L2-紳士風度",
+      "prefixed_name": "道具·心獵鐵騎L2-紳士風度"
+    },
+    "Furniture_Gacha_Red_005": {
+      "name": "心獵鐵騎L2-獲勝法則",
+      "prefixed_name": "道具·心獵鐵騎L2-獲勝法則"
+    },
+    "Furniture_Gacha_eri_001": {
+      "name": "淺緋祈-暮色銀輝",
+      "prefixed_name": "道具·淺緋祈-暮色銀輝"
+    },
+    "Furniture_Gacha_eri_002": {
+      "name": "淺緋祈-流光妄想",
+      "prefixed_name": "道具·淺緋祈-流光妄想"
+    },
+    "Furniture_Gacha_eri_003": {
+      "name": "淺緋祈-銀輝假面",
+      "prefixed_name": "道具·淺緋祈-銀輝假面"
+    },
+    "Furniture_Gacha_eri_004": {
+      "name": "淺緋祈-鏡月迷蹤",
+      "prefixed_name": "道具·淺緋祈-鏡月迷蹤"
+    },
+    "Furniture_Gacha_eri_005": {
+      "name": "淺緋祈-星河虛妄",
+      "prefixed_name": "道具·淺緋祈-星河虛妄"
+    },
+    "Gold": {
+      "name": "甲硬幣",
+      "prefixed_name": "道具·甲硬幣"
+    },
+    "Pendant_8": {
+      "name": "小小的朋友",
+      "prefixed_name": "道具·小小的朋友"
+    },
+    "SpecialGift_letter": {
+      "name": "一封手寫信",
+      "prefixed_name": "道具·一封手寫信"
+    },
+    "SpecialGift_ticket": {
+      "name": "浮冰電影票",
+      "prefixed_name": "道具·浮冰電影票"
+    },
+    "Vehicle044": {
+      "name": "Tide",
+      "prefixed_name": "Tide"
+    },
+    "Vehicle045_Skin_3": {
+      "name": "Caution: Graffiti! - Livery",
+      "prefixed_name": "道具·Caution: Graffiti! - Livery"
+    },
+    "WeaponGacha": {
+      "name": "三重鑰匙",
+      "prefixed_name": "道具·三重鑰匙"
+    },
+    "WheelMark_10": {
+      "name": "Hyperflame",
+      "prefixed_name": "道具·Hyperflame"
+    },
+    "WheelSmoke_10": {
+      "name": "Neonbula",
+      "prefixed_name": "道具·Neonbula"
+    },
+    "fork_Arachne": {
+      "name": "Eternal Waltz",
+      "prefixed_name": "弧盤·Eternal Waltz"
+    },
+    "fork_BitGame": {
+      "name": "Blow up the Crowd",
+      "prefixed_name": "弧盤·Blow up the Crowd"
+    },
+    "fork_BitterCake": {
+      "name": "The Good, The Bad, The Bitter",
+      "prefixed_name": "弧盤·The Good, The Bad, The Bitter"
+    },
+    "fork_BlackBook": {
+      "name": "Youthful Fantasy",
+      "prefixed_name": "弧盤·Youthful Fantasy"
+    },
+    "fork_BlastCandy": {
+      "name": "Fluff of Fearlessness",
+      "prefixed_name": "弧盤·Fluff of Fearlessness"
+    },
+    "fork_BoxingCandy": {
+      "name": "Fluff of Fortitude",
+      "prefixed_name": "弧盤·Fluff of Fortitude"
+    },
+    "fork_Butterfly": {
+      "name": "Reality Refuge",
+      "prefixed_name": "弧盤·Reality Refuge"
+    },
+    "fork_Castle": {
+      "name": "Call of the Twisted City",
+      "prefixed_name": "弧盤·Call of the Twisted City"
+    },
+    "fork_Crowbar": {
+      "name": "Time Bandit",
+      "prefixed_name": "弧盤·Time Bandit"
+    },
+    "fork_DemonBlade": {
+      "name": "Ravenous Blade",
+      "prefixed_name": "弧盤·Ravenous Blade"
+    },
+    "fork_Door": {
+      "name": "The Wrong Gate",
+      "prefixed_name": "弧盤·The Wrong Gate"
+    },
+    "fork_GoldRecord": {
+      "name": "Voice of the Voyager",
+      "prefixed_name": "弧盤·Voice of the Voyager"
+    },
+    "fork_GoldWool": {
+      "name": "What's Desired",
+      "prefixed_name": "弧盤·What's Desired"
+    },
+    "fork_Kite": {
+      "name": "Watch Your Heads!",
+      "prefixed_name": "弧盤·Watch Your Heads!"
+    },
+    "fork_KnightCandy": {
+      "name": "Fluff of Ferocity",
+      "prefixed_name": "弧盤·Fluff of Ferocity"
+    },
+    "fork_LunarPhase": {
+      "name": "Blushing Mirage",
+      "prefixed_name": "弧盤·Blushing Mirage"
+    },
+    "fork_MotorCandy": {
+      "name": "Fluff of Fleetness",
+      "prefixed_name": "弧盤·Fluff of Fleetness"
+    },
+    "fork_Nakupeda": {
+      "name": "Your Happiness is Priceless",
+      "prefixed_name": "弧盤·Your Happiness is Priceless"
+    },
+    "fork_NestBird": {
+      "name": "Tears Beneath the Mask",
+      "prefixed_name": "弧盤·Tears Beneath the Mask"
+    },
+    "fork_PaperPlane": {
+      "name": "Clear Skies",
+      "prefixed_name": "弧盤·Clear Skies"
+    },
+    "fork_PoliceRat": {
+      "name": "Hethereau's Keeper",
+      "prefixed_name": "弧盤·Hethereau's Keeper"
+    },
+    "fork_Prokaryon": {
+      "name": "Us.",
+      "prefixed_name": "弧盤·Us."
+    },
+    "fork_Rose": {
+      "name": "The Last Rose",
+      "prefixed_name": "弧盤·The Last Rose"
+    },
+    "fork_ThiefCandy": {
+      "name": "Fluff of Finesse",
+      "prefixed_name": "弧盤·Fluff of Finesse"
+    },
+    "fork_TigerTally": {
+      "name": "Ready-Ready",
+      "prefixed_name": "弧盤·Ready-Ready"
+    },
+    "fork_Time": {
+      "name": "Marching Beyond Time",
+      "prefixed_name": "弧盤·Marching Beyond Time"
+    },
+    "fork_Whale": {
+      "name": "Song of the Whale",
+      "prefixed_name": "弧盤·Song of the Whale"
+    },
+    "fork_appliance": {
+      "name": "\"Real Music\"",
+      "prefixed_name": "弧盤·\"Real Music\""
+    },
+    "fork_bopu": {
+      "name": "Cosmos Daze, Wild Reverie",
+      "prefixed_name": "弧盤·Cosmos Daze, Wild Reverie"
+    },
+    "fork_dustbin": {
+      "name": "Dangerous Game",
+      "prefixed_name": "弧盤·Dangerous Game"
+    },
+    "fork_elyms": {
+      "name": "Echoes on Hold",
+      "prefixed_name": "弧盤·Echoes on Hold"
+    },
+    "fork_exe": {
+      "name": "Dotted Horizon",
+      "prefixed_name": "弧盤·Dotted Horizon"
+    },
+    "fork_jiaojuan": {
+      "name": "Shiny Days",
+      "prefixed_name": "弧盤·Shiny Days"
+    },
+    "fork_jingmotingyuan": {
+      "name": "Camellia Society",
+      "prefixed_name": "弧盤·Camellia Society"
+    },
+    "fork_koinobori": {
+      "name": "A Time Will Come",
+      "prefixed_name": "弧盤·A Time Will Come"
+    },
+    "fork_lingganzhongjiezhe": {
+      "name": "Mind Royale",
+      "prefixed_name": "弧盤·Mind Royale"
+    },
+    "fork_mamen": {
+      "name": "Contemplative Cat",
+      "prefixed_name": "弧盤·Contemplative Cat"
+    },
+    "fork_mofeikesi": {
+      "name": "Good Boy's Grand Adventure",
+      "prefixed_name": "弧盤·Good Boy's Grand Adventure"
+    },
+    "fork_moon": {
+      "name": "Stellar Veil",
+      "prefixed_name": "弧盤·Stellar Veil"
+    },
+    "fork_nonos": {
+      "name": "First Step to Success",
+      "prefixed_name": "弧盤·First Step to Success"
+    },
+    "fork_oulaquantao": {
+      "name": "Oraora!",
+      "prefixed_name": "弧盤·Oraora!"
+    },
+    "fork_prism": {
+      "name": "Far Side of the Moon",
+      "prefixed_name": "弧盤·Far Side of the Moon"
+    },
+    "fork_rishi": {
+      "name": "Day Off",
+      "prefixed_name": "弧盤·Day Off"
+    },
+    "fork_snowman": {
+      "name": "The Fools' Spring",
+      "prefixed_name": "弧盤·The Fools' Spring"
+    },
+    "fork_spider": {
+      "name": "Failing You, Heavy in My Heart",
+      "prefixed_name": "弧盤·Failing You, Heavy in My Heart"
+    },
+    "fork_tuansanlang": {
+      "name": "The Great Thief",
+      "prefixed_name": "弧盤·The Great Thief"
+    },
+    "fork_twinbirds": {
+      "name": "Crime and Punishment",
+      "prefixed_name": "弧盤·Crime and Punishment"
+    },
+    "fork_vine": {
+      "name": "Be Happy",
+      "prefixed_name": "弧盤·Be Happy"
+    },
+    "fork_worldrain": {
+      "name": "The Rain That Shook the World",
+      "prefixed_name": "弧盤·The Rain That Shook the World"
+    },
+    "fork_wuhuakuang": {
+      "name": "The Forgotten",
+      "prefixed_name": "弧盤·The Forgotten"
+    },
+    "fork_wushoutieyu": {
+      "name": "Raging Flames",
+      "prefixed_name": "弧盤·Raging Flames"
+    },
+    "fork_yaodao": {
+      "name": "Drawn Blade",
+      "prefixed_name": "弧盤·Drawn Blade"
+    },
+    "fork_yuren": {
+      "name": "Umbrella",
+      "prefixed_name": "弧盤·Umbrella"
+    },
+    "vehicle026": {
+      "name": "Porsche 918 Spyder",
+      "prefixed_name": "Porsche 918 Spyder"
+    },
+    "vehicle037": {
+      "name": "Porsche 911 Turbo (930)",
+      "prefixed_name": "Porsche 911 Turbo (930)"
+    },
+    "vehicle038": {
+      "name": "Porsche Taycan Turbo GT with Weissach Package",
+      "prefixed_name": "Porsche Taycan Turbo GT with Weissach Package"
+    },
+    "vehicle039": {
+      "name": "Draco",
+      "prefixed_name": "Draco"
+    },
+    "vehicle045": {
+      "name": "Iron Ogre",
+      "prefixed_name": "Iron Ogre"
+    },
+    "vehicle047": {
+      "name": "Prototype Land Overlord 001",
+      "prefixed_name": "Prototype Land Overlord 001"
+    },
+    "weeklycloneboss_selectbox_02": {
+      "name": "異象巡禮材料自選箱",
+      "prefixed_name": "道具·異象巡禮材料自選箱"
+    }
+  },
+  "labels": {
+    "arc_records": "研募記錄",
+    "arc_research": "弧盤研募",
+    "arc_research_program": "弧盤研募計畫",
+    "board_type": "棋盤類型",
+    "col_item_name": "道具名稱",
+    "col_quantity": "使用數量",
+    "col_roll_result": "投擲點數",
+    "col_time": "獲得時間",
+    "dice_roll_records": "擲骰記錄",
+    "limited_board": "限定棋盤",
+    "mystery_box_record": "扭蛋記錄",
+    "points_gift": "集點贈禮",
+    "prefix_arc": "弧盤",
+    "prefix_character": "角色",
+    "prefix_glider": "滑翔翼",
+    "prefix_item": "道具",
+    "prefix_outfit": "時裝",
+    "prefix_vehicle_module": "改裝件",
+    "slumberland": "沉眠地",
+    "standard_board": "標準棋盤"
+  },
+  "locale": "zh-Hant",
+  "schema": "nte-dict-locale",
+  "schema_version": 1
+}

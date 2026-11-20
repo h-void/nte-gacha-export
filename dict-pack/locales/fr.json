@@ -1,0 +1,792 @@
+{
+  "banners": {
+    "ForkLottery_AnHunQu": "Spécial Nocturne",
+    "ForkLottery_Canhong": "Spécial Envoûtement",
+    "ForkLottery_Exe": "Spécial Chiffrement",
+    "ForkLottery_HeiYu": "Spécial Plume du nid",
+    "ForkLottery_Kaesi": "Spécial Poursuite",
+    "ForkLottery_LingKe": "Spécial Symphonie",
+    "ForkLottery_MingYin": "Spécial Céleste",
+    "ForkLottery_Nanali": "Spécial Tigresse",
+    "ForkLottery_Xun": "Spécial Clair de lune",
+    "ForkLottery_YeErMu": "Spécial Écho",
+    "ForkLottery_Yiluoyi": "Spécial Porte des rêves",
+    "ForkLottery_Zhenhong": "Spécial Détermination",
+    "Lottery_Kachimingcheng_ahq": "Rêverie évanescente",
+    "Lottery_Kachimingcheng_canhong": "Ombres fascinantes",
+    "Lottery_Kachimingcheng_changzhu": "Rencontres étranges",
+    "Lottery_Kachimingcheng_exe": "Équations hors ligne",
+    "Lottery_Kachimingcheng_kaesi": "Retour impossible",
+    "Lottery_Kachimingcheng_lingke": "Je zappe à gogo !",
+    "Lottery_Kachimingcheng_mingyin": "Étoile éblouissante",
+    "Lottery_Kachimingcheng_nanali": "L’ichi-daime",
+    "Lottery_Kachimingcheng_xun": "Style Pompette brumeux",
+    "Lottery_Kachimingcheng_yeermu": "Rêves d’androïdes",
+    "Lottery_Kachimingcheng_yiluoyi": "Le fil de vie",
+    "MangHe_005": "La voie est libre devant nous",
+    "MangHe_bsj2": "Né pour la course"
+  },
+  "items": {
+    "1003": {
+      "name": "Sakiri",
+      "prefixed_name": "Personnage·Sakiri"
+    },
+    "1004": {
+      "name": "Lacrimosa",
+      "prefixed_name": "Personnage·Lacrimosa"
+    },
+    "1008": {
+      "name": "Skia",
+      "prefixed_name": "Personnage·Skia"
+    },
+    "1010": {
+      "name": "Nanally",
+      "prefixed_name": "Personnage·Nanally"
+    },
+    "1019": {
+      "name": "Menthe",
+      "prefixed_name": "Personnage·Menthe"
+    },
+    "1020": {
+      "name": "Haniel",
+      "prefixed_name": "Personnage·Haniel"
+    },
+    "1021": {
+      "name": "Edgar",
+      "prefixed_name": "Personnage·Edgar"
+    },
+    "1023": {
+      "name": "Baicang",
+      "prefixed_name": "Personnage·Baicang"
+    },
+    "1025": {
+      "name": "Hathor",
+      "prefixed_name": "Personnage·Hathor"
+    },
+    "1033": {
+      "name": "Adler",
+      "prefixed_name": "Personnage·Adler"
+    },
+    "1036": {
+      "name": "Zankou",
+      "prefixed_name": "Personnage·Zankou"
+    },
+    "1039": {
+      "name": "Fadia",
+      "prefixed_name": "Personnage·Fadia"
+    },
+    "1042": {
+      "name": "Oiseau noir",
+      "prefixed_name": "Personnage·Oiseau noir"
+    },
+    "1046": {
+      "name": "Zéro",
+      "prefixed_name": "Personnage·Zéro"
+    },
+    "1051": {
+      "name": "Zéro",
+      "prefixed_name": "Personnage·Zéro"
+    },
+    "1052": {
+      "name": "Hotori",
+      "prefixed_name": "Personnage·Hotori"
+    },
+    "1054": {
+      "name": "Jonquille",
+      "prefixed_name": "Personnage·Jonquille"
+    },
+    "1055": {
+      "name": "Jiuyuan",
+      "prefixed_name": "Personnage·Jiuyuan"
+    },
+    "1056": {
+      "name": "Lacrimosa",
+      "prefixed_name": "Personnage·Lacrimosa"
+    },
+    "1057": {
+      "name": "Akane Rin",
+      "prefixed_name": "Personnage·Akane Rin"
+    },
+    "1070": {
+      "name": "Aurelia",
+      "prefixed_name": "Personnage·Aurelia"
+    },
+    "1071": {
+      "name": "Chaos",
+      "prefixed_name": "Personnage·Chaos"
+    },
+    "1072": {
+      "name": "Linko",
+      "prefixed_name": "Personnage·Linko"
+    },
+    "1073": {
+      "name": "Chiz",
+      "prefixed_name": "Personnage·Chiz"
+    },
+    "1074": {
+      "name": "Exe",
+      "prefixed_name": "Personnage·Exe"
+    },
+    "1075": {
+      "name": "Iroi",
+      "prefixed_name": "Personnage·Iroi"
+    },
+    "1076": {
+      "name": "Shinku",
+      "prefixed_name": "Personnage·Shinku"
+    },
+    "1090": {
+      "name": "Elyms",
+      "prefixed_name": "Personnage·Elyms"
+    },
+    "1091": {
+      "name": "Lacrimosa",
+      "prefixed_name": "Personnage·Lacrimosa"
+    },
+    "BigWorldFurniture_FortuneStall_001": {
+      "name": "Salon de divination éphémère",
+      "prefixed_name": "Objet·Salon de divination éphémère"
+    },
+    "BussinessCard_MangHe_005": {
+      "name": "La voie est libre",
+      "prefixed_name": "Objet·La voie est libre"
+    },
+    "BussinessCard_MangHe_bsj": {
+      "name": "Ombre en bord de piste",
+      "prefixed_name": "Objet·Ombre en bord de piste"
+    },
+    "BussinessCard_MangHe_bsj2": {
+      "name": "Rugissement rechargé",
+      "prefixed_name": "Objet·Rugissement rechargé"
+    },
+    "CharacterUpMaterial_lv3": {
+      "name": "Guide de chasseur d’élite",
+      "prefixed_name": "Objet·Guide de chasseur d’élite"
+    },
+    "CityAbility_UpMaterial": {
+      "name": "Graine sans rêve",
+      "prefixed_name": "Objet·Graine sans rêve"
+    },
+    "CumLotteryCoin_01": {
+      "name": "Pièce porte-bonheur",
+      "prefixed_name": "Objet·Pièce porte-bonheur"
+    },
+    "DiceNormal": {
+      "name": "Dé confectionné",
+      "prefixed_name": "Objet·Dé confectionné"
+    },
+    "Dice_ticket_01": {
+      "name": "Pièce de faille",
+      "prefixed_name": "Objet·Pièce de faille"
+    },
+    "Dice_ticket_02": {
+      "name": "Pièce perdue",
+      "prefixed_name": "Objet·Pièce perdue"
+    },
+    "Dicelimite": {
+      "name": "Dé solide",
+      "prefixed_name": "Objet·Dé solide"
+    },
+    "Fashion_1051_rpg_level3_Base": {
+      "name": "Jours de gloire",
+      "prefixed_name": "Objet·Jours de gloire"
+    },
+    "Fashion_1051_rpg_level3_Dye1": {
+      "name": "Jours de gloire - Cœur vaillant",
+      "prefixed_name": "Objet·Jours de gloire - Cœur vaillant"
+    },
+    "Fashion_1051_rpg_level3_Dye2": {
+      "name": "Jours de gloire - Pluie d’étoiles",
+      "prefixed_name": "Objet·Jours de gloire - Pluie d’étoiles"
+    },
+    "Fashion_1075_rpg_level2_Base": {
+      "name": "Archimage",
+      "prefixed_name": "Objet·Archimage"
+    },
+    "Fashion_Glide_1004": {
+      "name": "Duo de tomates",
+      "prefixed_name": "Tenue·Duo de tomates"
+    },
+    "Fashion_Glide_1010": {
+      "name": "Sous-chef du sous-chef",
+      "prefixed_name": "Tenue·Sous-chef du sous-chef"
+    },
+    "Fashion_Glide_1036": {
+      "name": "Écharpe écarlate",
+      "prefixed_name": "Tenue·Écharpe écarlate"
+    },
+    "Fashion_Glide_1042": {
+      "name": "Le Héraut",
+      "prefixed_name": "Tenue·Le Héraut"
+    },
+    "Fashion_Glide_1052": {
+      "name": "Brise d’orchidée",
+      "prefixed_name": "Tenue·Brise d’orchidée"
+    },
+    "Fashion_Glide_1057": {
+      "name": "Jour à la dérive",
+      "prefixed_name": "Tenue·Jour à la dérive"
+    },
+    "Fashion_Glide_1071": {
+      "name": "Cavalier céleste",
+      "prefixed_name": "Tenue·Cavalier céleste"
+    },
+    "Fashion_Glide_1072": {
+      "name": "Super spectre",
+      "prefixed_name": "Tenue·Super spectre"
+    },
+    "Fashion_Glide_1074": {
+      "name": "Main de Y",
+      "prefixed_name": "Tenue·Main de Y"
+    },
+    "Fashion_Glide_1075": {
+      "name": "Moutoncoptère",
+      "prefixed_name": "Tenue·Moutoncoptère"
+    },
+    "Fashion_Glide_1076": {
+      "name": "Voilure nuageuse",
+      "prefixed_name": "Tenue·Voilure nuageuse"
+    },
+    "Fashion_Glide_1090": {
+      "name": "Bouée de joie",
+      "prefixed_name": "Tenue·Bouée de joie"
+    },
+    "Fashion_character_1004_01": {
+      "name": "Rhapsodie dorée",
+      "prefixed_name": "Tenue·Rhapsodie dorée"
+    },
+    "Fashion_character_1010": {
+      "name": "Coup de pied phénix",
+      "prefixed_name": "Tenue·Coup de pied phénix"
+    },
+    "Fashion_character_1010_swimsuit": {
+      "name": "Surf ensoleillé",
+      "prefixed_name": "Tenue·Surf ensoleillé"
+    },
+    "Fashion_character_1019_swimsuit": {
+      "name": "Caramel marin",
+      "prefixed_name": "Tenue·Caramel marin"
+    },
+    "Fashion_character_1036_03": {
+      "name": "Vignette d’automne",
+      "prefixed_name": "Tenue·Vignette d’automne"
+    },
+    "Fashion_character_1042_02": {
+      "name": "Le Rouge et le Noir",
+      "prefixed_name": "Tenue·Le Rouge et le Noir"
+    },
+    "Fashion_character_1051_07": {
+      "name": "Partenaires parfaits",
+      "prefixed_name": "Tenue·Partenaires parfaits"
+    },
+    "Fashion_character_1051_swimsuit": {
+      "name": "Été sans nuages",
+      "prefixed_name": "Tenue·Été sans nuages"
+    },
+    "Fashion_character_1052_01": {
+      "name": "Orchidée inestimable",
+      "prefixed_name": "Tenue·Orchidée inestimable"
+    },
+    "Fashion_character_1057_03": {
+      "name": "Idole rayonnante",
+      "prefixed_name": "Tenue·Idole rayonnante"
+    },
+    "Fashion_character_1071_01": {
+      "name": "Ciel dégagé",
+      "prefixed_name": "Tenue·Ciel dégagé"
+    },
+    "Fashion_character_1072_01": {
+      "name": "Surfer parmi les étoiles",
+      "prefixed_name": "Tenue·Surfer parmi les étoiles"
+    },
+    "Fashion_character_1074_01": {
+      "name": "Neige bleue",
+      "prefixed_name": "Tenue·Neige bleue"
+    },
+    "Fashion_character_1076_01": {
+      "name": "Étudiante de Terra-mare",
+      "prefixed_name": "Tenue·Étudiante de Terra-mare"
+    },
+    "Fashion_character_1090_02": {
+      "name": "Pétales au vent",
+      "prefixed_name": "Tenue·Pétales au vent"
+    },
+    "Fashion_vehicleSkin_1052_V016": {
+      "name": "Golden Breeze - Livery",
+      "prefixed_name": "Objet·Golden Breeze - Livery"
+    },
+    "Fashion_vehicle_1004_V021": {
+      "name": "Ketchup Cruise - Livery",
+      "prefixed_name": "Pièces de rechange·Ketchup Cruise - Livery"
+    },
+    "Fashion_vehicle_1010_V008": {
+      "name": "Tiger Incoming! - Livery",
+      "prefixed_name": "Pièces de rechange·Tiger Incoming! - Livery"
+    },
+    "Fashion_vehicle_1036_V043": {
+      "name": "Sandy Mirage - Livery",
+      "prefixed_name": "Pièces de rechange·Sandy Mirage - Livery"
+    },
+    "Fashion_vehicle_1042_V013": {
+      "name": "Nightplume - Livery",
+      "prefixed_name": "Pièces de rechange·Nightplume - Livery"
+    },
+    "Fashion_vehicle_1052_V024": {
+      "name": "Autumn Haze - Livery",
+      "prefixed_name": "Pièces de rechange·Autumn Haze - Livery"
+    },
+    "Fashion_vehicle_1057_V013": {
+      "name": "Starbeat Rush - Livery",
+      "prefixed_name": "Pièces de rechange·Starbeat Rush - Livery"
+    },
+    "Fashion_vehicle_1071_V010": {
+      "name": "Hound Blitz - Livery",
+      "prefixed_name": "Pièces de rechange·Hound Blitz - Livery"
+    },
+    "Fashion_vehicle_1072_V013": {
+      "name": "Turbo Linko Set",
+      "prefixed_name": "Pièces de rechange·Turbo Linko Set"
+    },
+    "Fashion_vehicle_1074_V060b": {
+      "name": "executer - Livery",
+      "prefixed_name": "Pièces de rechange·executer - Livery"
+    },
+    "Fashion_vehicle_1075_V006": {
+      "name": "Three's Company - Livery",
+      "prefixed_name": "Pièces de rechange·Three's Company - Livery"
+    },
+    "Fashion_vehicle_1076_V024": {
+      "name": "Hidden Dragon - Livery",
+      "prefixed_name": "Pièces de rechange·Hidden Dragon - Livery"
+    },
+    "Fashion_vehicle_1090_V060a": {
+      "name": "+Friend & Rescue+ - Livery",
+      "prefixed_name": "Pièces de rechange·+Friend & Rescue+ - Livery"
+    },
+    "Fons": {
+      "name": "Fons",
+      "prefixed_name": "Objet·Fons"
+    },
+    "Frame_MangHe_005": {
+      "name": "Guide",
+      "prefixed_name": "Objet·Guide"
+    },
+    "Frame_MangHe_bsj": {
+      "name": "Instant de cœur",
+      "prefixed_name": "Objet·Instant de cœur"
+    },
+    "Frame_MangHe_bsj2": {
+      "name": "Ruée en zone rouge",
+      "prefixed_name": "Objet·Ruée en zone rouge"
+    },
+    "Frame_MangHe_shinku": {
+      "name": "Piste des braises",
+      "prefixed_name": "Objet·Piste des braises"
+    },
+    "Frame_MangHe_summer_01": {
+      "name": "Été sans fin",
+      "prefixed_name": "Objet·Été sans fin"
+    },
+    "Furniture_Gacha_Blue_001": {
+      "name": "Kokoro le motard L1 - Compétence ultime",
+      "prefixed_name": "Objet·Kokoro le motard L1 - Compétence ultime"
+    },
+    "Furniture_Gacha_Blue_002": {
+      "name": "Kokoro le motard L1 - Serment silencieux",
+      "prefixed_name": "Objet·Kokoro le motard L1 - Serment silencieux"
+    },
+    "Furniture_Gacha_Blue_003": {
+      "name": "Kokoro le motard L1 - Déchaîné",
+      "prefixed_name": "Objet·Kokoro le motard L1 - Déchaîné"
+    },
+    "Furniture_Gacha_Blue_004": {
+      "name": "Kokoro le motard L1 - Splendeur",
+      "prefixed_name": "Objet·Kokoro le motard L1 - Splendeur"
+    },
+    "Furniture_Gacha_Blue_005": {
+      "name": "Kokoro le motard L1 - Chasse fulgurante",
+      "prefixed_name": "Objet·Kokoro le motard L1 - Chasse fulgurante"
+    },
+    "Furniture_Gacha_MiniBlack_001": {
+      "name": "Gigaflanelle - Règne des ténèbres",
+      "prefixed_name": "Objet·Gigaflanelle - Règne des ténèbres"
+    },
+    "Furniture_Gacha_MiniBlack_002": {
+      "name": "Gigaflanelle - Pouvoir absolu",
+      "prefixed_name": "Objet·Gigaflanelle - Pouvoir absolu"
+    },
+    "Furniture_Gacha_MiniBlack_003": {
+      "name": "Gigaflanelle - Vitesse éclair",
+      "prefixed_name": "Objet·Gigaflanelle - Vitesse éclair"
+    },
+    "Furniture_Gacha_MiniBlack_004": {
+      "name": "Gigaflanelle - Force exaltée",
+      "prefixed_name": "Objet·Gigaflanelle - Force exaltée"
+    },
+    "Furniture_Gacha_MiniBlack_005": {
+      "name": "Gigaflanelle - Victoires incessantes",
+      "prefixed_name": "Objet·Gigaflanelle - Victoires incessantes"
+    },
+    "Furniture_Gacha_Pink_001": {
+      "name": "Kokoro le motard L3 - Esprit spartiate",
+      "prefixed_name": "Objet·Kokoro le motard L3 - Esprit spartiate"
+    },
+    "Furniture_Gacha_Pink_002": {
+      "name": "Kokoro le motard L3 - Titan inébranlable",
+      "prefixed_name": "Objet·Kokoro le motard L3 - Titan inébranlable"
+    },
+    "Furniture_Gacha_Pink_003": {
+      "name": "Kokoro le motard L3 - Seigneur de guerre",
+      "prefixed_name": "Objet·Kokoro le motard L3 - Seigneur de guerre"
+    },
+    "Furniture_Gacha_Pink_004": {
+      "name": "Kokoro le motard L3 - Gardien indéfectible",
+      "prefixed_name": "Objet·Kokoro le motard L3 - Gardien indéfectible"
+    },
+    "Furniture_Gacha_Pink_005": {
+      "name": "Kokoro le motard L3 - Chevalier filant",
+      "prefixed_name": "Objet·Kokoro le motard L3 - Chevalier filant"
+    },
+    "Furniture_Gacha_Red_001": {
+      "name": "Kokoro le motard L2 - Aura flamboyante",
+      "prefixed_name": "Objet·Kokoro le motard L2 - Aura flamboyante"
+    },
+    "Furniture_Gacha_Red_002": {
+      "name": "Kokoro le motard L2 - Comète ardente",
+      "prefixed_name": "Objet·Kokoro le motard L2 - Comète ardente"
+    },
+    "Furniture_Gacha_Red_003": {
+      "name": "Kokoro le motard L2 - Lion intrépide",
+      "prefixed_name": "Objet·Kokoro le motard L2 - Lion intrépide"
+    },
+    "Furniture_Gacha_Red_004": {
+      "name": "Kokoro le motard L2 - J’aime !",
+      "prefixed_name": "Objet·Kokoro le motard L2 - J’aime !"
+    },
+    "Furniture_Gacha_Red_005": {
+      "name": "Kokoro le motard L2 - Rebelle victorieux",
+      "prefixed_name": "Objet·Kokoro le motard L2 - Rebelle victorieux"
+    },
+    "Furniture_Gacha_eri_001": {
+      "name": "Asahi Inori - Argent lunaire",
+      "prefixed_name": "Objet·Asahi Inori - Argent lunaire"
+    },
+    "Furniture_Gacha_eri_002": {
+      "name": "Asahi Inori - Illusion mouvante",
+      "prefixed_name": "Objet·Asahi Inori - Illusion mouvante"
+    },
+    "Furniture_Gacha_eri_003": {
+      "name": "Asahi Inori - Argentum Persona",
+      "prefixed_name": "Objet·Asahi Inori - Argentum Persona"
+    },
+    "Furniture_Gacha_eri_004": {
+      "name": "Asahi Inori - Lune dans le miroir",
+      "prefixed_name": "Objet·Asahi Inori - Lune dans le miroir"
+    },
+    "Furniture_Gacha_eri_005": {
+      "name": "Asahi Inori - Fabrication galactique",
+      "prefixed_name": "Objet·Asahi Inori - Fabrication galactique"
+    },
+    "Gold": {
+      "name": "Pièce coléoptère",
+      "prefixed_name": "Objet·Pièce coléoptère"
+    },
+    "Pendant_8": {
+      "name": "Petit camarade",
+      "prefixed_name": "Objet·Petit camarade"
+    },
+    "SpecialGift_letter": {
+      "name": "Une lettre écrite à la main",
+      "prefixed_name": "Objet·Une lettre écrite à la main"
+    },
+    "SpecialGift_ticket": {
+      "name": "Ticket pour le Cinéma de Floe",
+      "prefixed_name": "Objet·Ticket pour le Cinéma de Floe"
+    },
+    "Vehicle044": {
+      "name": "Tide",
+      "prefixed_name": "Tide"
+    },
+    "Vehicle045_Skin_3": {
+      "name": "Caution: Graffiti! - Livery",
+      "prefixed_name": "Objet·Caution: Graffiti! - Livery"
+    },
+    "WeaponGacha": {
+      "name": "Tri-clé",
+      "prefixed_name": "Objet·Tri-clé"
+    },
+    "WheelMark_10": {
+      "name": "Hyperflame",
+      "prefixed_name": "Objet·Hyperflame"
+    },
+    "WheelSmoke_10": {
+      "name": "Neonbula",
+      "prefixed_name": "Objet·Neonbula"
+    },
+    "fork_Arachne": {
+      "name": "Eternal Waltz",
+      "prefixed_name": "Arc·Eternal Waltz"
+    },
+    "fork_BitGame": {
+      "name": "Blow up the Crowd",
+      "prefixed_name": "Arc·Blow up the Crowd"
+    },
+    "fork_BitterCake": {
+      "name": "The Good, The Bad, The Bitter",
+      "prefixed_name": "Arc·The Good, The Bad, The Bitter"
+    },
+    "fork_BlackBook": {
+      "name": "Youthful Fantasy",
+      "prefixed_name": "Arc·Youthful Fantasy"
+    },
+    "fork_BlastCandy": {
+      "name": "Fluff of Fearlessness",
+      "prefixed_name": "Arc·Fluff of Fearlessness"
+    },
+    "fork_BoxingCandy": {
+      "name": "Fluff of Fortitude",
+      "prefixed_name": "Arc·Fluff of Fortitude"
+    },
+    "fork_Butterfly": {
+      "name": "Reality Refuge",
+      "prefixed_name": "Arc·Reality Refuge"
+    },
+    "fork_Castle": {
+      "name": "Call of the Twisted City",
+      "prefixed_name": "Arc·Call of the Twisted City"
+    },
+    "fork_Crowbar": {
+      "name": "Time Bandit",
+      "prefixed_name": "Arc·Time Bandit"
+    },
+    "fork_DemonBlade": {
+      "name": "Ravenous Blade",
+      "prefixed_name": "Arc·Ravenous Blade"
+    },
+    "fork_Door": {
+      "name": "The Wrong Gate",
+      "prefixed_name": "Arc·The Wrong Gate"
+    },
+    "fork_GoldRecord": {
+      "name": "Voice of the Voyager",
+      "prefixed_name": "Arc·Voice of the Voyager"
+    },
+    "fork_GoldWool": {
+      "name": "What's Desired",
+      "prefixed_name": "Arc·What's Desired"
+    },
+    "fork_Kite": {
+      "name": "Watch Your Heads!",
+      "prefixed_name": "Arc·Watch Your Heads!"
+    },
+    "fork_KnightCandy": {
+      "name": "Fluff of Ferocity",
+      "prefixed_name": "Arc·Fluff of Ferocity"
+    },
+    "fork_LunarPhase": {
+      "name": "Blushing Mirage",
+      "prefixed_name": "Arc·Blushing Mirage"
+    },
+    "fork_MotorCandy": {
+      "name": "Fluff of Fleetness",
+      "prefixed_name": "Arc·Fluff of Fleetness"
+    },
+    "fork_Nakupeda": {
+      "name": "Your Happiness is Priceless",
+      "prefixed_name": "Arc·Your Happiness is Priceless"
+    },
+    "fork_NestBird": {
+      "name": "Tears Beneath the Mask",
+      "prefixed_name": "Arc·Tears Beneath the Mask"
+    },
+    "fork_PaperPlane": {
+      "name": "Clear Skies",
+      "prefixed_name": "Arc·Clear Skies"
+    },
+    "fork_PoliceRat": {
+      "name": "Hethereau's Keeper",
+      "prefixed_name": "Arc·Hethereau's Keeper"
+    },
+    "fork_Prokaryon": {
+      "name": "Us.",
+      "prefixed_name": "Arc·Us."
+    },
+    "fork_Rose": {
+      "name": "The Last Rose",
+      "prefixed_name": "Arc·The Last Rose"
+    },
+    "fork_ThiefCandy": {
+      "name": "Fluff of Finesse",
+      "prefixed_name": "Arc·Fluff of Finesse"
+    },
+    "fork_TigerTally": {
+      "name": "Ready-Ready",
+      "prefixed_name": "Arc·Ready-Ready"
+    },
+    "fork_Time": {
+      "name": "Marching Beyond Time",
+      "prefixed_name": "Arc·Marching Beyond Time"
+    },
+    "fork_Whale": {
+      "name": "Song of the Whale",
+      "prefixed_name": "Arc·Song of the Whale"
+    },
+    "fork_appliance": {
+      "name": "\"Real Music\"",
+      "prefixed_name": "Arc·\"Real Music\""
+    },
+    "fork_bopu": {
+      "name": "Cosmos Daze, Wild Reverie",
+      "prefixed_name": "Arc·Cosmos Daze, Wild Reverie"
+    },
+    "fork_dustbin": {
+      "name": "Dangerous Game",
+      "prefixed_name": "Arc·Dangerous Game"
+    },
+    "fork_elyms": {
+      "name": "Echoes on Hold",
+      "prefixed_name": "Arc·Echoes on Hold"
+    },
+    "fork_exe": {
+      "name": "Dotted Horizon",
+      "prefixed_name": "Arc·Dotted Horizon"
+    },
+    "fork_jiaojuan": {
+      "name": "Shiny Days",
+      "prefixed_name": "Arc·Shiny Days"
+    },
+    "fork_jingmotingyuan": {
+      "name": "Camellia Society",
+      "prefixed_name": "Arc·Camellia Society"
+    },
+    "fork_koinobori": {
+      "name": "A Time Will Come",
+      "prefixed_name": "Arc·A Time Will Come"
+    },
+    "fork_lingganzhongjiezhe": {
+      "name": "Mind Royale",
+      "prefixed_name": "Arc·Mind Royale"
+    },
+    "fork_mamen": {
+      "name": "Contemplative Cat",
+      "prefixed_name": "Arc·Contemplative Cat"
+    },
+    "fork_mofeikesi": {
+      "name": "Good Boy's Grand Adventure",
+      "prefixed_name": "Arc·Good Boy's Grand Adventure"
+    },
+    "fork_moon": {
+      "name": "Stellar Veil",
+      "prefixed_name": "Arc·Stellar Veil"
+    },
+    "fork_nonos": {
+      "name": "First Step to Success",
+      "prefixed_name": "Arc·First Step to Success"
+    },
+    "fork_oulaquantao": {
+      "name": "Oraora!",
+      "prefixed_name": "Arc·Oraora!"
+    },
+    "fork_prism": {
+      "name": "Far Side of the Moon",
+      "prefixed_name": "Arc·Far Side of the Moon"
+    },
+    "fork_rishi": {
+      "name": "Day Off",
+      "prefixed_name": "Arc·Day Off"
+    },
+    "fork_snowman": {
+      "name": "The Fools' Spring",
+      "prefixed_name": "Arc·The Fools' Spring"
+    },
+    "fork_spider": {
+      "name": "Failing You, Heavy in My Heart",
+      "prefixed_name": "Arc·Failing You, Heavy in My Heart"
+    },
+    "fork_tuansanlang": {
+      "name": "The Great Thief",
+      "prefixed_name": "Arc·The Great Thief"
+    },
+    "fork_twinbirds": {
+      "name": "Crime and Punishment",
+      "prefixed_name": "Arc·Crime and Punishment"
+    },
+    "fork_vine": {
+      "name": "Be Happy",
+      "prefixed_name": "Arc·Be Happy"
+    },
+    "fork_worldrain": {
+      "name": "The Rain That Shook the World",
+      "prefixed_name": "Arc·The Rain That Shook the World"
+    },
+    "fork_wuhuakuang": {
+      "name": "The Forgotten",
+      "prefixed_name": "Arc·The Forgotten"
+    },
+    "fork_wushoutieyu": {
+      "name": "Raging Flames",
+      "prefixed_name": "Arc·Raging Flames"
+    },
+    "fork_yaodao": {
+      "name": "Drawn Blade",
+      "prefixed_name": "Arc·Drawn Blade"
+    },
+    "fork_yuren": {
+      "name": "Umbrella",
+      "prefixed_name": "Arc·Umbrella"
+    },
+    "vehicle026": {
+      "name": "Porsche 918 Spyder",
+      "prefixed_name": "Porsche 918 Spyder"
+    },
+    "vehicle037": {
+      "name": "Porsche 911 Turbo (930)",
+      "prefixed_name": "Porsche 911 Turbo (930)"
+    },
+    "vehicle038": {
+      "name": "Porsche Taycan Turbo GT with Weissach Package",
+      "prefixed_name": "Porsche Taycan Turbo GT with Weissach Package"
+    },
+    "vehicle039": {
+      "name": "Draco",
+      "prefixed_name": "Draco"
+    },
+    "vehicle045": {
+      "name": "Iron Ogre",
+      "prefixed_name": "Iron Ogre"
+    },
+    "vehicle047": {
+      "name": "Prototype Land Overlord 001",
+      "prefixed_name": "Prototype Land Overlord 001"
+    },
+    "weeklycloneboss_selectbox_02": {
+      "name": "Boîte de sélection de matériaux de pèlerinage d’anomalies",
+      "prefixed_name": "Objet·Boîte de sélection de matériaux de pèlerinage d’anomalies"
+    }
+  },
+  "labels": {
+    "arc_records": "Enregistrements",
+    "arc_research": "Recherche d’arc",
+    "arc_research_program": "Programme de recherche d’arc",
+    "board_type": "Type de plateau",
+    "col_item_name": "Nom de l’objet",
+    "col_quantity": "Quantité",
+    "col_roll_result": "Résultat du lancer",
+    "col_time": "Heure de l’acquisition",
+    "dice_roll_records": "Enregistrements des lancers de dés",
+    "limited_board": "Plateau limité",
+    "mystery_box_record": "Historique du gacha",
+    "points_gift": "Cadeau de points",
+    "prefix_arc": "Arc",
+    "prefix_character": "Personnage",
+    "prefix_glider": "Deltaplanes",
+    "prefix_item": "Objet",
+    "prefix_outfit": "Tenue",
+    "prefix_vehicle_module": "Pièces de rechange",
+    "slumberland": "Utorpeur",
+    "standard_board": "Plateau standard"
+  },
+  "locale": "fr",
+  "schema": "nte-dict-locale",
+  "schema_version": 1
+}

@@ -1,0 +1,24 @@
+[package]
+name = "nte-gacha-export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "nte_gacha_export_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+nte-core = { path = "../crates/nte-core" }
+nte-dict = { path = "../crates/nte-dict" }
+nte-export = { path = "../crates/nte-export" }
+nte-ocr = { path = "../crates/nte-ocr" }
+nte-store = { path = "../crates/nte-store" }
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"

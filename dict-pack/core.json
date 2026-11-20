@@ -1,0 +1,1446 @@
+{
+  "gacha_rules": {
+    "fork_lottery_s": {
+      "carry_scope": "pool_group",
+      "hard_pity_s": 60,
+      "hard_up_pity_s": 80,
+      "has_guarantee_s": true,
+      "pickup_win_rate_s": 25,
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s",
+      "soft_pity_start_s": null
+    },
+    "monopoly_limited": {
+      "carry_scope": "pool_group",
+      "hard_pity_s": 90,
+      "hard_up_pity_s": 90,
+      "has_guarantee_s": false,
+      "pickup_win_rate_s": 100,
+      "pool_group": "limited_character",
+      "rule_id": "monopoly_limited",
+      "soft_pity_start_s": 70
+    },
+    "monopoly_standard": {
+      "carry_scope": "pool_group",
+      "hard_pity_s": 90,
+      "hard_up_pity_s": null,
+      "has_guarantee_s": false,
+      "pickup_win_rate_s": null,
+      "pool_group": "standard_character",
+      "rule_id": "monopoly_standard",
+      "soft_pity_start_s": 70
+    },
+    "mystery_box": {
+      "carry_scope": "event_rotation",
+      "hard_pity_s": 15,
+      "hard_up_pity_s": 15,
+      "has_guarantee_s": false,
+      "pickup_win_rate_s": null,
+      "pool_group": "mystery_box",
+      "rule_id": "mystery_box",
+      "soft_pity_start_s": null
+    }
+  },
+  "items": {
+    "1003": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1004": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1008": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "1010": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1019": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "1020": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "1021": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "1023": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1025": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1033": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "1036": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1039": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1042": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1046": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1051": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1052": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1054": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1055": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1056": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1057": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1070": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "1071": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1072": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1073": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1074": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1075": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1076": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1090": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1091": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "1999": {
+      "category": "character",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "BigWorldFurniture_FortuneStall_001": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "BussinessCard_MangHe_005": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "BussinessCard_MangHe_bsj": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "BussinessCard_MangHe_bsj2": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "CharacterUpMaterial_lv3": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "A"
+    },
+    "CityAbility_UpMaterial": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "B"
+    },
+    "CumLotteryCoin_01": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "DiceNormal": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly",
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Dice_ticket_01": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Dice_ticket_02": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Dicelimite": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_1051_rpg_level3_Base": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_1051_rpg_level3_Dye1": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_1051_rpg_level3_Dye2": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_1075_rpg_level2_Base": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_Glide_1004": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Fashion_Glide_1010": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Fashion_Glide_1036": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Fashion_Glide_1042": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Fashion_Glide_1052": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Fashion_Glide_1057": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Fashion_Glide_1071": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Fashion_Glide_1072": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Fashion_Glide_1074": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Fashion_Glide_1075": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Fashion_Glide_1076": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Fashion_Glide_1090": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Fashion_character_1004_01": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1010": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1010_swimsuit": {
+      "category": "outfit",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1019_swimsuit": {
+      "category": "outfit",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1036_03": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1042_02": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1051_07": {
+      "category": "outfit",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1051_swimsuit": {
+      "category": "outfit",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1052_01": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1057_03": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1071_01": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1072_01": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1074_01": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1076_01": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1090_02": {
+      "category": "outfit",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicleSkin_1052_V016": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1004_V021": {
+      "category": "vehicle_module",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1010_V008": {
+      "category": "vehicle_module",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1036_V043": {
+      "category": "vehicle_module",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1042_V013": {
+      "category": "vehicle_module",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1052_V024": {
+      "category": "vehicle_module",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1057_V013": {
+      "category": "vehicle_module",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1071_V010": {
+      "category": "vehicle_module",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1072_V013": {
+      "category": "vehicle_module",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1074_V060b": {
+      "category": "vehicle_module",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1075_V006": {
+      "category": "vehicle_module",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1076_V024": {
+      "category": "vehicle_module",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1090_V060a": {
+      "category": "vehicle_module",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fons": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "A"
+    },
+    "Frame_MangHe_005": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Frame_MangHe_bsj": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Frame_MangHe_bsj2": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Frame_MangHe_shinku": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Frame_MangHe_summer_01": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Furniture_Gacha_Blue_001": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Furniture_Gacha_Blue_002": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Furniture_Gacha_Blue_003": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_Blue_004": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_Blue_005": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_MiniBlack_001": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Furniture_Gacha_MiniBlack_002": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Furniture_Gacha_MiniBlack_003": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_MiniBlack_004": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_MiniBlack_005": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_Pink_001": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Furniture_Gacha_Pink_002": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Furniture_Gacha_Pink_003": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_Pink_004": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_Pink_005": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_Red_001": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Furniture_Gacha_Red_002": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Furniture_Gacha_Red_003": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_Red_004": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_Red_005": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_eri_001": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Furniture_Gacha_eri_002": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "Furniture_Gacha_eri_003": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_eri_004": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Furniture_Gacha_eri_005": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "Gold": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "B"
+    },
+    "Pendant_8": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "SpecialGift_letter": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "SpecialGift_ticket": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "A"
+    },
+    "Vehicle044": {
+      "category": "vehicle",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Vehicle045_Skin_3": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "WeaponGacha": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "WheelMark_10": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "WheelSmoke_10": {
+      "category": "item",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "fork_Arachne": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "fork_BitGame": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "fork_BitterCake": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "fork_BlackBook": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "fork_BlastCandy": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_BoxingCandy": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_Butterfly": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_Castle": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "A"
+    },
+    "fork_Crowbar": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "A"
+    },
+    "fork_DemonBlade": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_Door": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_GoldRecord": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_GoldWool": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_Kite": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "fork_KnightCandy": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_LunarPhase": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_MotorCandy": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_Nakupeda": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "fork_NestBird": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_PaperPlane": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "fork_PoliceRat": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "fork_Prokaryon": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "fork_Rose": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_ThiefCandy": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_TigerTally": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_Time": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_Whale": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_appliance": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "fork_bopu": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "fork_dustbin": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "fork_elyms": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_exe": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_jiaojuan": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "fork_jingmotingyuan": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "fork_koinobori": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "fork_lingganzhongjiezhe": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "fork_mamen": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "fork_mofeikesi": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "fork_moon": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_nonos": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "fork_oulaquantao": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "fork_prism": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_rishi": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "fork_snowman": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "A"
+    },
+    "fork_spider": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "fork_tuansanlang": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "fork_twinbirds": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_vine": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "B"
+    },
+    "fork_worldrain": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_wuhuakuang": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "fork_wushoutieyu": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "fork_yaodao": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "fork_yuren": {
+      "category": "arc",
+      "pool_tags": [
+        "arc_research",
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
+    "vehicle026": {
+      "category": "vehicle",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "vehicle037": {
+      "category": "vehicle",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "vehicle038": {
+      "category": "vehicle",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "vehicle039": {
+      "category": "vehicle",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "vehicle045": {
+      "category": "vehicle",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "vehicle047": {
+      "category": "vehicle",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "weeklycloneboss_selectbox_02": {
+      "category": "item",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    }
+  },
+  "pools": {
+    "CardPool_Character": {
+      "pool_group": "limited_character",
+      "rule_id": "monopoly_limited"
+    },
+    "CardPool_NewRole": {
+      "pool_group": "standard_character",
+      "rule_id": "monopoly_standard"
+    },
+    "ForkLottery_AnHunQu": {
+      "pickup_item_ids": [],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_Canhong": {
+      "pickup_item_ids": [],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_Exe": {
+      "pickup_item_ids": [],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_HeiYu": {
+      "pickup_item_ids": [],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_Kaesi": {
+      "pickup_item_ids": [],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_LingKe": {
+      "pickup_item_ids": [],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_MingYin": {
+      "pickup_item_ids": [],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_Nanali": {
+      "pickup_item_ids": [],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_Xun": {
+      "pickup_item_ids": [],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_YeErMu": {
+      "pickup_item_ids": [],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_Yiluoyi": {
+      "pickup_item_ids": [],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_Zhenhong": {
+      "pickup_item_ids": [],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "Gashapon_MysteryBox": {
+      "pool_group": "mystery_box",
+      "rule_id": "mystery_box"
+    }
+  },
+  "schema": "nte-dict-core",
+  "schema_version": 1
+}

@@ -1,0 +1,792 @@
+{
+  "banners": {
+    "ForkLottery_AnHunQu": "녹턴 특간",
+    "ForkLottery_Canhong": "미혹 특간",
+    "ForkLottery_Exe": "암호키 특간",
+    "ForkLottery_HeiYu": "깃털 특간",
+    "ForkLottery_Kaesi": "사냥꾼 특간",
+    "ForkLottery_LingKe": "만물의 소리 특간",
+    "ForkLottery_MingYin": "해달별 특간",
+    "ForkLottery_Nanali": "타이거 특간",
+    "ForkLottery_Xun": "밝은 달 특간",
+    "ForkLottery_YeErMu": "에코 특간",
+    "ForkLottery_Yiluoyi": "꿈의 문 특간",
+    "ForkLottery_Zhenhong": "결의 특간",
+    "Lottery_Kachimingcheng_ahq": "단꿈에서 깨어날 때",
+    "Lottery_Kachimingcheng_canhong": "현혹의 그림자",
+    "Lottery_Kachimingcheng_changzhu": "기묘한 만남",
+    "Lottery_Kachimingcheng_exe": "오프라인 알고리즘",
+    "Lottery_Kachimingcheng_kaesi": "돌아올 수 없는 길",
+    "Lottery_Kachimingcheng_lingke": "주파수 로밍 중!",
+    "Lottery_Kachimingcheng_mingyin": "찬란한 별",
+    "Lottery_Kachimingcheng_nanali": "초대 가주 넘버원",
+    "Lottery_Kachimingcheng_xun": "달빛 한 잔",
+    "Lottery_Kachimingcheng_yeermu": "디지털 드림",
+    "Lottery_Kachimingcheng_yiluoyi": "생명선",
+    "MangHe_005": "가는 길마다 탄탄대로",
+    "MangHe_bsj2": "폭주의 그림자"
+  },
+  "items": {
+    "1003": {
+      "name": "사키리",
+      "prefixed_name": "캐릭터·사키리"
+    },
+    "1004": {
+      "name": "라크리모사",
+      "prefixed_name": "캐릭터·라크리모사"
+    },
+    "1008": {
+      "name": "스키아",
+      "prefixed_name": "캐릭터·스키아"
+    },
+    "1010": {
+      "name": "나나리",
+      "prefixed_name": "캐릭터·나나리"
+    },
+    "1019": {
+      "name": "민트",
+      "prefixed_name": "캐릭터·민트"
+    },
+    "1020": {
+      "name": "하니엘",
+      "prefixed_name": "캐릭터·하니엘"
+    },
+    "1021": {
+      "name": "에드가",
+      "prefixed_name": "캐릭터·에드가"
+    },
+    "1023": {
+      "name": "백장",
+      "prefixed_name": "캐릭터·백장"
+    },
+    "1025": {
+      "name": "하토르",
+      "prefixed_name": "캐릭터·하토르"
+    },
+    "1033": {
+      "name": "아들러",
+      "prefixed_name": "캐릭터·아들러"
+    },
+    "1036": {
+      "name": "잔홍",
+      "prefixed_name": "캐릭터·잔홍"
+    },
+    "1039": {
+      "name": "파디아",
+      "prefixed_name": "캐릭터·파디아"
+    },
+    "1042": {
+      "name": "레이븐",
+      "prefixed_name": "캐릭터·레이븐"
+    },
+    "1046": {
+      "name": "「제로」",
+      "prefixed_name": "캐릭터·「제로」"
+    },
+    "1051": {
+      "name": "「제로」",
+      "prefixed_name": "캐릭터·「제로」"
+    },
+    "1052": {
+      "name": "호토리",
+      "prefixed_name": "캐릭터·호토리"
+    },
+    "1054": {
+      "name": "다포딜",
+      "prefixed_name": "캐릭터·다포딜"
+    },
+    "1055": {
+      "name": "구원",
+      "prefixed_name": "캐릭터·구원"
+    },
+    "1056": {
+      "name": "라크리모사",
+      "prefixed_name": "캐릭터·라크리모사"
+    },
+    "1057": {
+      "name": "아카네 린",
+      "prefixed_name": "캐릭터·아카네 린"
+    },
+    "1070": {
+      "name": "우미츠키",
+      "prefixed_name": "캐릭터·우미츠키"
+    },
+    "1071": {
+      "name": "카오스",
+      "prefixed_name": "캐릭터·카오스"
+    },
+    "1072": {
+      "name": "링코",
+      "prefixed_name": "캐릭터·링코"
+    },
+    "1073": {
+      "name": "치즈",
+      "prefixed_name": "캐릭터·치즈"
+    },
+    "1074": {
+      "name": "Exe",
+      "prefixed_name": "캐릭터·Exe"
+    },
+    "1075": {
+      "name": "일로이",
+      "prefixed_name": "캐릭터·일로이"
+    },
+    "1076": {
+      "name": "신쿠",
+      "prefixed_name": "캐릭터·신쿠"
+    },
+    "1090": {
+      "name": "엘림",
+      "prefixed_name": "캐릭터·엘림"
+    },
+    "1091": {
+      "name": "라크리모사",
+      "prefixed_name": "캐릭터·라크리모사"
+    },
+    "BigWorldFurniture_FortuneStall_001": {
+      "name": "이동식 점술 노점",
+      "prefixed_name": "아이템·이동식 점술 노점"
+    },
+    "BussinessCard_MangHe_005": {
+      "name": "광활한 거리",
+      "prefixed_name": "아이템·광활한 거리"
+    },
+    "BussinessCard_MangHe_bsj": {
+      "name": "트랙 위의 실루엣",
+      "prefixed_name": "아이템·트랙 위의 실루엣"
+    },
+    "BussinessCard_MangHe_bsj2": {
+      "name": "듀얼 러시",
+      "prefixed_name": "아이템·듀얼 러시"
+    },
+    "CharacterUpMaterial_lv3": {
+      "name": "특급 헌터 가이드",
+      "prefixed_name": "아이템·특급 헌터 가이드"
+    },
+    "CityAbility_UpMaterial": {
+      "name": "꿈 없는 씨앗",
+      "prefixed_name": "아이템·꿈 없는 씨앗"
+    },
+    "CumLotteryCoin_01": {
+      "name": "행운의 동전",
+      "prefixed_name": "아이템·행운의 동전"
+    },
+    "DiceNormal": {
+      "name": "기만의 주사위",
+      "prefixed_name": "아이템·기만의 주사위"
+    },
+    "Dice_ticket_01": {
+      "name": "탈차원 기물",
+      "prefixed_name": "아이템·탈차원 기물"
+    },
+    "Dice_ticket_02": {
+      "name": "방향치 기물",
+      "prefixed_name": "아이템·방향치 기물"
+    },
+    "Dicelimite": {
+      "name": "진실의 주사위",
+      "prefixed_name": "아이템·진실의 주사위"
+    },
+    "Fashion_1051_rpg_level3_Base": {
+      "name": "수훈의 날",
+      "prefixed_name": "아이템·수훈의 날"
+    },
+    "Fashion_1051_rpg_level3_Dye1": {
+      "name": "수훈의 날·적심",
+      "prefixed_name": "아이템·수훈의 날·적심"
+    },
+    "Fashion_1051_rpg_level3_Dye2": {
+      "name": "수훈의 날·낙성",
+      "prefixed_name": "아이템·수훈의 날·낙성"
+    },
+    "Fashion_1075_rpg_level2_Base": {
+      "name": "아크메이지",
+      "prefixed_name": "아이템·아크메이지"
+    },
+    "Fashion_Glide_1004": {
+      "name": "토마토 듀오",
+      "prefixed_name": "코스튬·토마토 듀오"
+    },
+    "Fashion_Glide_1010": {
+      "name": "이인자의 이인자",
+      "prefixed_name": "코스튬·이인자의 이인자"
+    },
+    "Fashion_Glide_1036": {
+      "name": "적련",
+      "prefixed_name": "코스튬·적련"
+    },
+    "Fashion_Glide_1042": {
+      "name": "징조의 새",
+      "prefixed_name": "코스튬·징조의 새"
+    },
+    "Fashion_Glide_1052": {
+      "name": "유란",
+      "prefixed_name": "코스튬·유란"
+    },
+    "Fashion_Glide_1057": {
+      "name": "방황의 날",
+      "prefixed_name": "코스튬·방황의 날"
+    },
+    "Fashion_Glide_1071": {
+      "name": "스카이 라이더",
+      "prefixed_name": "코스튬·스카이 라이더"
+    },
+    "Fashion_Glide_1072": {
+      "name": "슈퍼 악령 납시오!",
+      "prefixed_name": "코스튬·슈퍼 악령 납시오!"
+    },
+    "Fashion_Glide_1074": {
+      "name": "Y의 손",
+      "prefixed_name": "코스튬·Y의 손"
+    },
+    "Fashion_Glide_1075": {
+      "name": "양 헬리콥터",
+      "prefixed_name": "코스튬·양 헬리콥터"
+    },
+    "Fashion_Glide_1076": {
+      "name": "해를 삼킨 그림자",
+      "prefixed_name": "코스튬·해를 삼킨 그림자"
+    },
+    "Fashion_Glide_1090": {
+      "name": "나들이 앵커",
+      "prefixed_name": "코스튬·나들이 앵커"
+    },
+    "Fashion_character_1004_01": {
+      "name": "금빛 교향시",
+      "prefixed_name": "코스튬·금빛 교향시"
+    },
+    "Fashion_character_1010": {
+      "name": "화려한 발차기",
+      "prefixed_name": "코스튬·화려한 발차기"
+    },
+    "Fashion_character_1010_swimsuit": {
+      "name": "햇살의 파도타기",
+      "prefixed_name": "코스튬·햇살의 파도타기"
+    },
+    "Fashion_character_1019_swimsuit": {
+      "name": "씨솔트 별사탕",
+      "prefixed_name": "코스튬·씨솔트 별사탕"
+    },
+    "Fashion_character_1036_03": {
+      "name": "가을의 여유",
+      "prefixed_name": "코스튬·가을의 여유"
+    },
+    "Fashion_character_1042_02": {
+      "name": "적과 흑",
+      "prefixed_name": "코스튬·적과 흑"
+    },
+    "Fashion_character_1051_07": {
+      "name": "환상의 콤비",
+      "prefixed_name": "코스튬·환상의 콤비"
+    },
+    "Fashion_character_1051_swimsuit": {
+      "name": "한여름의 푸른빛",
+      "prefixed_name": "코스튬·한여름의 푸른빛"
+    },
+    "Fashion_character_1052_01": {
+      "name": "고급 난초",
+      "prefixed_name": "코스튬·고급 난초"
+    },
+    "Fashion_character_1057_03": {
+      "name": "슈퍼스타",
+      "prefixed_name": "코스튬·슈퍼스타"
+    },
+    "Fashion_character_1071_01": {
+      "name": "화창한 하루",
+      "prefixed_name": "코스튬·화창한 하루"
+    },
+    "Fashion_character_1072_01": {
+      "name": "우주 여행",
+      "prefixed_name": "코스튬·우주 여행"
+    },
+    "Fashion_character_1074_01": {
+      "name": "푸른 눈",
+      "prefixed_name": "코스튬·푸른 눈"
+    },
+    "Fashion_character_1076_01": {
+      "name": "테라시 여고생",
+      "prefixed_name": "코스튬·테라시 여고생"
+    },
+    "Fashion_character_1090_02": {
+      "name": "꽃밭의 추억",
+      "prefixed_name": "코스튬·꽃밭의 추억"
+    },
+    "Fashion_vehicleSkin_1052_V016": {
+      "name": "Golden Breeze - Livery",
+      "prefixed_name": "아이템·Golden Breeze - Livery"
+    },
+    "Fashion_vehicle_1004_V021": {
+      "name": "Ketchup Cruise - Livery",
+      "prefixed_name": "튜닝 부품·Ketchup Cruise - Livery"
+    },
+    "Fashion_vehicle_1010_V008": {
+      "name": "Tiger Incoming! - Livery",
+      "prefixed_name": "튜닝 부품·Tiger Incoming! - Livery"
+    },
+    "Fashion_vehicle_1036_V043": {
+      "name": "Sandy Mirage - Livery",
+      "prefixed_name": "튜닝 부품·Sandy Mirage - Livery"
+    },
+    "Fashion_vehicle_1042_V013": {
+      "name": "Nightplume - Livery",
+      "prefixed_name": "튜닝 부품·Nightplume - Livery"
+    },
+    "Fashion_vehicle_1052_V024": {
+      "name": "Autumn Haze - Livery",
+      "prefixed_name": "튜닝 부품·Autumn Haze - Livery"
+    },
+    "Fashion_vehicle_1057_V013": {
+      "name": "Starbeat Rush - Livery",
+      "prefixed_name": "튜닝 부품·Starbeat Rush - Livery"
+    },
+    "Fashion_vehicle_1071_V010": {
+      "name": "Hound Blitz - Livery",
+      "prefixed_name": "튜닝 부품·Hound Blitz - Livery"
+    },
+    "Fashion_vehicle_1072_V013": {
+      "name": "Turbo Linko Set",
+      "prefixed_name": "튜닝 부품·Turbo Linko Set"
+    },
+    "Fashion_vehicle_1074_V060b": {
+      "name": "executer - Livery",
+      "prefixed_name": "튜닝 부품·executer - Livery"
+    },
+    "Fashion_vehicle_1075_V006": {
+      "name": "Three's Company - Livery",
+      "prefixed_name": "튜닝 부품·Three's Company - Livery"
+    },
+    "Fashion_vehicle_1076_V024": {
+      "name": "Hidden Dragon - Livery",
+      "prefixed_name": "튜닝 부품·Hidden Dragon - Livery"
+    },
+    "Fashion_vehicle_1090_V060a": {
+      "name": "+Friend & Rescue+ - Livery",
+      "prefixed_name": "튜닝 부품·+Friend & Rescue+ - Livery"
+    },
+    "Fons": {
+      "name": "폰즈",
+      "prefixed_name": "아이템·폰즈"
+    },
+    "Frame_MangHe_005": {
+      "name": "길 찾기",
+      "prefixed_name": "아이템·길 찾기"
+    },
+    "Frame_MangHe_bsj": {
+      "name": "두근거리는 순간",
+      "prefixed_name": "아이템·두근거리는 순간"
+    },
+    "Frame_MangHe_bsj2": {
+      "name": "제로백",
+      "prefixed_name": "아이템·제로백"
+    },
+    "Frame_MangHe_shinku": {
+      "name": "재의 궤적",
+      "prefixed_name": "아이템·재의 궤적"
+    },
+    "Frame_MangHe_summer_01": {
+      "name": "느긋한 여름날",
+      "prefixed_name": "아이템·느긋한 여름날"
+    },
+    "Furniture_Gacha_Blue_001": {
+      "name": "코코로 라이더 L1-필살 일격",
+      "prefixed_name": "아이템·코코로 라이더 L1-필살 일격"
+    },
+    "Furniture_Gacha_Blue_002": {
+      "name": "코코로 라이더 L1-침묵의 서약",
+      "prefixed_name": "아이템·코코로 라이더 L1-침묵의 서약"
+    },
+    "Furniture_Gacha_Blue_003": {
+      "name": "코코로 라이더 L1-정점의 자태",
+      "prefixed_name": "아이템·코코로 라이더 L1-정점의 자태"
+    },
+    "Furniture_Gacha_Blue_004": {
+      "name": "코코로 라이더 L1-영웅의 풍모",
+      "prefixed_name": "아이템·코코로 라이더 L1-영웅의 풍모"
+    },
+    "Furniture_Gacha_Blue_005": {
+      "name": "코코로 라이더 L1-별빛 사냥",
+      "prefixed_name": "아이템·코코로 라이더 L1-별빛 사냥"
+    },
+    "Furniture_Gacha_MiniBlack_001": {
+      "name": "폭주 몽글몽글-어둠의 강림",
+      "prefixed_name": "아이템·폭주 몽글몽글-어둠의 강림"
+    },
+    "Furniture_Gacha_MiniBlack_002": {
+      "name": "폭주 몽글몽글-절대적인 힘",
+      "prefixed_name": "아이템·폭주 몽글몽글-절대적인 힘"
+    },
+    "Furniture_Gacha_MiniBlack_003": {
+      "name": "폭주 몽글몽글-전광석화",
+      "prefixed_name": "아이템·폭주 몽글몽글-전광석화"
+    },
+    "Furniture_Gacha_MiniBlack_004": {
+      "name": "폭주 몽글몽글-위대한 힘",
+      "prefixed_name": "아이템·폭주 몽글몽글-위대한 힘"
+    },
+    "Furniture_Gacha_MiniBlack_005": {
+      "name": "폭주 몽글몽글-불패의 자태",
+      "prefixed_name": "아이템·폭주 몽글몽글-불패의 자태"
+    },
+    "Furniture_Gacha_Pink_001": {
+      "name": "코코로 라이더 L3-천군만마",
+      "prefixed_name": "아이템·코코로 라이더 L3-천군만마"
+    },
+    "Furniture_Gacha_Pink_002": {
+      "name": "코코로 라이더 L3-불굴의 의지",
+      "prefixed_name": "아이템·코코로 라이더 L3-불굴의 의지"
+    },
+    "Furniture_Gacha_Pink_003": {
+      "name": "코코로 라이더 L3-전투의 자세",
+      "prefixed_name": "아이템·코코로 라이더 L3-전투의 자세"
+    },
+    "Furniture_Gacha_Pink_004": {
+      "name": "코코로 라이더 L3-굳건한 수호자",
+      "prefixed_name": "아이템·코코로 라이더 L3-굳건한 수호자"
+    },
+    "Furniture_Gacha_Pink_005": {
+      "name": "코코로 라이더 L3-기사의 날아차기",
+      "prefixed_name": "아이템·코코로 라이더 L3-기사의 날아차기"
+    },
+    "Furniture_Gacha_Red_001": {
+      "name": "코코로 라이더 L2-섬광 돌진",
+      "prefixed_name": "아이템·코코로 라이더 L2-섬광 돌진"
+    },
+    "Furniture_Gacha_Red_002": {
+      "name": "코코로 라이더 L2-불꽃 유성",
+      "prefixed_name": "아이템·코코로 라이더 L2-불꽃 유성"
+    },
+    "Furniture_Gacha_Red_003": {
+      "name": "코코로 라이더 L2-두려움 없는 용기",
+      "prefixed_name": "아이템·코코로 라이더 L2-두려움 없는 용기"
+    },
+    "Furniture_Gacha_Red_004": {
+      "name": "코코로 라이더 L2-신사의 좋아요",
+      "prefixed_name": "아이템·코코로 라이더 L2-신사의 좋아요"
+    },
+    "Furniture_Gacha_Red_005": {
+      "name": "코코로 라이더 L2-승리의 법칙",
+      "prefixed_name": "아이템·코코로 라이더 L2-승리의 법칙"
+    },
+    "Furniture_Gacha_eri_001": {
+      "name": "아사히 이노리-은빛 황혼",
+      "prefixed_name": "아이템·아사히 이노리-은빛 황혼"
+    },
+    "Furniture_Gacha_eri_002": {
+      "name": "아사히 이노리-덧없는 환상",
+      "prefixed_name": "아이템·아사히 이노리-덧없는 환상"
+    },
+    "Furniture_Gacha_eri_003": {
+      "name": "아사히 이노리-은빛 가면",
+      "prefixed_name": "아이템·아사히 이노리-은빛 가면"
+    },
+    "Furniture_Gacha_eri_004": {
+      "name": "아사히 이노리-거울에 비친 달",
+      "prefixed_name": "아이템·아사히 이노리-거울에 비친 달"
+    },
+    "Furniture_Gacha_eri_005": {
+      "name": "아사히 이노리-은하의 허상",
+      "prefixed_name": "아이템·아사히 이노리-은하의 허상"
+    },
+    "Gold": {
+      "name": "비틀 코인",
+      "prefixed_name": "아이템·비틀 코인"
+    },
+    "Pendant_8": {
+      "name": "작은 친구",
+      "prefixed_name": "아이템·작은 친구"
+    },
+    "SpecialGift_letter": {
+      "name": "손 편지 한 통",
+      "prefixed_name": "아이템·손 편지 한 통"
+    },
+    "SpecialGift_ticket": {
+      "name": "유빙 극장 티켓",
+      "prefixed_name": "아이템·유빙 극장 티켓"
+    },
+    "Vehicle044": {
+      "name": "Tide",
+      "prefixed_name": "Tide"
+    },
+    "Vehicle045_Skin_3": {
+      "name": "Caution: Graffiti! - Livery",
+      "prefixed_name": "아이템·Caution: Graffiti! - Livery"
+    },
+    "WeaponGacha": {
+      "name": "삼중 열쇠",
+      "prefixed_name": "아이템·삼중 열쇠"
+    },
+    "WheelMark_10": {
+      "name": "Hyperflame",
+      "prefixed_name": "아이템·Hyperflame"
+    },
+    "WheelSmoke_10": {
+      "name": "Neonbula",
+      "prefixed_name": "아이템·Neonbula"
+    },
+    "fork_Arachne": {
+      "name": "Eternal Waltz",
+      "prefixed_name": "아크·Eternal Waltz"
+    },
+    "fork_BitGame": {
+      "name": "Blow up the Crowd",
+      "prefixed_name": "아크·Blow up the Crowd"
+    },
+    "fork_BitterCake": {
+      "name": "The Good, The Bad, The Bitter",
+      "prefixed_name": "아크·The Good, The Bad, The Bitter"
+    },
+    "fork_BlackBook": {
+      "name": "Youthful Fantasy",
+      "prefixed_name": "아크·Youthful Fantasy"
+    },
+    "fork_BlastCandy": {
+      "name": "Fluff of Fearlessness",
+      "prefixed_name": "아크·Fluff of Fearlessness"
+    },
+    "fork_BoxingCandy": {
+      "name": "Fluff of Fortitude",
+      "prefixed_name": "아크·Fluff of Fortitude"
+    },
+    "fork_Butterfly": {
+      "name": "Reality Refuge",
+      "prefixed_name": "아크·Reality Refuge"
+    },
+    "fork_Castle": {
+      "name": "Call of the Twisted City",
+      "prefixed_name": "아크·Call of the Twisted City"
+    },
+    "fork_Crowbar": {
+      "name": "Time Bandit",
+      "prefixed_name": "아크·Time Bandit"
+    },
+    "fork_DemonBlade": {
+      "name": "Ravenous Blade",
+      "prefixed_name": "아크·Ravenous Blade"
+    },
+    "fork_Door": {
+      "name": "The Wrong Gate",
+      "prefixed_name": "아크·The Wrong Gate"
+    },
+    "fork_GoldRecord": {
+      "name": "Voice of the Voyager",
+      "prefixed_name": "아크·Voice of the Voyager"
+    },
+    "fork_GoldWool": {
+      "name": "What's Desired",
+      "prefixed_name": "아크·What's Desired"
+    },
+    "fork_Kite": {
+      "name": "Watch Your Heads!",
+      "prefixed_name": "아크·Watch Your Heads!"
+    },
+    "fork_KnightCandy": {
+      "name": "Fluff of Ferocity",
+      "prefixed_name": "아크·Fluff of Ferocity"
+    },
+    "fork_LunarPhase": {
+      "name": "Blushing Mirage",
+      "prefixed_name": "아크·Blushing Mirage"
+    },
+    "fork_MotorCandy": {
+      "name": "Fluff of Fleetness",
+      "prefixed_name": "아크·Fluff of Fleetness"
+    },
+    "fork_Nakupeda": {
+      "name": "Your Happiness is Priceless",
+      "prefixed_name": "아크·Your Happiness is Priceless"
+    },
+    "fork_NestBird": {
+      "name": "Tears Beneath the Mask",
+      "prefixed_name": "아크·Tears Beneath the Mask"
+    },
+    "fork_PaperPlane": {
+      "name": "Clear Skies",
+      "prefixed_name": "아크·Clear Skies"
+    },
+    "fork_PoliceRat": {
+      "name": "Hethereau's Keeper",
+      "prefixed_name": "아크·Hethereau's Keeper"
+    },
+    "fork_Prokaryon": {
+      "name": "Us.",
+      "prefixed_name": "아크·Us."
+    },
+    "fork_Rose": {
+      "name": "The Last Rose",
+      "prefixed_name": "아크·The Last Rose"
+    },
+    "fork_ThiefCandy": {
+      "name": "Fluff of Finesse",
+      "prefixed_name": "아크·Fluff of Finesse"
+    },
+    "fork_TigerTally": {
+      "name": "Ready-Ready",
+      "prefixed_name": "아크·Ready-Ready"
+    },
+    "fork_Time": {
+      "name": "Marching Beyond Time",
+      "prefixed_name": "아크·Marching Beyond Time"
+    },
+    "fork_Whale": {
+      "name": "Song of the Whale",
+      "prefixed_name": "아크·Song of the Whale"
+    },
+    "fork_appliance": {
+      "name": "\"Real Music\"",
+      "prefixed_name": "아크·\"Real Music\""
+    },
+    "fork_bopu": {
+      "name": "Cosmos Daze, Wild Reverie",
+      "prefixed_name": "아크·Cosmos Daze, Wild Reverie"
+    },
+    "fork_dustbin": {
+      "name": "Dangerous Game",
+      "prefixed_name": "아크·Dangerous Game"
+    },
+    "fork_elyms": {
+      "name": "Echoes on Hold",
+      "prefixed_name": "아크·Echoes on Hold"
+    },
+    "fork_exe": {
+      "name": "Dotted Horizon",
+      "prefixed_name": "아크·Dotted Horizon"
+    },
+    "fork_jiaojuan": {
+      "name": "Shiny Days",
+      "prefixed_name": "아크·Shiny Days"
+    },
+    "fork_jingmotingyuan": {
+      "name": "Camellia Society",
+      "prefixed_name": "아크·Camellia Society"
+    },
+    "fork_koinobori": {
+      "name": "A Time Will Come",
+      "prefixed_name": "아크·A Time Will Come"
+    },
+    "fork_lingganzhongjiezhe": {
+      "name": "Mind Royale",
+      "prefixed_name": "아크·Mind Royale"
+    },
+    "fork_mamen": {
+      "name": "Contemplative Cat",
+      "prefixed_name": "아크·Contemplative Cat"
+    },
+    "fork_mofeikesi": {
+      "name": "Good Boy's Grand Adventure",
+      "prefixed_name": "아크·Good Boy's Grand Adventure"
+    },
+    "fork_moon": {
+      "name": "Stellar Veil",
+      "prefixed_name": "아크·Stellar Veil"
+    },
+    "fork_nonos": {
+      "name": "First Step to Success",
+      "prefixed_name": "아크·First Step to Success"
+    },
+    "fork_oulaquantao": {
+      "name": "Oraora!",
+      "prefixed_name": "아크·Oraora!"
+    },
+    "fork_prism": {
+      "name": "Far Side of the Moon",
+      "prefixed_name": "아크·Far Side of the Moon"
+    },
+    "fork_rishi": {
+      "name": "Day Off",
+      "prefixed_name": "아크·Day Off"
+    },
+    "fork_snowman": {
+      "name": "The Fools' Spring",
+      "prefixed_name": "아크·The Fools' Spring"
+    },
+    "fork_spider": {
+      "name": "Failing You, Heavy in My Heart",
+      "prefixed_name": "아크·Failing You, Heavy in My Heart"
+    },
+    "fork_tuansanlang": {
+      "name": "The Great Thief",
+      "prefixed_name": "아크·The Great Thief"
+    },
+    "fork_twinbirds": {
+      "name": "Crime and Punishment",
+      "prefixed_name": "아크·Crime and Punishment"
+    },
+    "fork_vine": {
+      "name": "Be Happy",
+      "prefixed_name": "아크·Be Happy"
+    },
+    "fork_worldrain": {
+      "name": "The Rain That Shook the World",
+      "prefixed_name": "아크·The Rain That Shook the World"
+    },
+    "fork_wuhuakuang": {
+      "name": "The Forgotten",
+      "prefixed_name": "아크·The Forgotten"
+    },
+    "fork_wushoutieyu": {
+      "name": "Raging Flames",
+      "prefixed_name": "아크·Raging Flames"
+    },
+    "fork_yaodao": {
+      "name": "Drawn Blade",
+      "prefixed_name": "아크·Drawn Blade"
+    },
+    "fork_yuren": {
+      "name": "Umbrella",
+      "prefixed_name": "아크·Umbrella"
+    },
+    "vehicle026": {
+      "name": "Porsche 918 Spyder",
+      "prefixed_name": "Porsche 918 Spyder"
+    },
+    "vehicle037": {
+      "name": "Porsche 911 Turbo (930)",
+      "prefixed_name": "Porsche 911 Turbo (930)"
+    },
+    "vehicle038": {
+      "name": "Porsche Taycan Turbo GT with Weissach Package",
+      "prefixed_name": "Porsche Taycan Turbo GT with Weissach Package"
+    },
+    "vehicle039": {
+      "name": "Draco",
+      "prefixed_name": "Draco"
+    },
+    "vehicle045": {
+      "name": "Iron Ogre",
+      "prefixed_name": "Iron Ogre"
+    },
+    "vehicle047": {
+      "name": "Prototype Land Overlord 001",
+      "prefixed_name": "Prototype Land Overlord 001"
+    },
+    "weeklycloneboss_selectbox_02": {
+      "name": "이상 순례 재료 선택상자",
+      "prefixed_name": "아이템·이상 순례 재료 선택상자"
+    }
+  },
+  "labels": {
+    "arc_records": "연구 모집 기록",
+    "arc_research": "아크 연구 모집",
+    "arc_research_program": "아크 연구 모집 계획",
+    "board_type": "보드 유형",
+    "col_item_name": "아이템 이름",
+    "col_quantity": "사용 수량",
+    "col_roll_result": "주사위 숫자",
+    "col_time": "획득 시간",
+    "dice_roll_records": "주사위 기록",
+    "limited_board": "한정 보드",
+    "mystery_box_record": "럭키드로우 기록",
+    "points_gift": "포인트 선물",
+    "prefix_arc": "아크",
+    "prefix_character": "캐릭터",
+    "prefix_glider": "글라이더",
+    "prefix_item": "아이템",
+    "prefix_outfit": "코스튬",
+    "prefix_vehicle_module": "튜닝 부품",
+    "slumberland": "안식의 땅",
+    "standard_board": "표준 보드"
+  },
+  "locale": "ko",
+  "schema": "nte-dict-locale",
+  "schema_version": 1
+}

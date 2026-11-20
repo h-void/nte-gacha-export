@@ -1,0 +1,133 @@
+import { create } from 'zustand'
+import {
+  type AppInfo,
+  type BackupEntry,
+  type GachaRecord,
+  type PoolGroup,
+  type ProfileMeta,
+  type ProfileOverview,
+  backendApi,
+} from '@/api/bridge'
+import i18n from '@/locales/i18n'
+import type { UiLocaleCode } from '@/locales/resources'
+
+export type NavTab = 'dashboard' | 'import' | 'review' | 'history' | 'settings'
+export type ThemeMode = 'dark' | 'light'
+export type OcrPreference = 'tiny' | 'small' | 'native'
+
+interface AppStoreState {
+  activeTab: NavTab
+  activePool: PoolGroup
+  theme: ThemeMode
+  locale: UiLocaleCode
+  ocrPreference: OcrPreference
+  appInfo: AppInfo | null
+  profiles: ProfileMeta[]
+  activeProfileId: string
+  overview: ProfileOverview | null
+  recordsByPool: Record<PoolGroup, GachaRecord[]>
+  backups: BackupEntry[]
+  loading: boolean
+  error: string | null
+
+  setActiveTab: (tab: NavTab) => void
+  setActivePool: (pool: PoolGroup) => void
+  setTheme: (theme: ThemeMode) => void
+  setLocale: (locale: UiLocaleCode) => void
+  setOcrPreference: (pref: OcrPreference) => void
+  setActiveProfileId: (id: string) => Promise<void>
+  bootstrap: () => Promise<void>
+  refreshActiveProfile: () => Promise<void>
+}
+
+const emptyRecords: Record<PoolGroup, GachaRecord[]> = {
+  limited_character: [],
+  standard_character: [],
+  arc_research: [],
+  mystery_box: [],
+}
+
+export const useAppStore = create<AppStoreState>((set, get) => ({
+  activeTab: 'dashboard',
+  activePool: 'limited_character',
+  theme: 'dark',
+  locale: (i18n.language === 'zh-CN' ? 'zh-Hans' : (i18n.language as UiLocaleCode)) || 'zh-Hans',
+  ocrPreference: 'tiny',
+  appInfo: null,
+  profiles: [],
+  activeProfileId: 'default',
+  overview: null,
+  recordsByPool: emptyRecords,
+  backups: [],
+  loading: false,
+  error: null,
+
+  setActiveTab: (activeTab) => set({ activeTab }),
+  setActivePool: (activePool) => set({ activePool }),
+
+  setTheme: (theme) => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.toggle('dark', theme === 'dark')
+      window.localStorage.setItem('nte-theme', theme)
+    }
+    set({ theme })
+  },
+
+  setLocale: (locale) => {
+    void i18n.changeLanguage(locale)
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('nte-locale', locale)
+    }
+    set({ locale })
+  },
+
+  setOcrPreference: (ocrPreference) => set({ ocrPreference }),
+
+  setActiveProfileId: async (id) => {
+    set({ activeProfileId: id })
+    await get().refreshActiveProfile()
+  },
+
+  bootstrap: async () => {
+    set({ loading: true, error: null })
+    try {
+      const [appInfo, profiles] = await Promise.all([
+        backendApi.getAppInfo(),
+        backendApi.listProfiles(),
+      ])
+      const activeProfileId = profiles[0]?.profile_id ?? 'default'
+      set({ appInfo, profiles, activeProfileId })
+      await get().refreshActiveProfile()
+    } catch (err) {
+      set({ error: err instanceof Error ? err.message : String(err) })
+    } finally {
+      set({ loading: false })
+    }
+  },
+
+  refreshActiveProfile: async () => {
+    const profileId = get().activeProfileId
+    try {
+      const [overview, lim, std, arc, box, backups] = await Promise.all([
+        backendApi.getProfileOverview(profileId),
+        backendApi.getPoolRecords(profileId, 'limited_character'),
+        backendApi.getPoolRecords(profileId, 'standard_character'),
+        backendApi.getPoolRecords(profileId, 'arc_research'),
+        backendApi.getPoolRecords(profileId, 'mystery_box'),
+        backendApi.listBackups(profileId),
+      ])
+      set({
+        overview,
+        backups,
+        recordsByPool: {
+          limited_character: lim,
+          standard_character: std,
+          arc_research: arc,
+          mystery_box: box,
+        },
+      })
+    } catch (err) {
+      set({ error: err instanceof Error ? err.message : String(err) })
+    }
+  },
+}))

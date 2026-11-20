@@ -1,0 +1,35 @@
+{
+  "checksums_sha256": {
+    "banner-occurrences.json": "397be5f6c18841a8ce58ed80f68cb2759fec038d2250f7ca109fb0130c068a96",
+    "core.json": "866abdfc5571b2b35526bad5f5d8d777aa094da30f3dbd91f548325c578b520f",
+    "locales/de.json": "7a1c4d93ff82964b32154a03e9dd3cff1e4ef3907073fc87ee5d388df2e0b393",
+    "locales/en.json": "a40c33ce12f3d7c602b93ab467f82abad2dfe7ca6b0e23d76369f75e9921f213",
+    "locales/es.json": "eae31cf8f553ef33c75dac315d30b15697315959d32d5c807e8cd7e1517996da",
+    "locales/fr.json": "d0bb8033aa3599fc854c7eaed33cf9bde7e86db9f00ea369fa63be96e162028e",
+    "locales/ja.json": "0c46c94e1e49a97eec508aeda2f7c4ff7fc130840edd7b374c9a1e7eba9cdb22",
+    "locales/ko.json": "8a6f6f81cd7d476c4e354b338a97159d3254bce76c16ecfc46251732c7430307",
+    "locales/ru.json": "cadb1127660be6b6e0c29023490c341335883adf5f588f615342c4dbaa052c7f",
+    "locales/zh-CN.json": "9c5017ae4bf677e0fbe3501fb56407dbc7d46112b7da3321b7d3985edf0fbeb9",
+    "locales/zh-Hans.json": "67e765a7dfa4cbbf3d10b6dcc67dc083b7646035c7a10ce6295f0cf76d0dc8b6",
+    "locales/zh-Hant.json": "5cb08540b5b3017898aedf3d52bf32de566910e0d952a1b2ca4794e8743245f7"
+  },
+  "game_version": "1.5",
+  "generated_at": "2026-11-20T21:15:06Z",
+  "item_count": 185,
+  "locales": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "ja",
+    "ko",
+    "ru",
+    "zh-CN",
+    "zh-Hans",
+    "zh-Hant"
+  ],
+  "pack_version": "2026.11.20",
+  "schema": "nte-dict-manifest",
+  "schema_version": 1,
+  "source": "Waifus-Grace/NTE_Assets"
+}
