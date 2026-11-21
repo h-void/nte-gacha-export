@@ -117,10 +117,24 @@ export interface DictManifest {
   item_count: number
 }
 
+export type DictOrigin = 'bundled' | 'local_hot_update'
+
 export interface AppInfo {
   version: string
+  dict_origin: DictOrigin
   dict_manifest: DictManifest
   supported_locales: string[]
+  default_dict_url: string
+}
+
+export interface DictUpdateSummary {
+  pack_version: string
+  game_version: string
+  item_count: number
+  locales_count: number
+  origin: DictOrigin
+  backfilled_records: number
+  already_up_to_date: boolean
 }
 
 export interface BackupEntry {
@@ -211,6 +225,9 @@ export const backendApi = {
     }
     return {
       version: '0.1.0-preview',
+      dict_origin: 'bundled',
+      default_dict_url:
+        'https://raw.githubusercontent.com/h-void/nte-gacha-export/main/dict-pack',
       supported_locales: [
         'zh-Hans',
         'zh-Hant',
@@ -223,7 +240,7 @@ export const backendApi = {
         'ru',
       ],
       dict_manifest: {
-        pack_version: '2026.11.20',
+        pack_version: '2026.11.21',
         generated_at: new Date().toISOString(),
         game_version: '1.5',
         source: 'Waifus-Grace/NTE_Assets',
@@ -248,6 +265,39 @@ export const backendApi = {
       return tauriInvoke<Record<string, string>>('get_localized_items', { locale })
     }
     return {}
+  },
+
+  async updateDictPackOnline(baseUrl?: string, force = false): Promise<DictUpdateSummary> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<DictUpdateSummary>('update_dict_pack_online', {
+        baseUrl: baseUrl || null,
+        force,
+      })
+    }
+    return {
+      pack_version: '2026.11.21',
+      game_version: '1.5',
+      item_count: 185,
+      locales_count: 9,
+      origin: 'bundled',
+      backfilled_records: 0,
+      already_up_to_date: true,
+    }
+  },
+
+  async importDictPackDir(sourceDir: string): Promise<DictUpdateSummary> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<DictUpdateSummary>('import_dict_pack_dir', { sourceDir })
+    }
+    return {
+      pack_version: '2026.11.21',
+      game_version: '1.5',
+      item_count: 185,
+      locales_count: 9,
+      origin: 'local_hot_update',
+      backfilled_records: 0,
+      already_up_to_date: false,
+    }
   },
 
   async listProfiles(): Promise<ProfileMeta[]> {

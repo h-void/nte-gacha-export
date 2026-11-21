@@ -1,27 +1,34 @@
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::sync::Mutex;
+use std::time::Duration;
 
 use nte_core::{
     GachaRecord, MergeReport, PoolGroup, ProfileMeta, ProfileOverview, compute_overview,
 };
-use nte_dict::{DictManifest, DictPack};
+use nte_dict::{DictManifest, DictOrigin, DictPack};
 use nte_export::{export_csv, export_native_json, export_xlsx, import_json_str};
 use nte_pcap::{PcapDecodeResult, decode_capture_bytes, decode_capture_file};
 use nte_store::{BackupEntry, LocalStore};
 use serde::Serialize;
 use tauri::{Manager, State};
 
+const DEFAULT_DICT_PACK_URL: &str =
+    "https://raw.githubusercontent.com/h-void/nte-gacha-export/main/dict-pack";
+
 pub struct AppState {
     pub store: Mutex<LocalStore>,
     pub dict: Mutex<DictPack>,
+    pub dict_dir: PathBuf,
 }
 
 #[derive(Debug, Clone, Serialize)]
 pub struct AppInfo {
     pub version: String,
+    pub dict_origin: DictOrigin,
     pub dict_manifest: DictManifest,
     pub supported_locales: Vec<String>,
+    pub default_dict_url: String,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -43,13 +50,41 @@ pub struct PcapImportSummary {
     pub warnings: Vec<String>,
 }
 
+#[derive(Debug, Clone, Serialize)]
+pub struct DictUpdateSummary {
+    pub pack_version: String,
+    pub game_version: String,
+    pub item_count: usize,
+    pub locales_count: usize,
+    pub origin: DictOrigin,
+    pub backfilled_records: usize,
+    pub already_up_to_date: bool,
+}
+
+fn backfill_store_with_dict(store: &LocalStore, dict: &DictPack) -> Result<usize, String> {
+    store
+        .backfill_all_profiles(|raw_id| {
+            let (canonical_id, meta) = dict.lookup_item_ci(raw_id)?;
+            let fallback_name = dict.display_name("en", canonical_id);
+            Some((
+                canonical_id.to_string(),
+                meta.category,
+                meta.rarity,
+                fallback_name,
+            ))
+        })
+        .map_err(|e| e.to_string())
+}
+
 #[tauri::command]
 fn get_app_info(state: State<'_, AppState>) -> Result<AppInfo, String> {
     let dict = state.dict.lock().map_err(|e| e.to_string())?;
     Ok(AppInfo {
         version: env!("CARGO_PKG_VERSION").to_string(),
+        dict_origin: dict.origin,
         dict_manifest: dict.manifest.clone(),
         supported_locales: dict.manifest.locales.clone(),
+        default_dict_url: DEFAULT_DICT_PACK_URL.to_string(),
     })
 }
 
@@ -60,6 +95,151 @@ fn get_localized_items(
 ) -> Result<BTreeMap<String, String>, String> {
     let dict = state.dict.lock().map_err(|e| e.to_string())?;
     Ok(dict.localized_items_map(&locale))
+}
+
+#[tauri::command]
+async fn update_dict_pack_online(
+    base_url: Option<String>,
+    force: Option<bool>,
+    state: State<'_, AppState>,
+) -> Result<DictUpdateSummary, String> {
+    let base = base_url
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .unwrap_or(DEFAULT_DICT_PACK_URL)
+        .trim_end_matches('/')
+        .to_string();
+
+    if !base.starts_with("https://") && !base.starts_with("http://") {
+        return Err("Dictionary URL must start with https:// or http://".to_string());
+    }
+
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(30))
+        .user_agent(format!("nte-gacha-export/{}", env!("CARGO_PKG_VERSION")))
+        .build()
+        .map_err(|e| e.to_string())?;
+
+    let manifest_url = format!("{base}/manifest.json");
+    let manifest_resp = client
+        .get(&manifest_url)
+        .send()
+        .await
+        .map_err(|e| format!("failed to fetch manifest.json: {e}"))?;
+    if !manifest_resp.status().is_success() {
+        return Err(format!(
+            "manifest.json request failed with HTTP {}",
+            manifest_resp.status()
+        ));
+    }
+    let manifest_bytes = manifest_resp
+        .bytes()
+        .await
+        .map_err(|e| e.to_string())?
+        .to_vec();
+    let remote_manifest: DictManifest = serde_json::from_slice(&manifest_bytes)
+        .map_err(|e| format!("invalid remote manifest.json: {e}"))?;
+
+    let (current_version, current_origin, current_game, current_items, current_locales) = {
+        let dict = state.dict.lock().map_err(|e| e.to_string())?;
+        (
+            dict.manifest.pack_version.clone(),
+            dict.origin,
+            dict.manifest.game_version.clone(),
+            dict.manifest.item_count,
+            dict.manifest.locales.len(),
+        )
+    };
+
+    if !force.unwrap_or(false)
+        && remote_manifest.pack_version <= current_version
+        && remote_manifest.item_count <= current_items
+    {
+        return Ok(DictUpdateSummary {
+            pack_version: current_version,
+            game_version: current_game,
+            item_count: current_items,
+            locales_count: current_locales,
+            origin: current_origin,
+            backfilled_records: 0,
+            already_up_to_date: true,
+        });
+    }
+
+    let mut files = BTreeMap::new();
+    for rel in remote_manifest.checksums_sha256.keys() {
+        let file_url = format!("{base}/{rel}");
+        let resp = client
+            .get(&file_url)
+            .send()
+            .await
+            .map_err(|e| format!("failed to download {rel}: {e}"))?;
+        if !resp.status().is_success() {
+            return Err(format!(
+                "download of {rel} failed with HTTP {}",
+                resp.status()
+            ));
+        }
+        let body = resp.bytes().await.map_err(|e| e.to_string())?.to_vec();
+        files.insert(rel.clone(), body);
+    }
+
+    let installed = DictPack::install_verified_pack(&state.dict_dir, &manifest_bytes, &files)
+        .map_err(|e| e.to_string())?;
+
+    let backfilled = {
+        let store = state.store.lock().map_err(|e| e.to_string())?;
+        backfill_store_with_dict(&store, &installed)?
+    };
+
+    let summary = DictUpdateSummary {
+        pack_version: installed.manifest.pack_version.clone(),
+        game_version: installed.manifest.game_version.clone(),
+        item_count: installed.manifest.item_count,
+        locales_count: installed.manifest.locales.len(),
+        origin: installed.origin,
+        backfilled_records: backfilled,
+        already_up_to_date: false,
+    };
+
+    {
+        let mut dict_guard = state.dict.lock().map_err(|e| e.to_string())?;
+        *dict_guard = installed;
+    }
+
+    Ok(summary)
+}
+
+#[tauri::command]
+fn import_dict_pack_dir(
+    source_dir: String,
+    state: State<'_, AppState>,
+) -> Result<DictUpdateSummary, String> {
+    let installed = DictPack::install_from_local_dir(&PathBuf::from(source_dir), &state.dict_dir)
+        .map_err(|e| e.to_string())?;
+
+    let backfilled = {
+        let store = state.store.lock().map_err(|e| e.to_string())?;
+        backfill_store_with_dict(&store, &installed)?
+    };
+
+    let summary = DictUpdateSummary {
+        pack_version: installed.manifest.pack_version.clone(),
+        game_version: installed.manifest.game_version.clone(),
+        item_count: installed.manifest.item_count,
+        locales_count: installed.manifest.locales.len(),
+        origin: installed.origin,
+        backfilled_records: backfilled,
+        already_up_to_date: false,
+    };
+
+    {
+        let mut dict_guard = state.dict.lock().map_err(|e| e.to_string())?;
+        *dict_guard = installed;
+    }
+
+    Ok(summary)
 }
 
 #[tauri::command]
@@ -234,6 +414,7 @@ pub fn run() {
                 .path()
                 .app_data_dir()
                 .unwrap_or_else(|_| PathBuf::from("userData"));
+            let dict_dir = data_dir.join("dict-pack");
             let store = LocalStore::new(&data_dir)?;
             if store.list_profiles()?.is_empty() {
                 let _ = store.create_profile(ProfileMeta {
@@ -244,16 +425,20 @@ pub fn run() {
                     timezone_offset: "+08:00".to_string(),
                 });
             }
-            let dict = DictPack::load_bundled()?;
+            let dict = DictPack::load_best(&dict_dir)?;
+            let _ = backfill_store_with_dict(&store, &dict);
             app.manage(AppState {
                 store: Mutex::new(store),
                 dict: Mutex::new(dict),
+                dict_dir,
             });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             get_app_info,
             get_localized_items,
+            update_dict_pack_online,
+            import_dict_pack_dir,
             list_profiles,
             create_profile,
             get_profile_overview,

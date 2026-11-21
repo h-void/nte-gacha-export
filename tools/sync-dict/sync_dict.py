@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 GITHUB_RAW_BASE = "https://raw.githubusercontent.com/Waifus-Grace/NTE_Assets/main/"
+GITHUB_API_CONTENTS_BASE = "https://api.github.com/repos/Waifus-Grace/NTE_Assets/contents/"
 USER_AGENT = "nte-gacha-export-sync-dict/1.0"
 
 LOCALES = [
@@ -36,172 +37,7 @@ LOCALES = [
     "zh-Hant",
 ]
 
-REQUIRED_TABLES = [
-    "DataTable/Character/DT_Character.json",
-    "DataTable/Character/Appearance/DT_AppearanceData.json",
-    "DataTable/Fork/DT_ForkItemData.json",
-    "DataTable/Fork/DT_ForkLotteryPoolData.json",
-    "DataTable/Gacha/GachaIllustrate.json",
-    "DataTable/Gacha/DT_LotteryDataTable_Nanali.json",
-    "DataTable/GashaponLottery/DT_GashaponLotteryGlobal.json",
-    "DataTable/GashaponLottery/DT_GashaponLotteryData.json",
-    "DataTable/Inventory/DT_ItemConfig.json",
-    "DataTable/Inventory/DT_CapitalItemConfig.json",
-    "DataTable/Monopoly/DT_MonopolyCellDataTable.json",
-    "DataTable/Vehicle/DT_VehicleData.json",
-    "DataTable/Vehicle/DT_VehicleItemData.json",
-    "DataTable/Vehicle/DT_vehicleModuleData.json",
-    "DataTable/Drop/Client/ClientDropGroupDataTable.json",
-    "DataTable/Drop/DropSequenceDataTable.json",
-]
-
-# Known banner occurrence windows (UTC+8, verified through NTE v1.5)
-DEFAULT_BANNER_OCCURRENCES = [
-    {
-        "occurrence_id": "Lottery_Permanent@permanent",
-        "source_id": "Lottery_Permanent",
-        "pool_group": "standard_character",
-        "active_from": None,
-        "active_until": None,
-        "version": "1.0+",
-    },
-    {
-        "occurrence_id": "Lottery_Nanali@2026-04",
-        "source_id": "Lottery_Nanali",
-        "pool_group": "limited_character",
-        "active_from": "2026-04-23 06:00:00",
-        "active_until": "2026-05-20 06:00:00",
-        "version": "1.0",
-    },
-    {
-        "occurrence_id": "Lottery_Kaesi@2026-05",
-        "source_id": "Lottery_Kaesi",
-        "pool_group": "limited_character",
-        "active_from": "2026-05-14 06:00:00",
-        "active_until": "2026-06-03 06:00:00",
-        "version": "1.0",
-    },
-    {
-        "occurrence_id": "Lottery_AnHunQu@2026-06",
-        "source_id": "Lottery_AnHunQu",
-        "pool_group": "limited_character",
-        "active_from": "2026-06-03 06:00:00",
-        "active_until": "2026-06-24 06:00:00",
-        "version": "1.1",
-    },
-    {
-        "occurrence_id": "Lottery_Xun@2026-06",
-        "source_id": "Lottery_Xun",
-        "pool_group": "limited_character",
-        "active_from": "2026-06-24 06:00:00",
-        "active_until": "2026-07-08 06:00:00",
-        "version": "1.1",
-    },
-    {
-        "occurrence_id": "Lottery_ZhenHong@2026-07",
-        "source_id": "Lottery_ZhenHong",
-        "pool_group": "limited_character",
-        "active_from": "2026-07-08 06:00:00",
-        "active_until": "2026-07-29 06:00:00",
-        "version": "1.2",
-    },
-    {
-        "occurrence_id": "Lottery_Yiluoyi@2026-07",
-        "source_id": "Lottery_Yiluoyi",
-        "pool_group": "limited_character",
-        "active_from": "2026-07-29 06:00:00",
-        "active_until": "2026-08-19 06:00:00",
-        "version": "1.2",
-    },
-    {
-        "occurrence_id": "Lottery_Canhong@2026-08",
-        "source_id": "Lottery_Canhong",
-        "pool_group": "limited_character",
-        "active_from": "2026-08-13 06:00:00",
-        "active_until": "2026-09-09 06:00:00",
-        "version": "1.3",
-    },
-    {
-        "occurrence_id": "Lottery_Nanali@2026-08",
-        "source_id": "Lottery_Nanali",
-        "pool_group": "limited_character",
-        "active_from": "2026-08-13 06:00:00",
-        "active_until": "2026-09-09 06:00:00",
-        "version": "1.3",
-    },
-    {
-        "occurrence_id": "Lottery_LingKe@2026-09",
-        "source_id": "Lottery_LingKe",
-        "pool_group": "limited_character",
-        "active_from": "2026-09-03 06:00:00",
-        "active_until": "2026-09-30 06:00:00",
-        "version": "1.3",
-    },
-    {
-        "occurrence_id": "Lottery_Xun@2026-09",
-        "source_id": "Lottery_Xun",
-        "pool_group": "limited_character",
-        "active_from": "2026-09-03 06:00:00",
-        "active_until": "2026-09-30 06:00:00",
-        "version": "1.3",
-    },
-    {
-        "occurrence_id": "Lottery_HeiYu@2026-09",
-        "source_id": "Lottery_HeiYu",
-        "pool_group": "limited_character",
-        "active_from": "2026-09-24 06:00:00",
-        "active_until": "2026-10-21 06:00:00",
-        "version": "1.4",
-    },
-    {
-        "occurrence_id": "Lottery_AnHunQu@2026-09",
-        "source_id": "Lottery_AnHunQu",
-        "pool_group": "limited_character",
-        "active_from": "2026-09-24 06:00:00",
-        "active_until": "2026-10-21 06:00:00",
-        "version": "1.4",
-    },
-    {
-        "occurrence_id": "Lottery_MingYin@2026-10",
-        "source_id": "Lottery_MingYin",
-        "pool_group": "limited_character",
-        "active_from": "2026-10-15 06:00:00",
-        "active_until": "2026-11-11 06:00:00",
-        "version": "1.4",
-    },
-    {
-        "occurrence_id": "Lottery_YeErMu@2026-11",
-        "source_id": "Lottery_YeErMu",
-        "pool_group": "limited_character",
-        "active_from": "2026-11-05 06:00:00",
-        "active_until": "2026-12-02 06:00:00",
-        "version": "1.5",
-    },
-    {
-        "occurrence_id": "Lottery_ZhenHong@2026-11",
-        "source_id": "Lottery_ZhenHong",
-        "pool_group": "limited_character",
-        "active_from": "2026-11-05 06:00:00",
-        "active_until": "2026-12-02 06:00:00",
-        "version": "1.5",
-    },
-    {
-        "occurrence_id": "Lottery_Exe@2026-11",
-        "source_id": "Lottery_Exe",
-        "pool_group": "limited_character",
-        "active_from": "2026-11-26 06:00:00",
-        "active_until": "2026-12-23 06:00:00",
-        "version": "1.5",
-    },
-    {
-        "occurrence_id": "Lottery_Kaesi@2026-11",
-        "source_id": "Lottery_Kaesi",
-        "pool_group": "limited_character",
-        "active_from": "2026-11-26 06:00:00",
-        "active_until": "2026-12-23 06:00:00",
-        "version": "1.5",
-    },
-]
+DEFAULT_OCCURRENCES_PATH = Path(__file__).with_name("banner-occurrences.json")
 
 LABEL_KEYS: list[tuple[str, str, str]] = [
     ("limited_board", "ST_Ui", "BPUI_LotteryDiceRecord_xiandingqipan"),
@@ -234,7 +70,7 @@ class AssetLoader:
         self.assets_root = assets_root
         self.from_github = from_github
 
-    def load_json(self, rel_path: str) -> Any | None:
+    def load_json(self, rel_path: str) -> Any:
         if self.assets_root is not None:
             p = self.assets_root / rel_path
             if not p.exists():
@@ -256,6 +92,38 @@ class AssetLoader:
                     if attempt == 2:
                         raise
         raise RuntimeError("Pass either --assets-root or --from-github")
+
+    def list_json_files(self, rel_dir: str, prefix: str = "") -> list[str]:
+        if self.assets_root is not None:
+            d = self.assets_root / rel_dir
+            if not d.is_dir():
+                return []
+            return sorted(
+                f"{rel_dir}/{p.name}"
+                for p in d.iterdir()
+                if p.is_file() and p.name.startswith(prefix) and p.name.endswith(".json")
+            )
+        if self.from_github:
+            url = GITHUB_API_CONTENTS_BASE + rel_dir
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    entries = json.loads(resp.read().decode("utf-8"))
+                if isinstance(entries, list):
+                    return sorted(
+                        f"{rel_dir}/{e['name']}"
+                        for e in entries
+                        if isinstance(e, dict)
+                        and isinstance(e.get("name"), str)
+                        and e["name"].startswith(prefix)
+                        and e["name"].endswith(".json")
+                    )
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
+                return []
+        return []
 
 
 def extract_rows(doc: Any) -> dict[str, dict[str, Any]]:
@@ -345,8 +213,8 @@ def collect_referenced_item_ids(tables: dict[str, dict[str, dict[str, Any]]]) ->
     for gid in tables["gacha_illustrate"]:
         add(gid, "monopoly")
 
-    # 2. LotteryDataTable sample (Nanali)
-    for row in tables["lottery_nanali"].values():
+    # 2. All dynamically discovered DT_LotteryDataTable_*.json tables
+    for row in tables["lottery_tables"].values():
         for bucket in ("SSRItems", "SRItems", "RItems", "NItems"):
             for entry in row.get(bucket) or []:
                 if isinstance(entry, dict):
@@ -522,11 +390,35 @@ def write_json(path: Path, payload: Any) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def load_banner_occurrences(path: Path) -> tuple[list[dict[str, Any]], str]:
+    if not path.exists():
+        return ([], "unknown")
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    occurrences = doc.get("occurrences", []) if isinstance(doc, dict) else []
+    versions = [
+        str(o.get("version", "")).rstrip("+")
+        for o in occurrences
+        if isinstance(o, dict) and o.get("version")
+    ]
+    latest = max(
+        versions,
+        key=lambda v: tuple(int(p) if p.isdigit() else 0 for p in v.split(".")),
+        default="unknown",
+    )
+    return (occurrences, latest)
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build 10-locale NTE dict-pack from Waifus-Grace/NTE_Assets")
+    parser = argparse.ArgumentParser(description="Build 9-locale NTE dict-pack from Waifus-Grace/NTE_Assets")
     parser.add_argument("--assets-root", type=Path, default=None, help="Local path to NTE_Assets checkout")
     parser.add_argument("--from-github", action="store_true", help="Fetch JSON tables directly from GitHub raw")
     parser.add_argument("--out", type=Path, default=Path("dict-pack"), help="Output directory (default: dict-pack)")
+    parser.add_argument(
+        "--occurrences",
+        type=Path,
+        default=DEFAULT_OCCURRENCES_PATH,
+        help="External banner-occurrences.json schedule file",
+    )
     args = parser.parse_args()
 
     if args.assets_root is None and not args.from_github:
@@ -535,13 +427,18 @@ def main() -> int:
     loader = AssetLoader(args.assets_root, args.from_github)
     print("Loading NTE_Assets DataTables...", file=sys.stderr)
 
+    lottery_rows: dict[str, dict[str, Any]] = {}
+    for rel_table in loader.list_json_files("DataTable/Gacha", prefix="DT_LotteryDataTable_"):
+        for row_k, row_v in extract_rows(loader.load_json(rel_table)).items():
+            lottery_rows[f"{rel_table}:{row_k}"] = row_v
+
     raw_tables = {
         "character": extract_rows(loader.load_json("DataTable/Character/DT_Character.json")),
         "appearance": extract_rows(loader.load_json("DataTable/Character/Appearance/DT_AppearanceData.json")),
         "fork_item": extract_rows(loader.load_json("DataTable/Fork/DT_ForkItemData.json")),
         "fork_pool": extract_rows(loader.load_json("DataTable/Fork/DT_ForkLotteryPoolData.json")),
         "gacha_illustrate": extract_rows(loader.load_json("DataTable/Gacha/GachaIllustrate.json")),
-        "lottery_nanali": extract_rows(loader.load_json("DataTable/Gacha/DT_LotteryDataTable_Nanali.json")),
+        "lottery_tables": lottery_rows,
         "gashapon_global": extract_rows(loader.load_json("DataTable/GashaponLottery/DT_GashaponLotteryGlobal.json")),
         "gashapon_data": extract_rows(loader.load_json("DataTable/GashaponLottery/DT_GashaponLotteryData.json")),
         "inventory": extract_rows(loader.load_json("DataTable/Inventory/DT_ItemConfig.json")),
@@ -626,10 +523,11 @@ def main() -> int:
         "items": core_items,
     }
 
+    occurrences_list, inferred_game_version = load_banner_occurrences(args.occurrences)
     occurrences_doc = {
         "schema": "nte-banner-occurrences",
         "schema_version": 1,
-        "occurrences": DEFAULT_BANNER_OCCURRENCES,
+        "occurrences": occurrences_list,
     }
 
     # Load English fallback localization first
@@ -717,7 +615,7 @@ def main() -> int:
         "schema_version": 1,
         "pack_version": now.strftime("%Y.%m.%d"),
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "game_version": "1.5",
+        "game_version": inferred_game_version,
         "source": "Waifus-Grace/NTE_Assets",
         "locales": LOCALES,
         "item_count": len(core_items),

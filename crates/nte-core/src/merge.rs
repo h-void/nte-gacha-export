@@ -154,3 +154,55 @@ pub fn merge_pool_records(
     };
     (merged, report)
 }
+
+/// Backfills canonical `item_id`, `category`, `rarity`, and fallback `raw_name` for stored
+/// records that were originally imported before a new character/item existed in `dict-pack`.
+///
+/// Preserves `record_id`, `obtained_at`, `event_ordinal`, `roll_type`, and `counts_as_pull`.
+/// Returns the number of records modified.
+pub fn backfill_document_metadata<F>(doc: &mut crate::model::GachaDocument, resolver: F) -> usize
+where
+    F: Fn(
+        &str,
+    ) -> Option<(
+        String,
+        crate::model::ItemCategory,
+        crate::model::Rarity,
+        String,
+    )>,
+{
+    use crate::model::{ItemCategory, Rarity};
+
+    let mut updated = 0usize;
+    for records in doc.pools.values_mut() {
+        for rec in records.iter_mut() {
+            let Some((canonical_id, cat, rar, display_fallback)) = resolver(&rec.item_id) else {
+                continue;
+            };
+            let mut changed = false;
+            if rec.item_id != canonical_id {
+                rec.item_id = canonical_id;
+                changed = true;
+            }
+            if rec.category == ItemCategory::Unknown && cat != ItemCategory::Unknown {
+                rec.category = cat;
+                changed = true;
+            }
+            if rec.rarity == Rarity::Unknown && rar != Rarity::Unknown {
+                rec.rarity = rar;
+                changed = true;
+            }
+            if (rec.raw_name.is_empty() || rec.raw_name.eq_ignore_ascii_case(&rec.item_id))
+                && !display_fallback.is_empty()
+                && rec.raw_name != display_fallback
+            {
+                rec.raw_name = display_fallback;
+                changed = true;
+            }
+            if changed {
+                updated += 1;
+            }
+        }
+    }
+    updated
+}

@@ -3,7 +3,7 @@ pub mod model;
 pub mod rules;
 pub mod stats;
 
-pub use merge::{MergeReport, compute_record_id, merge_pool_records};
+pub use merge::{MergeReport, backfill_document_metadata, compute_record_id, merge_pool_records};
 pub use model::{
     AppMetadata, GachaDocument, GachaRecord, ItemCategory, PoolGroup, ProfileMeta, Rarity,
     RecordSource, RollType, SCHEMA_NAME, SCHEMA_VERSION, SourceMethod,

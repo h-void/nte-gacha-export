@@ -1,6 +1,6 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs;
-use std::path::Path;
+use std::path::{Component, Path};
 
 use nte_core::{ItemCategory, PoolGroup, Rarity};
 use serde::{Deserialize, Serialize};
@@ -62,6 +62,13 @@ pub fn normalize_locale_code(raw: &str) -> String {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum DictOrigin {
+    Bundled,
+    LocalHotUpdate,
+}
+
 #[derive(Debug, Error)]
 pub enum DictError {
     #[error("failed to parse dictionary JSON ({0}): {1}")]
@@ -70,6 +77,10 @@ pub enum DictError {
     Io(#[from] std::io::Error),
     #[error("unsupported locale: {0}")]
     UnsupportedLocale(String),
+    #[error("invalid dictionary relative path: {0}")]
+    InvalidPath(String),
+    #[error("missing required dictionary file: {0}")]
+    MissingFile(String),
     #[error("checksum mismatch for {file}: expected {expected}, got {actual}")]
     ChecksumMismatch {
         file: String,
@@ -149,6 +160,7 @@ pub struct LocaleDocument {
 
 #[derive(Debug, Clone)]
 pub struct DictPack {
+    pub origin: DictOrigin,
     pub manifest: DictManifest,
     pub core: CoreDocument,
     pub occurrences: BannerOccurrencesDocument,
@@ -156,8 +168,23 @@ pub struct DictPack {
     item_id_index: HashMap<String, String>,
 }
 
+fn validate_rel_path(rel: &str) -> Result<(), DictError> {
+    let p = Path::new(rel);
+    if rel.is_empty() || p.is_absolute() {
+        return Err(DictError::InvalidPath(rel.to_string()));
+    }
+    for comp in p.components() {
+        match comp {
+            Component::Normal(_) => {}
+            _ => return Err(DictError::InvalidPath(rel.to_string())),
+        }
+    }
+    Ok(())
+}
+
 impl DictPack {
     fn build(
+        origin: DictOrigin,
         manifest: DictManifest,
         core: CoreDocument,
         occurrences: BannerOccurrencesDocument,
@@ -169,6 +196,7 @@ impl DictPack {
             .map(|id| (id.to_ascii_lowercase(), id.clone()))
             .collect();
         Self {
+            origin,
             manifest,
             core,
             occurrences,
@@ -193,7 +221,13 @@ impl DictPack {
             locales.insert(code.to_string(), doc);
         }
 
-        Ok(Self::build(manifest, core, occurrences, locales))
+        Ok(Self::build(
+            DictOrigin::Bundled,
+            manifest,
+            core,
+            occurrences,
+            locales,
+        ))
     }
 
     /// Loads a hot-updated dictionary pack from disk and verifies every SHA-256 checksum.
@@ -203,6 +237,7 @@ impl DictPack {
             serde_json::from_slice(&manifest_bytes).map_err(|e| DictError::Parse("manifest", e))?;
 
         for (rel, expected) in &manifest.checksums_sha256 {
+            validate_rel_path(rel)?;
             let bytes = fs::read(dir.join(rel))?;
             let actual = hex::encode(Sha256::digest(&bytes));
             if &actual != expected {
@@ -222,13 +257,134 @@ impl DictPack {
 
         let mut locales = BTreeMap::new();
         for code in &manifest.locales {
-            let raw = fs::read(dir.join(format!("locales/{code}.json")))?;
+            let rel = format!("locales/{code}.json");
+            validate_rel_path(&rel)?;
+            let raw = fs::read(dir.join(&rel))?;
             let doc: LocaleDocument =
                 serde_json::from_slice(&raw).map_err(|e| DictError::Parse("locale", e))?;
             locales.insert(code.clone(), doc);
         }
 
-        Ok(Self::build(manifest, core, occurrences, locales))
+        Ok(Self::build(
+            DictOrigin::LocalHotUpdate,
+            manifest,
+            core,
+            occurrences,
+            locales,
+        ))
+    }
+
+    /// Loads the best available dictionary pack: prefers a verified local hot-update in
+    /// `local_dir` whenever its `pack_version` is at least as new as the bundled baseline,
+    /// falling back safely to the bundled pack if missing, corrupt, or older.
+    pub fn load_best(local_dir: &Path) -> Result<Self, DictError> {
+        let bundled = Self::load_bundled()?;
+        if local_dir.join("manifest.json").exists()
+            && let Ok(local) = Self::load_from_dir(local_dir)
+            && local.manifest.pack_version >= bundled.manifest.pack_version
+        {
+            return Ok(local);
+        }
+        Ok(bundled)
+    }
+
+    /// Verifies every SHA-256 checksum in `manifest_bytes`, stages files into a sibling
+    /// directory, validates full deserialization, and atomically installs into `target_dir`.
+    pub fn install_verified_pack(
+        target_dir: &Path,
+        manifest_bytes: &[u8],
+        files: &BTreeMap<String, Vec<u8>>,
+    ) -> Result<Self, DictError> {
+        let manifest: DictManifest =
+            serde_json::from_slice(manifest_bytes).map_err(|e| DictError::Parse("manifest", e))?;
+
+        for (rel, expected) in &manifest.checksums_sha256 {
+            validate_rel_path(rel)?;
+            let data = files
+                .get(rel)
+                .ok_or_else(|| DictError::MissingFile(rel.clone()))?;
+            let actual = hex::encode(Sha256::digest(data));
+            if &actual != expected {
+                return Err(DictError::ChecksumMismatch {
+                    file: rel.clone(),
+                    expected: expected.clone(),
+                    actual,
+                });
+            }
+        }
+
+        let parent = target_dir.parent().unwrap_or_else(|| Path::new("."));
+        fs::create_dir_all(parent)?;
+        let staging = parent.join(format!(
+            ".{}.staging",
+            target_dir
+                .file_name()
+                .and_then(|s| s.to_str())
+                .unwrap_or("dict-pack")
+        ));
+        if staging.exists() {
+            fs::remove_dir_all(&staging)?;
+        }
+        fs::create_dir_all(&staging)?;
+
+        // Write verified manifest and payload files into staging.
+        fs::write(staging.join("manifest.json"), manifest_bytes)?;
+        for (rel, data) in files {
+            validate_rel_path(rel)?;
+            let dest = staging.join(rel);
+            if let Some(p) = dest.parent() {
+                fs::create_dir_all(p)?;
+            }
+            fs::write(dest, data)?;
+        }
+
+        // Validate the staged directory completely before touching target_dir.
+        let verified = match Self::load_from_dir(&staging) {
+            Ok(pack) => pack,
+            Err(err) => {
+                let _ = fs::remove_dir_all(&staging);
+                return Err(err);
+            }
+        };
+
+        let backup = parent.join(format!(
+            ".{}.prev",
+            target_dir
+                .file_name()
+                .and_then(|s| s.to_str())
+                .unwrap_or("dict-pack")
+        ));
+        if backup.exists() {
+            let _ = fs::remove_dir_all(&backup);
+        }
+        if target_dir.exists() {
+            fs::rename(target_dir, &backup)?;
+        }
+        if let Err(err) = fs::rename(&staging, target_dir) {
+            if backup.exists() {
+                let _ = fs::rename(&backup, target_dir);
+            }
+            return Err(DictError::Io(err));
+        }
+        if backup.exists() {
+            let _ = fs::remove_dir_all(&backup);
+        }
+
+        Ok(verified)
+    }
+
+    /// Reads an offline dictionary pack from `source_dir`, verifies all SHA-256 checksums,
+    /// and installs it atomically into `target_dir`.
+    pub fn install_from_local_dir(source_dir: &Path, target_dir: &Path) -> Result<Self, DictError> {
+        let manifest_bytes = fs::read(source_dir.join("manifest.json"))?;
+        let manifest: DictManifest =
+            serde_json::from_slice(&manifest_bytes).map_err(|e| DictError::Parse("manifest", e))?;
+        let mut files = BTreeMap::new();
+        for rel in manifest.checksums_sha256.keys() {
+            validate_rel_path(rel)?;
+            files.insert(rel.clone(), fs::read(source_dir.join(rel))?);
+        }
+        Self::install_verified_pack(target_dir, &manifest_bytes, &files)
     }
 
     pub fn locale(&self, locale: &str) -> Result<&LocaleDocument, DictError> {
@@ -304,10 +460,12 @@ impl DictPack {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use tempfile::TempDir;
 
     #[test]
     fn bundled_pack_loads_all_nine_official_locales_and_normalizes_aliases() {
         let pack = DictPack::load_bundled().expect("bundled pack should load");
+        assert_eq!(pack.origin, DictOrigin::Bundled);
         assert!(pack.manifest.item_count >= 100);
         assert_eq!(pack.locales.len(), 9);
         for &loc in SUPPORTED_LOCALES {
@@ -349,5 +507,48 @@ mod tests {
         let ja_map = pack.localized_items_map("ja");
         assert!(ja_map.contains_key("1003"));
         assert!(ja_map.len() >= 180);
+    }
+
+    #[test]
+    fn hot_update_install_verifies_sha256_and_load_best_prefers_newer_pack() {
+        let dir = TempDir::new().unwrap();
+        let target = dir.path().join("dict-pack");
+
+        // Build a synthetic newer hot-update pack from the bundled baseline with a future pack_version.
+        let mut manifest: DictManifest = serde_json::from_str(BUNDLED_MANIFEST).unwrap();
+        manifest.pack_version = "2099.01.01".to_string();
+
+        let mut files: BTreeMap<String, Vec<u8>> = BTreeMap::new();
+        files.insert("core.json".to_string(), BUNDLED_CORE.as_bytes().to_vec());
+        files.insert(
+            "banner-occurrences.json".to_string(),
+            BUNDLED_OCCURRENCES.as_bytes().to_vec(),
+        );
+        for &(code, raw) in BUNDLED_LOCALES {
+            files.insert(format!("locales/{code}.json"), raw.as_bytes().to_vec());
+        }
+        manifest.checksums_sha256 = files
+            .iter()
+            .map(|(k, v)| (k.clone(), hex::encode(Sha256::digest(v))))
+            .collect();
+        let manifest_bytes = serde_json::to_vec_pretty(&manifest).unwrap();
+
+        // Tampered file must be rejected before touching target_dir.
+        let mut tampered = files.clone();
+        tampered.insert("core.json".to_string(), b"{}".to_vec());
+        assert!(matches!(
+            DictPack::install_verified_pack(&target, &manifest_bytes, &tampered),
+            Err(DictError::ChecksumMismatch { .. })
+        ));
+        assert!(!target.exists());
+
+        // Valid pack installs cleanly and load_best picks it up over bundled.
+        let installed = DictPack::install_verified_pack(&target, &manifest_bytes, &files).unwrap();
+        assert_eq!(installed.origin, DictOrigin::LocalHotUpdate);
+        assert_eq!(installed.manifest.pack_version, "2099.01.01");
+
+        let best = DictPack::load_best(&target).unwrap();
+        assert_eq!(best.origin, DictOrigin::LocalHotUpdate);
+        assert_eq!(best.manifest.pack_version, "2099.01.01");
     }
 }

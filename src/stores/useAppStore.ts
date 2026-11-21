@@ -41,6 +41,7 @@ interface AppStoreState {
   setActiveProfileId: (id: string) => Promise<void>
   bootstrap: () => Promise<void>
   refreshActiveProfile: () => Promise<void>
+  reloadDictionary: () => Promise<void>
 }
 
 const emptyRecords: Record<PoolGroup, GachaRecord[]> = {
@@ -134,6 +135,20 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
           mystery_box: box,
         },
       })
+    } catch (err) {
+      set({ error: err instanceof Error ? err.message : String(err) })
+    }
+  },
+
+  reloadDictionary: async () => {
+    const currentLocale = get().locale
+    try {
+      const [appInfo, itemNames] = await Promise.all([
+        backendApi.getAppInfo(),
+        backendApi.getLocalizedItems(currentLocale),
+      ])
+      set({ appInfo, itemNames })
+      await get().refreshActiveProfile()
     } catch (err) {
       set({ error: err instanceof Error ? err.message : String(err) })
     }

@@ -202,6 +202,24 @@ impl LocalStore {
         self.save_profile(&doc)?;
         Ok(doc)
     }
+
+    /// Backfills unknown/non-canonical item metadata across all stored profiles using `resolver`,
+    /// saving only profiles with changed records (each protected by a pre-write backup).
+    pub fn backfill_all_profiles<F>(&self, resolver: F) -> Result<usize, StoreError>
+    where
+        F: Fn(&str) -> Option<(String, nte_core::ItemCategory, nte_core::Rarity, String)>,
+    {
+        let mut total_updated = 0usize;
+        for profile in self.list_profiles()? {
+            let mut doc = self.load_profile(&profile.profile_id)?;
+            let updated = nte_core::backfill_document_metadata(&mut doc, &resolver);
+            if updated > 0 {
+                self.save_profile(&doc)?;
+                total_updated += updated;
+            }
+        }
+        Ok(total_updated)
+    }
 }
 
 #[cfg(test)]
@@ -256,5 +274,72 @@ mod tests {
         // Restoring the pre-merge backup returns to 0 records.
         let restored = store.restore_backup("main", &backups[0].filename).unwrap();
         assert_eq!(restored.pools[&PoolGroup::LimitedCharacter].len(), 0);
+    }
+
+    #[test]
+    fn backfills_unknown_records_when_dictionary_updates() {
+        let dir = TempDir::new().unwrap();
+        let store = LocalStore::new(dir.path()).unwrap();
+        store
+            .create_profile(ProfileMeta {
+                profile_id: "p1".to_string(),
+                uid: None,
+                label: "P1".to_string(),
+                region: None,
+                timezone_offset: "+08:00".to_string(),
+            })
+            .unwrap();
+
+        let unknown_rec = GachaRecord {
+            record_id: String::new(),
+            pool_group: PoolGroup::LimitedCharacter,
+            banner_id: None,
+            occurrence_id: None,
+            obtained_at: "2026-12-01 10:00:00".to_string(),
+            event_ordinal: 0,
+            item_id: "new_char_9999".to_string(),
+            raw_name: "new_char_9999".to_string(),
+            category: ItemCategory::Unknown,
+            rarity: Rarity::Unknown,
+            quantity: 1,
+            roll_type: RollType::Dice,
+            roll_points: Some(6),
+            counts_as_pull: true,
+            source: RecordSource {
+                method: SourceMethod::OfflinePcap,
+                locale: None,
+            },
+        };
+        store
+            .merge_into_profile("p1", PoolGroup::LimitedCharacter, &[unknown_rec])
+            .unwrap();
+
+        let original_id = store.load_profile("p1").unwrap().pools[&PoolGroup::LimitedCharacter][0]
+            .record_id
+            .clone();
+
+        let updated = store
+            .backfill_all_profiles(|id| {
+                if id.eq_ignore_ascii_case("new_char_9999") {
+                    Some((
+                        "New_Char_9999".to_string(),
+                        ItemCategory::Character,
+                        Rarity::S,
+                        "Future Hero".to_string(),
+                    ))
+                } else {
+                    None
+                }
+            })
+            .unwrap();
+        assert_eq!(updated, 1);
+
+        let loaded = store.load_profile("p1").unwrap();
+        let rec = &loaded.pools[&PoolGroup::LimitedCharacter][0];
+        assert_eq!(rec.record_id, original_id);
+        assert_eq!(rec.item_id, "New_Char_9999");
+        assert_eq!(rec.category, ItemCategory::Character);
+        assert_eq!(rec.rarity, Rarity::S);
+        assert_eq!(rec.raw_name, "Future Hero");
     }
 }
