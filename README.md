@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./src/assets/app-icon.png" width="96" alt="NTE Gacha Export" />
   <h1>异环抽卡统计工具 (NTE Gacha Export)</h1>
-  <p>纯离线、零封号风险的《异环》全区服抽卡统计与导出桌面端（Windows / macOS / Linux）</p>
+  <p>纯本地离线的《异环》全区服抽卡统计与导出桌面端（Windows / macOS / Linux）</p>
   <p><strong>简体中文</strong> | <a href="./docs/README_EN.md">English</a></p>
 </div>
 
@@ -9,10 +9,10 @@
 
 ## 亮点功能
 
-- **绝对零封号风险**：不后台抓包、不装内核驱动（无 `Npcap` / `WinDivert`）、不注入进程、不读内存、不模拟键鼠、无需 OCR。
-- **纯 Rust 离线解码 `.pcapng` / `.pcap`**：解析系统自带 `pktmon` / `tcpdump` / Wireshark 录制的离线抓包文件，全区服 9 语种 100% 精准还原。
+- **离线解析 `.pcapng` / `.pcap` & 社区 JSON**：纯 Rust 解析系统自带 `pktmon` / `tcpdump` / Wireshark 录制的抓包文件，也兼容导入 StarDB 与 `NTE_Gacha_Exporter` 导出 JSON。
 - **异环全 4 类卡池精准规则**：支持限定棋盘（90 抽必出 UP + 自动排除非抽数赠礼）、标准棋盘、弧盘研募（60/80 保底与 25/75 不歪率）、活动盲盒（突破 200 条留存上限）。
-- **官方 9 语种 & 官方头像缓存**：一键切换 9 语种实时翻译已入库记录，按需缓存官方 256×256 角色/弧盘头像，支持字典包在线热更与 Excel / JSON / CSV 导出。
+- **官方 9 语种 & 官方头像缓存**：一键切换 9 语种实时翻译已入库记录，按需缓存官方 256×256 角色/弧盘头像，支持字典包在线热更。
+- **多格式导出 & 多账号档案**：支持导出 **Excel (`.xlsx`) / JSON / CSV**，内置多账号切换与写前滚动备份。
 
 ## 界面预览
 
@@ -24,7 +24,7 @@
 
 从 [GitHub Releases](https://github.com/h-void/nte-gacha-export/releases) 下载对应系统安装包并打开，按以下步骤操作即可：
 
-### 方式一：Windows 零驱动离线录制导入（推荐）
+### 方式一：Windows 自带 `pktmon` 录制导入（推荐）
 1. 正常登录《异环》并进入抽卡页面；**右键以管理员身份打开 PowerShell**，执行系统自带的 `pktmon`：
    ```powershell
    pktmon filter remove
@@ -69,4 +69,4 @@ python3 tools/sync-dict/sync_dict.py --from-github --out dict-pack  # 同步官�
 ## 致谢与声明
 
 - 数据与协议兼容参考：[Waifus-Grace/NTE_Assets](https://github.com/Waifus-Grace/NTE_Assets)、[Anong0u0/NTE_Gacha_Exporter](https://github.com/Anong0u0/NTE_Gacha_Exporter)（MIT）、[StarDB](https://stardb.gg) / `Golumpa/nte-exporter`、[wuwa-gacha-export](https://github.com/h-void/wuwa-gacha-export)。
-- 本项目为第三方开源工具，与 **幻塔工作室 / 完美世界游戏** 无关；仓库内不打包游戏图片资源，严格离线解析、零后台抓包/驱动/注入。Licensed under [MIT](./LICENSE)。
+- 本项目为第三方开源工具，与 **幻塔工作室 / 完美世界游戏** 无关；仓库内不打包游戏图片资源。Licensed under [MIT](./LICENSE)。

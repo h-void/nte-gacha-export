@@ -15,8 +15,8 @@ export type UiLocaleCode = (typeof UI_LOCALES)[number]["code"];
 const en = {
   app: {
     title: "NTE Gacha Export",
-    subtitle: "Zero-Ban-Risk Offline Pull Analyzer",
-    safeBadge: "100% Offline · Zero Live Capture / Zero Injection",
+    subtitle: "Offline Pull Analyzer & Exporter",
+    safeBadge: "Local Offline Mode",
   },
   nav: {
     dashboard: "Dashboard",
@@ -52,9 +52,9 @@ const en = {
   },
   import: {
     title: "Offline Import",
-    safetyTitle: "Zero Ban Risk Offline Workflow",
+    safetyTitle: "Offline Import Guide",
     safetyDesc:
-      "This app never runs live packet capture, never installs drivers, and never touches the game process. Capture a standard .pcapng/.pcap file externally (e.g., Windows built-in pktmon, Wireshark, or router tcpdump), close the game if you prefer, and import it offline — or import community JSON directly.",
+      "Import standard .pcapng/.pcap files captured via Windows built-in pktmon, Wireshark, or tcpdump, or import community JSON files directly. All parsing and storage happen locally.",
     dropPcap: "Decode Offline Capture (.pcapng / .pcap)",
     pcapHint: "100% exact across all servers & all 9 official languages — no OCR needed.",
     selectPcap: "Choose .pcapng / .pcap File",
@@ -66,7 +66,7 @@ const en = {
       "Compatible with native v1.0, StarDB / nte-history-export v1, and NTE_Gacha_Exporter v2.1.",
     selectJson: "Choose JSON File",
     importSuccess: "Imported {{added}} new records ({{dups}} duplicates skipped) from {{format}}.",
-    guideTitle: "Offline Capture Guide (Zero Third-Party Driver)",
+    guideTitle: "Offline Capture Commands",
   },
   history: {
     title: "Pull History",
@@ -109,8 +109,8 @@ const en = {
 const zhHans: typeof en = {
   app: {
     title: "异环抽卡统计工具",
-    subtitle: "零封号风险离线抽卡分析与导出",
-    safeBadge: "纯离线解析 · 零后台抓包 / 零驱动 / 零注入",
+    subtitle: "离线抽卡统计与导出",
+    safeBadge: "纯本地离线模式",
   },
   nav: {
     dashboard: "统计总览",
@@ -144,10 +144,10 @@ const zhHans: typeof en = {
     offRate: "常驻/歪",
   },
   import: {
-    title: "零风险离线导入",
-    safetyTitle: "绝对零封号风险离线流程",
+    title: "离线导入",
+    safetyTitle: "离线导入说明",
     safetyDesc:
-      "本工具本身绝不后台抓包、不安装驱动、不注入或读取游戏进程。可使用 Windows 系统自带 pktmon、Wireshark 或路由器录制标准 .pcapng/.pcap 文件后离线导入解码，也可直接导入社区导出 JSON。",
+      "支持导入由 Windows 自带 pktmon、Wireshark 或 tcpdump 录制的标准 .pcapng/.pcap 抓包文件，也支持直接导入社区 JSON 备份；所有解析与数据存储均在本地完成。",
     dropPcap: "离线解码抓包文件（.pcapng / .pcap）",
     pcapHint: "全区服、全 9 语种 100% 精准还原规范物品 ID，彻底无需 OCR。",
     selectPcap: "选择 .pcapng / .pcap 文件",
@@ -158,7 +158,7 @@ const zhHans: typeof en = {
     jsonHint: "兼容本工具原生 v1.0、StarDB / nte-history-export v1 与 NTE_Gacha_Exporter v2.1。",
     selectJson: "选择 JSON 文件",
     importSuccess: "已从 {{format}} 导入 {{added}} 条新记录（跳过 {{dups}} 条重复）。",
-    guideTitle: "离线抓包文件获取指引（免装第三方驱动）",
+    guideTitle: "离线抓包文件录制指引",
   },
   history: {
     title: "抽卡明细",
@@ -199,8 +199,8 @@ const zhHans: typeof en = {
 const zhHant: typeof en = {
   app: {
     title: "異環抽卡統計工具",
-    subtitle: "零封號風險離線抽卡分析與導出",
-    safeBadge: "純離線解析 · 零背景抓包 / 零驅動 / 零注入",
+    subtitle: "離線抽卡統計與導出",
+    safeBadge: "純本機離線模式",
   },
   nav: {
     dashboard: "統計總覽",
@@ -234,10 +234,10 @@ const zhHant: typeof en = {
     offRate: "常駐/歪",
   },
   import: {
-    title: "零風險離線匯入",
-    safetyTitle: "絕對零封號風險離線流程",
+    title: "離線匯入",
+    safetyTitle: "離線匯入說明",
     safetyDesc:
-      "本工具絕不在背景抓包、不安裝驅動、不注入或讀取遊戲程序。可使用 Windows 內建 pktmon、Wireshark 或路由器錄製標準 .pcapng/.pcap 檔後離線匯入解碼，或直接匯入社群 JSON。",
+      "支援匯入由 Windows 內建 pktmon、Wireshark 或 tcpdump 錄製的標準 .pcapng/.pcap 封包檔，也支援直接匯入社群 JSON 備份；所有解析與資料儲存均於本機完成。",
     dropPcap: "離線解碼封包檔案（.pcapng / .pcap）",
     pcapHint: "全區服、全 9 語種 100% 精準還原規範物品 ID，完全無需 OCR。",
     selectPcap: "選擇 .pcapng / .pcap 檔案",
@@ -248,7 +248,7 @@ const zhHant: typeof en = {
     jsonHint: "相容原生 v1.0、StarDB / nte-history-export v1 與 NTE_Gacha_Exporter v2.1。",
     selectJson: "選擇 JSON 檔案",
     importSuccess: "已從 {{format}} 匯入 {{added}} 筆新紀錄（略過 {{dups}} 筆重複）。",
-    guideTitle: "離線封包擷取指引（免安裝第三方驅動）",
+    guideTitle: "離線封包檔案錄製指引",
   },
   history: {
     title: "抽卡明細",
@@ -289,8 +289,8 @@ const zhHant: typeof en = {
 const ja: typeof en = {
   app: {
     title: "NTE ガチャ統計ツール",
-    subtitle: "BANリスクゼロ・完全オフライン履歴分析",
-    safeBadge: "完全オフライン · 常駐監視/ドライバ/注入なし",
+    subtitle: "オフラインガチャ履歴分析",
+    safeBadge: "ローカル・オフライン動作",
   },
   nav: {
     dashboard: "ダッシュボード",
@@ -326,9 +326,9 @@ const ja: typeof en = {
   },
   import: {
     title: "オフラインインポート",
-    safetyTitle: "BANリスクゼロのオフライン手順",
+    safetyTitle: "オフラインインポート手順",
     safetyDesc:
-      "本アプリはリアルタイム通信監視やドライバ導入、プロセス介入を一切行いません。Windows標準の pktmon・Wireshark・ルーター等で保存した .pcapng/.pcap をオフラインで読み込むか、JSON を直接インポートできます。",
+      "Windows 標準の pktmon、Wireshark、tcpdump で保存した .pcapng/.pcap ファイルの解析、またはコミュニティ JSON の直接インポートに対応しています。解析と保存はすべてローカルで完結します。",
     dropPcap: "オフラインキャプチャ (.pcapng / .pcap) を解析",
     pcapHint: "全サーバー・公式9言語で OCR 不要・100% 正確にアイテム ID を復元します。",
     selectPcap: ".pcapng / .pcap を選択",
@@ -339,7 +339,7 @@ const ja: typeof en = {
     jsonHint: "ネイティブ v1.0、StarDB / nte-history-export v1、NTE_Gacha_Exporter v2.1 に対応。",
     selectJson: "JSON を選択",
     importSuccess: "{{format}} から {{added}} 件を追加しました（重複 {{dups}} 件スキップ）。",
-    guideTitle: "オフライン取得ガイド（サードパーティドライバ不要）",
+    guideTitle: "オフラインキャプチャ手順",
   },
   history: {
     title: "ガチャ履歴",
@@ -381,8 +381,8 @@ const ja: typeof en = {
 const ko: typeof en = {
   app: {
     title: "NTE 뽑기 통계 도구",
-    subtitle: "정지 위험 제로 오프라인 기록 분석",
-    safeBadge: "100% 오프라인 · 실시간 캡처/드라이버/인젝션 없음",
+    subtitle: "오프라인 뽑기 기록 분석",
+    safeBadge: "로컬 오프라인 모드",
   },
   nav: {
     dashboard: "대시보드",
@@ -417,9 +417,9 @@ const ko: typeof en = {
   },
   import: {
     title: "오프라인 가져오기",
-    safetyTitle: "정지 위험 없는 오프라인 방식",
+    safetyTitle: "오프라인 가져오기 안내",
     safetyDesc:
-      "이 앱은 실시간 패킷 감시, 드라이버 설치, 게임 프로세스 접근을 전혀 수행하지 않습니다. Windows 기본 pktmon·Wireshark·공유기로 저장한 .pcapng/.pcap 파일을 오프라인 디코딩하거나 JSON을 바로 가져오세요.",
+      "Windows 기본 pktmon, Wireshark 또는 tcpdump로 저장한 .pcapng/.pcap 파일을 디코딩하거나 커뮤니티 JSON 파일을 바로 가져올 수 있습니다. 모든 분석과 저장은 로컬에서 처리됩니다.",
     dropPcap: "오프라인 캡처 파일 디코딩 (.pcapng / .pcap)",
     pcapHint: "OCR 없이 전 서버·공식 9개 언어에서 100% 정확하게 아이템 ID를 복원합니다.",
     selectPcap: ".pcapng / .pcap 선택",
@@ -430,7 +430,7 @@ const ko: typeof en = {
     jsonHint: "네이티브 v1.0, StarDB / nte-history-export v1, NTE_Gacha_Exporter v2.1 호환.",
     selectJson: "JSON 파일 선택",
     importSuccess: "{{format}}에서 {{added}}건 가져옴 (중복 {{dups}}건 건너뜀).",
-    guideTitle: "오프라인 캡처 안내 (서드파티 드라이버 불필요)",
+    guideTitle: "오프라인 캡처 명령어 안내",
   },
   history: {
     title: "뽑기 상세 기록",
@@ -472,8 +472,8 @@ const ko: typeof en = {
 const de: typeof en = {
   app: {
     title: "NTE Gacha Export",
-    subtitle: "Offline-Pull-Analyse ohne Bannrisiko",
-    safeBadge: "100% Offline · Kein Live-Capture / Keine Injektion",
+    subtitle: "Offline-Pull-Analyse & Export",
+    safeBadge: "Lokaler Offline-Modus",
   },
   nav: {
     dashboard: "Übersicht",
@@ -508,9 +508,9 @@ const de: typeof en = {
   },
   import: {
     title: "Offline-Import",
-    safetyTitle: "Sicherer Offline-Ablauf ohne Bannrisiko",
+    safetyTitle: "Hinweise zum Offline-Import",
     safetyDesc:
-      "Diese App führt keinen Live-Mitschnitt aus, installiert keine Treiber und greift nicht auf den Spielprozess zu. Erstelle extern eine .pcapng/.pcap-Datei (z. B. mit Windows pktmon, Wireshark oder Router) und importiere sie offline — oder lade direkt eine JSON-Datei.",
+      "Importiere Standard-.pcapng/.pcap-Dateien aus Windows pktmon, Wireshark oder tcpdump oder lade direkt Community-JSON-Dateien. Analyse und Speicherung erfolgen vollständig lokal.",
     dropPcap: "Offline-Mitschnitt dekodieren (.pcapng / .pcap)",
     pcapHint: "100% exakt für alle Server & alle 9 offiziellen Sprachen — ganz ohne OCR.",
     selectPcap: ".pcapng / .pcap wählen",
@@ -523,7 +523,7 @@ const de: typeof en = {
     selectJson: "JSON wählen",
     importSuccess:
       "{{added}} neue Einträge aus {{format}} importiert ({{dups}} Duplikate übersprungen).",
-    guideTitle: "Offline-Aufzeichnungsanleitung (ohne Drittanbieter-Treiber)",
+    guideTitle: "Anleitung zur Offline-Aufzeichnung",
   },
   history: {
     title: "Ziehungsverlauf",
@@ -565,8 +565,8 @@ const de: typeof en = {
 const es: typeof en = {
   app: {
     title: "NTE Gacha Export",
-    subtitle: "Analizador Offline sin Riesgo de Baneo",
-    safeBadge: "100% Offline · Sin Captura en Vivo ni Inyección",
+    subtitle: "Analizador y Exportador Offline",
+    safeBadge: "Modo Local Offline",
   },
   nav: {
     dashboard: "Panel",
@@ -601,9 +601,9 @@ const es: typeof en = {
   },
   import: {
     title: "Importación Offline",
-    safetyTitle: "Flujo Offline Cero Riesgo de Baneo",
+    safetyTitle: "Guía de Importación Offline",
     safetyDesc:
-      "Esta app nunca captura tráfico en vivo, no instala drivers ni toca el proceso del juego. Captura un archivo .pcapng/.pcap externamente (p. ej. Windows pktmon, Wireshark o router) e impórtalo sin conexión — o importa JSON directamente.",
+      "Importa archivos .pcapng/.pcap grabados con Windows pktmon, Wireshark o tcpdump, o importa directamente archivos JSON de la comunidad. Todo el análisis y almacenamiento es local.",
     dropPcap: "Decodificar Captura Offline (.pcapng / .pcap)",
     pcapHint: "100% exacto en todos los servidores y los 9 idiomas oficiales — sin OCR.",
     selectPcap: "Elegir .pcapng / .pcap",
@@ -615,7 +615,7 @@ const es: typeof en = {
       "Compatible con v1.0 nativo, StarDB / nte-history-export v1 y NTE_Gacha_Exporter v2.1.",
     selectJson: "Elegir JSON",
     importSuccess: "{{added}} registros importados de {{format}} ({{dups}} duplicados omitidos).",
-    guideTitle: "Guía de Captura Offline (Sin Drivers Externos)",
+    guideTitle: "Comandos de Captura Offline",
   },
   history: {
     title: "Historial de Tiradas",
@@ -658,8 +658,8 @@ const es: typeof en = {
 const fr: typeof en = {
   app: {
     title: "NTE Gacha Export",
-    subtitle: "Analyseur Hors-Ligne Sans Risque de Ban",
-    safeBadge: "100% Hors-Ligne · Sans Capture Directe ni Injection",
+    subtitle: "Analyseur & Exportateur Hors-Ligne",
+    safeBadge: "Mode Local Hors-Ligne",
   },
   nav: {
     dashboard: "Tableau de bord",
@@ -694,9 +694,9 @@ const fr: typeof en = {
   },
   import: {
     title: "Import Hors-Ligne",
-    safetyTitle: "Flux Hors-Ligne Zéro Risque de Ban",
+    safetyTitle: "Guide d’Import Hors-Ligne",
     safetyDesc:
-      "Cette application ne capture jamais le réseau en direct, n’installe aucun pilote et ne touche pas au processus du jeu. Enregistrez un fichier .pcapng/.pcap en externe (ex. Windows pktmon, Wireshark ou routeur) puis décodez-le hors-ligne — ou importez un JSON.",
+      "Importez des fichiers .pcapng/.pcap capturés via Windows pktmon, Wireshark ou tcpdump, ou importez directement un JSON communautaire. L’analyse et le stockage sont entièrement locaux.",
     dropPcap: "Décoder une Capture Hors-Ligne (.pcapng / .pcap)",
     pcapHint: "100% exact sur tous les serveurs et les 9 langues officielles — sans OCR.",
     selectPcap: "Choisir .pcapng / .pcap",
@@ -708,7 +708,7 @@ const fr: typeof en = {
       "Compatible avec natif v1.0, StarDB / nte-history-export v1 et NTE_Gacha_Exporter v2.1.",
     selectJson: "Choisir JSON",
     importSuccess: "{{added}} entrées importées depuis {{format}} ({{dups}} doublons ignorés).",
-    guideTitle: "Guide de Capture Hors-Ligne (Sans Pilote Tiers)",
+    guideTitle: "Commandes de Capture Hors-Ligne",
   },
   history: {
     title: "Historique",
@@ -750,8 +750,8 @@ const fr: typeof en = {
 const ru: typeof en = {
   app: {
     title: "NTE Gacha Export",
-    subtitle: "Офлайн-статистика без риска бана",
-    safeBadge: "100% Офлайн · Без перехвата и инъекций",
+    subtitle: "Офлайн-анализ и экспорт круток",
+    safeBadge: "Локальный офлайн-режим",
   },
   nav: {
     dashboard: "Обзор",
@@ -787,9 +787,9 @@ const ru: typeof en = {
   },
   import: {
     title: "Офлайн-импорт",
-    safetyTitle: "Безопасный офлайн-режим без риска бана",
+    safetyTitle: "Инструкция по офлайн-импорту",
     safetyDesc:
-      "Приложение не перехватывает трафик в фоне, не ставит драйверы и не касается процесса игры. Сохраните .pcapng/.pcap внешним способом (например, встроенным Windows pktmon, Wireshark или на роутере) и расшифруйте офлайн — или импортируйте JSON.",
+      "Импортируйте стандартные файлы .pcapng/.pcap, записанные через встроенный Windows pktmon, Wireshark или tcpdump, либо загрузите JSON напрямую. Разбор и хранение выполняются локально.",
     dropPcap: "Расшифровать офлайн-дамп (.pcapng / .pcap)",
     pcapHint: "100% точность для всех серверов и всех 9 официальных языков — без OCR.",
     selectPcap: "Выбрать .pcapng / .pcap",
@@ -801,7 +801,7 @@ const ru: typeof en = {
       "Совместимо с нативным v1.0, StarDB / nte-history-export v1 и NTE_Gacha_Exporter v2.1.",
     selectJson: "Выбрать JSON",
     importSuccess: "Импортировано {{added}} записей из {{format}} (пропущено {{dups}} дубликатов).",
-    guideTitle: "Инструкция офлайн-записи (без сторонних драйверов)",
+    guideTitle: "Команды офлайн-записи",
   },
   history: {
     title: "История круток",

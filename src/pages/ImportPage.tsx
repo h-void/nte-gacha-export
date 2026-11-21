@@ -1,11 +1,11 @@
-import { Check, Copy, FileCode2, FileJson, ShieldCheck, Terminal } from "lucide-react";
+import { Check, Copy, FileCode2, FileJson, Info, Terminal } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { type PcapImportSummary, backendApi, isTauriRuntime } from "@/api/bridge";
 import { Button, Card } from "@/components/ui/primitives";
 import { useAppStore } from "@/stores/useAppStore";
 
-const PKTMON_COMMANDS = `# 1. Log into the game first, then open Admin PowerShell / CMD (zero third-party driver)
+const PKTMON_COMMANDS = `# 1. Log into the game first, then open Admin PowerShell / CMD
 pktmon filter remove
 pktmon filter add -t UDP
 
@@ -105,11 +105,11 @@ export function ImportPage() {
 
   return (
     <div className="space-y-5">
-      <Card className="border-emerald-500/30 bg-emerald-500/5 p-4">
+      <Card className="border-border bg-muted/30 p-4">
         <div className="flex items-start gap-3">
-          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
           <div>
-            <h3 className="text-sm font-semibold text-emerald-500">{t("import.safetyTitle")}</h3>
+            <h3 className="text-sm font-semibold text-foreground">{t("import.safetyTitle")}</h3>
             <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
               {t("import.safetyDesc")}
             </p>

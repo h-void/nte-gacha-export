@@ -1,7 +1,7 @@
 <div align="center">
   <img src="../src/assets/app-icon.png" width="96" alt="NTE Gacha Export" />
   <h1>NTE Gacha Export</h1>
-  <p>Zero-ban-risk, offline-first gacha pull analyzer & exporter for Neverness to Everness (Windows / macOS / Linux)</p>
+  <p>Offline desktop gacha analyzer & exporter for Neverness to Everness (Windows / macOS / Linux)</p>
   <p><a href="../README.md">简体中文</a> | <strong>English</strong></p>
 </div>
 
@@ -9,10 +9,10 @@
 
 ## Highlights
 
-- **Strictly Zero Ban Risk**: No live packet capture, no kernel drivers (`Npcap` / `WinDivert`), no process injection, no memory reading, no input automation, and zero OCR models.
-- **Pure-Rust Offline `.pcapng` / `.pcap` Decoder**: Decodes standard captures recorded via Windows built-in `pktmon`, `tcpdump`, or Wireshark with 100% accuracy across all servers & 9 languages.
+- **Offline `.pcapng` / `.pcap` & JSON Import**: Pure-Rust decoder for captures recorded via Windows built-in `pktmon`, `tcpdump`, or Wireshark across all servers & 9 languages, plus StarDB and `NTE_Gacha_Exporter` JSON import.
 - **NTE-Native Rules Engine**: Supports Limited Board (90 pity, excludes bonus non-pull rows), Standard Board, Arc Research (60/80 pity & 25/75 win rate), and Mystery Box (preserves history past the 200-entry limit).
-- **9 Official Locales & Official Portraits**: Instant language switching translates all stored history; official 256×256 character & Arc icons are cached locally on demand, with SHA-256 dictionary hot-updates and Excel / JSON / CSV export.
+- **9 Official Locales & Official Portraits**: Instant language switching translates all stored history; official 256×256 character & Arc icons are cached locally on demand with SHA-256 dictionary hot-updates.
+- **Multi-Format Export & Multi-Profile**: Export to **Excel (`.xlsx`) / JSON / CSV**, with multi-account profile switching and automatic rolling backups.
 
 ## Screenshots
 
@@ -24,7 +24,7 @@
 
 Download the installer from [GitHub Releases](https://github.com/h-void/nte-gacha-export/releases), then import your pulls:
 
-### Option 1: Windows Zero-Driver Offline Capture (Recommended)
+### Option 1: Windows Built-in `pktmon` Capture (Recommended)
 1. Launch *Neverness to Everness* and open the gacha screen. Open **Administrator PowerShell** and start Windows' built-in `pktmon`:
    ```powershell
    pktmon filter remove
@@ -69,4 +69,4 @@ python3 tools/sync-dict/sync_dict.py --from-github --out dict-pack  # Refresh 9-
 ## Credits & Disclaimer
 
 - Informed by [Waifus-Grace/NTE_Assets](https://github.com/Waifus-Grace/NTE_Assets), [Anong0u0/NTE_Gacha_Exporter](https://github.com/Anong0u0/NTE_Gacha_Exporter) (MIT), [StarDB](https://stardb.gg) / `Golumpa/nte-exporter`, and [wuwa-gacha-export](https://github.com/h-void/wuwa-gacha-export).
-- Independent fan-made open-source tool, not affiliated with **Hotta Studio** or **Perfect World Games**. Zero game art is bundled in this repository; strictly offline decoding with zero ban risk. Licensed under [MIT](../LICENSE).
+- Independent fan-made open-source tool, not affiliated with **Hotta Studio** or **Perfect World Games**. Zero game art is bundled in this repository. Licensed under [MIT](../LICENSE).

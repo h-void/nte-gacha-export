@@ -1,11 +1,11 @@
 import {
   BarChart3,
   Download,
+  HardDrive,
   History,
   Languages,
   Moon,
   Settings,
-  ShieldCheck,
   Sun,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -101,8 +101,11 @@ export function App() {
         </nav>
 
         <div className="mt-4 border-t border-border pt-3">
-          <Badge variant="safe" className="w-full justify-center py-1 text-[11px]">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+          <Badge
+            variant="default"
+            className="w-full justify-center border border-border py-1 text-[11px]"
+          >
+            <HardDrive className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{t("app.safeBadge")}</span>
           </Badge>
         </div>

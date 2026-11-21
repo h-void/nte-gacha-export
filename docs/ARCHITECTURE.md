@@ -2,7 +2,7 @@
 
 ## Design Principles
 
-1. **Zero Ban Risk (Strictly Offline)**: The desktop application never runs live packet capture, never installs or loads kernel drivers (`Npcap` / `WinDivert`), never touches the game process or memory, and never automates inputs. It only reads user-supplied offline `.pcapng` / `.pcap` capture files or exported JSON files from disk.
+1. **Offline-First Input**: Reads user-supplied `.pcapng` / `.pcap` capture files or exported JSON files from disk and stores all records locally.
 2. **Zero OCR Complexity**: Decoding canonical item IDs directly from offline captures or structured JSON eliminates multi-language OCR models, font/script truncation (Simplified vs Traditional Chinese, Japanese, Korean, Cyrillic), 16:9 crop drift, and manual low-confidence review.
 3. **Pure-Rust Core + Tauri v2 Shell**: All business logic — including `.pcap` / `.pcapng` container parsing and UE5 payload decoding — lives in headless, pure-Rust crates under `crates/` with zero `libpcap` or WebKit dependencies.
 4. **Cross-Language Canonical Identity**: Every item resolves case-insensitively to its canonical `item_id` from `dict-pack/core.json`, allowing instant UI display and export in all 9 official NTE locales (`zh-Hans`, `zh-Hant`, `en`, `ja`, `ko`, `de`, `es`, `fr`, `ru`).

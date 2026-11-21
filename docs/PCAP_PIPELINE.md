@@ -1,10 +1,10 @@
 # Offline PCAP / PCAPNG Decoding Pipeline (`crates/nte-pcap`)
 
-## 1. Zero-Driver Offline Capture Workflow
+## 1. Offline Capture Workflow
 
-The application never opens network sockets or installs packet-capture drivers. Users record a capture externally using OS-native or network tools and feed the resulting `.pcapng` or `.pcap` file into `nte-pcap` offline:
+Users record UDP traffic externally using OS-native or network tools and load the resulting `.pcapng` or `.pcap` file into `nte-pcap` offline:
 
-- **Windows (Zero Third-Party Driver via built-in `pktmon`)**:
+- **Windows (via built-in `pktmon`)**:
   ```powershell
   # Log into the game first so the capture contains only gacha UDP traffic
   pktmon filter remove
