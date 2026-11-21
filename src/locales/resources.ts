@@ -52,6 +52,7 @@ const en = {
     safetyDesc:
       'Record or screenshot your in-game pull history manually using built-in OS/GPU/console/mobile tools, close the game, then drop files here. No drivers, no packet capture, no input automation.',
     dropVideo: 'Drop Screen Recording (MP4 / MOV / WebM) or Screenshots',
+    autoDetectHint: 'Auto-detects all 9 official game languages & banner pools — no manual setup needed.',
     dropJson: 'Import Community / Native JSON',
     extracting: 'Extracting stable page keyframes via WebView hardware decoder...',
     extractedCount: '{{count}} stable page frames ready for OCR',
@@ -79,6 +80,7 @@ const en = {
   settings: {
     title: 'Settings',
     language: 'Display Language',
+    languageAuto: 'Auto (System)',
     theme: 'Appearance',
     themeDark: 'Dark',
     themeLight: 'Light',
@@ -87,7 +89,7 @@ const en = {
     ocrSmall: 'PP-OCRv6 Small (On-Demand · 29.6 MiB · Higher Accuracy)',
     ocrNative: 'OS Native OCR (WinRT / Apple Vision)',
     dictPack: 'Dictionary Pack',
-    dictMeta: 'Version {{version}} · Game {{game}} · {{count}} items · {{locales}} locales',
+    dictMeta: 'Version {{version}} · Game {{game}} · {{count}} items · {{locales}} official locales',
     profiles: 'Account Profiles',
     backups: 'Rolling Pre-Write Backups',
     noBackups: 'No backups recorded yet.',
@@ -134,6 +136,7 @@ const zhHans: typeof en = {
     safetyDesc:
       '使用系统/显卡/主机/手机自带录屏或截图手动翻完记录，可先关闭游戏再将文件拖入本工具。无内核驱动、无抓包、无键鼠模拟。',
     dropVideo: '拖入录屏视频（MP4 / MOV / WebM）或批量截图',
+    autoDetectHint: '自动识别官方全 9 语种与所属卡池，无需手动切换语言。',
     dropJson: '导入本工具或社区 JSON 记录',
     extracting: '正在通过 WebView 原生硬件解码提取稳定翻页帧...',
     extractedCount: '已提取 {{count}} 张稳定页面关键帧，待 OCR 识别',
@@ -161,6 +164,7 @@ const zhHans: typeof en = {
   settings: {
     title: '设置',
     language: '界面语言',
+    languageAuto: '自动（跟随系统）',
     theme: '外观主题',
     themeDark: '暗色',
     themeLight: '亮色',
@@ -168,8 +172,8 @@ const zhHans: typeof en = {
     ocrTiny: 'PP-OCRv6 Tiny（内置 6 MiB · 开箱离线）',
     ocrSmall: 'PP-OCRv6 Small（按需下载 29.6 MiB · 更高精度）',
     ocrNative: '系统原生 OCR（WinRT / Apple Vision）',
-    dictPack: '全语种词典包',
-    dictMeta: '版本 {{version}} · 适配游戏 {{game}} · {{count}} 物品 · {{locales}} 语种',
+    dictPack: '官方全语种词典包',
+    dictMeta: '版本 {{version}} · 适配游戏 {{game}} · {{count}} 物品 · {{locales}} 官方语种',
     profiles: '多账号档案',
     backups: '写前滚动备份',
     noBackups: '暂无备份快照。',
@@ -216,6 +220,7 @@ const zhHant: typeof en = {
     safetyDesc:
       '使用系統/顯卡/主機/手機內建錄影或截圖手動翻完紀錄，可先關閉遊戲再將檔案拖入本工具。無核心驅動、無抓包、無鍵鼠模擬。',
     dropVideo: '拖入錄影影片（MP4 / MOV / WebM）或批次截圖',
+    autoDetectHint: '自動識別官方全 9 語種與所屬卡池，無需手動切換語言。',
     dropJson: '匯入本工具或社群 JSON 紀錄',
     extracting: '正在透過 WebView 原生硬體解碼提取穩定翻頁影格...',
     extractedCount: '已提取 {{count}} 張穩定頁面關鍵影格，待 OCR 辨識',
@@ -243,6 +248,7 @@ const zhHant: typeof en = {
   settings: {
     title: '設定',
     language: '介面語言',
+    languageAuto: '自動（跟隨系統）',
     theme: '外觀主題',
     themeDark: '深色',
     themeLight: '淺色',
@@ -250,8 +256,8 @@ const zhHant: typeof en = {
     ocrTiny: 'PP-OCRv6 Tiny（內建 6 MiB · 開箱離線）',
     ocrSmall: 'PP-OCRv6 Small（按需下載 29.6 MiB · 更高精度）',
     ocrNative: '系統原生 OCR（WinRT / Apple Vision）',
-    dictPack: '全語種詞典包',
-    dictMeta: '版本 {{version}} · 適配遊戲 {{game}} · {{count}} 物品 · {{locales}} 語種',
+    dictPack: '官方全語種詞典包',
+    dictMeta: '版本 {{version}} · 適配遊戲 {{game}} · {{count}} 物品 · {{locales}} 官方語種',
     profiles: '多帳號檔案',
     backups: '寫前滾動備份',
     noBackups: '尚無備份快照。',
@@ -298,6 +304,7 @@ const ja: typeof en = {
     safetyDesc:
       'OSやGPUの録画機能で履歴を手動でめくって録画し、ゲーム終了後にここへドロップしてください。通信監視や自動操作は一切行いません。',
     dropVideo: '録画動画 (MP4 / MOV / WebM) またはスクショをドロップ',
+    autoDetectHint: '公式全9言語とガチャ種別を自動判定するため、手動設定は不要です。',
     dropJson: 'JSON ファイルをインポート',
     extracting: 'WebView ハードウェアデコードで安定フレームを抽出中...',
     extractedCount: '{{count}} 枚の安定フレームを抽出しました',
@@ -325,6 +332,7 @@ const ja: typeof en = {
   settings: {
     title: '設定',
     language: '表示言語',
+    languageAuto: '自動（システム）',
     theme: 'テーマ',
     themeDark: 'ダーク',
     themeLight: 'ライト',
@@ -332,8 +340,8 @@ const ja: typeof en = {
     ocrTiny: 'PP-OCRv6 Tiny（内蔵 6 MiB・即時利用）',
     ocrSmall: 'PP-OCRv6 Small（オンデマンド 29.6 MiB・高精度）',
     ocrNative: 'OS ネイティブ OCR (WinRT / Apple Vision)',
-    dictPack: '多言語辞書パック',
-    dictMeta: 'Ver {{version}} · ゲーム {{game}} · {{count}} 件 · {{locales}} 言語',
+    dictPack: '公式多言語辞書パック',
+    dictMeta: 'Ver {{version}} · ゲーム {{game}} · {{count}} 件 · {{locales}} 公式言語',
     profiles: 'アカウントプロファイル',
     backups: '自動バックアップ',
     noBackups: 'バックアップはまだありません。',
@@ -380,6 +388,7 @@ const ko: typeof en = {
     safetyDesc:
       'OS/GPU 녹화 기능으로 직접 페이지를 넘겨 녹화한 뒤, 게임을 종료하고 파일을 드롭하세요. 드라이버·패킷 캡처·입력 자동화를 사용하지 않습니다.',
     dropVideo: '화면 녹화(MP4 / MOV / WebM) 또는 스크린샷 드롭',
+    autoDetectHint: '공식 9개 언어와 배너 종류를 자동 인식합니다.',
     dropJson: 'JSON 파일 가져오기',
     extracting: 'WebView 하드웨어 디코더로 안정 프레임 추출 중...',
     extractedCount: 'OCR 대기 중인 안정 프레임 {{count}}장 추출 완료',
@@ -407,6 +416,7 @@ const ko: typeof en = {
   settings: {
     title: '설정',
     language: '표시 언어',
+    languageAuto: '자동 (시스템)',
     theme: '테마',
     themeDark: '다크',
     themeLight: '라이트',
@@ -414,8 +424,8 @@ const ko: typeof en = {
     ocrTiny: 'PP-OCRv6 Tiny (내장 6 MiB · 즉시 오프라인)',
     ocrSmall: 'PP-OCRv6 Small (온디맨드 29.6 MiB · 고정밀)',
     ocrNative: 'OS 기본 OCR (WinRT / Apple Vision)',
-    dictPack: '다국어 사전 팩',
-    dictMeta: '버전 {{version}} · 게임 {{game}} · {{count}}개 아이템 · {{locales}}개 언어',
+    dictPack: '공식 다국어 사전 팩',
+    dictMeta: '버전 {{version}} · 게임 {{game}} · {{count}}개 아이템 · {{locales}}개 공식 언어',
     profiles: '계정 프로필',
     backups: '자동 사전 백업',
     noBackups: '저장된 백업이 없습니다.',
@@ -462,6 +472,7 @@ const de: typeof en = {
     safetyDesc:
       'Nimm den Verlauf manuell mit OS/GPU-Bordmitteln auf, schließe das Spiel und ziehe die Dateien hierher. Keine Kernel-Treiber, kein Sniffing, keine Makros.',
     dropVideo: 'Bildschirmaufnahme (MP4 / MOV / WebM) oder Screenshots ablegen',
+    autoDetectHint: 'Erkennt alle 9 offiziellen Spielsprachen und Banner automatisch.',
     dropJson: 'Community- / Native-JSON importieren',
     extracting: 'Extrahiere stabile Seitenframes per WebView-Hardware-Decoder...',
     extractedCount: '{{count}} stabile Seitenframes für OCR bereit',
@@ -489,6 +500,7 @@ const de: typeof en = {
   settings: {
     title: 'Einstellungen',
     language: 'Sprache',
+    languageAuto: 'Automatisch (System)',
     theme: 'Erscheinungsbild',
     themeDark: 'Dunkel',
     themeLight: 'Hell',
@@ -496,7 +508,7 @@ const de: typeof en = {
     ocrTiny: 'PP-OCRv6 Tiny (Integriert · 6 MiB)',
     ocrSmall: 'PP-OCRv6 Small (Abrufbar · 29,6 MiB)',
     ocrNative: 'System-OCR (WinRT / Apple Vision)',
-    dictPack: 'Wörterbuchpaket',
+    dictPack: 'Offizielles Wörterbuchpaket',
     dictMeta: 'Version {{version}} · Spiel {{game}} · {{count}} Items · {{locales}} Sprachen',
     profiles: 'Profile',
     backups: 'Automatische Backups',
@@ -544,6 +556,7 @@ const es: typeof en = {
     safetyDesc:
       'Graba o captura el historial manualmente con herramientas del sistema, cierra el juego y arrastra los archivos aquí. Sin drivers, paquetes ni macros.',
     dropVideo: 'Arrastra vídeo (MP4 / MOV / WebM) o capturas',
+    autoDetectHint: 'Detecta automáticamente los 9 idiomas oficiales del juego y el tipo de banner.',
     dropJson: 'Importar JSON nativo o comunitario',
     extracting: 'Extrayendo fotogramas estables mediante decodificación WebView...',
     extractedCount: '{{count}} páginas estables listas para OCR',
@@ -571,6 +584,7 @@ const es: typeof en = {
   settings: {
     title: 'Ajustes',
     language: 'Idioma',
+    languageAuto: 'Automático (Sistema)',
     theme: 'Tema',
     themeDark: 'Oscuro',
     themeLight: 'Claro',
@@ -626,6 +640,7 @@ const fr: typeof en = {
     safetyDesc:
       'Enregistrez manuellement votre historique avec l’enregistreur du système, fermez le jeu puis déposez les fichiers ici. Aucun pilote, capture réseau ni macro.',
     dropVideo: 'Déposer une vidéo (MP4 / MOV / WebM) ou des captures',
+    autoDetectHint: 'Détecte automatiquement les 9 langues officielles du jeu et la bannière.',
     dropJson: 'Importer un JSON natif ou communautaire',
     extracting: 'Extraction des images stables via le décodeur matériel WebView...',
     extractedCount: '{{count}} pages stables prêtes pour l’OCR',
@@ -653,6 +668,7 @@ const fr: typeof en = {
   settings: {
     title: 'Paramètres',
     language: 'Langue',
+    languageAuto: 'Auto (Système)',
     theme: 'Thème',
     themeDark: 'Sombre',
     themeLight: 'Clair',
@@ -708,6 +724,7 @@ const ru: typeof en = {
     safetyDesc:
       'Запишите историю стандартной записью экрана, закройте игру и перетащите файлы сюда. Никаких драйверов, снифферов и макросов.',
     dropVideo: 'Перетащите запись экрана (MP4 / MOV / WebM) или скриншоты',
+    autoDetectHint: 'Автоматически определяет все 9 официальных языков игры и тип баннера.',
     dropJson: 'Импорт JSON (нативный или из инструментов сообщества)',
     extracting: 'Извлечение стабильных кадров аппаратным декодером WebView...',
     extractedCount: 'Извлечено {{count}} стабильных страниц для OCR',
@@ -735,6 +752,7 @@ const ru: typeof en = {
   settings: {
     title: 'Настройки',
     language: 'Язык интерфейса',
+    languageAuto: 'Авто (система)',
     theme: 'Тема оформления',
     themeDark: 'Тёмная',
     themeLight: 'Светлая',

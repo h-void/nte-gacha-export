@@ -9,7 +9,6 @@
     "locales/ja.json": "0c46c94e1e49a97eec508aeda2f7c4ff7fc130840edd7b374c9a1e7eba9cdb22",
     "locales/ko.json": "8a6f6f81cd7d476c4e354b338a97159d3254bce76c16ecfc46251732c7430307",
     "locales/ru.json": "cadb1127660be6b6e0c29023490c341335883adf5f588f615342c4dbaa052c7f",
-    "locales/zh-CN.json": "9c5017ae4bf677e0fbe3501fb56407dbc7d46112b7da3321b7d3985edf0fbeb9",
     "locales/zh-Hans.json": "67e765a7dfa4cbbf3d10b6dcc67dc083b7646035c7a10ce6295f0cf76d0dc8b6",
     "locales/zh-Hant.json": "5cb08540b5b3017898aedf3d52bf32de566910e0d952a1b2ca4794e8743245f7"
   },
@@ -24,7 +23,6 @@
     "ja",
     "ko",
     "ru",
-    "zh-CN",
     "zh-Hans",
     "zh-Hant"
   ],

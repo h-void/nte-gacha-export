@@ -14,7 +14,7 @@ A **zero-ban-risk**, offline-first gacha pull statistics and export desktop appl
   - Drag-and-drop screen recordings (native WebView hardware decoding + automatic keyframe deduplication, zero bundled `ffmpeg`)
   - Batch screenshot import (adaptive table cropping + connected-component dice-pip icon counter + HSV rarity verification)
   - Read-only migration import from community JSON formats (`nte-history-export v1`, `nte-gacha-export v2.1`) and native `nte-gacha-record v1.0`
-- **Full 10-Locale Support**: UI and dictionary packs cover `zh-CN` / `zh-Hans`, `zh-Hant`, `en`, `ja`, `ko`, `de`, `es`, `fr`, and `ru`, unified under canonical `item_id`s so cross-language imports merge seamlessly.
+- **All 9 Official NTE Locales with Auto-Detection**: Matches all 9 official `NTE_Assets` languages (`zh-Hans`, `zh-Hant`, `en`, `ja`, `ko`, `de`, `es`, `fr`, `ru`, with `zh-CN` normalized to `zh-Hans`). UI defaults to auto-following the OS language, and screenshot/video imports automatically detect both game language and pool group under canonical `item_id`s.
 - **NTE-Native Rules Engine**:
   - **Limited Board**: 90 hard pity (no 50/50 — guaranteed rate-up S-Class), excludes non-pull `Points Gift` / `Slumberland` rows, supports banner/rerun segmentation
   - **Standard Board**: 90 hard pity & pull stats

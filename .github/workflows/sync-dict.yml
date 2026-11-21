@@ -35,6 +35,6 @@ jobs:
         uses: peter-evans/create-pull-request@v7
         with:
           branch: chore/sync-dict-pack
-          title: 'chore(dict): refresh 10-locale NTE dictionary pack'
-          commit-message: 'chore(dict): refresh 10-locale NTE dictionary pack'
+          title: 'chore(dict): refresh 9-locale NTE dictionary pack'
+          commit-message: 'chore(dict): refresh 9-locale NTE dictionary pack'
           body: 'Automated refresh of `dict-pack/` from `Waifus-Grace/NTE_Assets`, verified via `cargo test -p nte-dict`.'

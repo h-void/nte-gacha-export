@@ -6,8 +6,8 @@ import { type OcrPreference, useAppStore } from '@/stores/useAppStore'
 export function SettingsPage() {
   const { t } = useTranslation()
   const {
-    locale,
-    setLocale,
+    localeSetting,
+    setLocaleSetting,
     theme,
     setTheme,
     ocrPreference,
@@ -21,12 +21,19 @@ export function SettingsPage() {
       <Card className="p-5">
         <h3 className="mb-3 text-sm font-semibold">{t('settings.language')}</h3>
         <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant={localeSetting === 'auto' ? 'default' : 'secondary'}
+            onClick={() => setLocaleSetting('auto')}
+          >
+            {t('settings.languageAuto')}
+          </Button>
           {UI_LOCALES.map((item) => (
             <Button
               key={item.code}
               size="sm"
-              variant={locale === item.code ? 'default' : 'secondary'}
-              onClick={() => setLocale(item.code as UiLocaleCode)}
+              variant={localeSetting === item.code ? 'default' : 'secondary'}
+              onClick={() => setLocaleSetting(item.code as UiLocaleCode)}
             >
               {item.label}
             </Button>

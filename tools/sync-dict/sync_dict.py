@@ -32,7 +32,6 @@ LOCALES = [
     "ja",
     "ko",
     "ru",
-    "zh-CN",
     "zh-Hans",
     "zh-Hant",
 ]

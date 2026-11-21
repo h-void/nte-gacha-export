@@ -8,7 +8,11 @@ import {
   type ProfileOverview,
   backendApi,
 } from '@/api/bridge'
-import i18n from '@/locales/i18n'
+import i18n, {
+  type LocaleSetting,
+  loadSavedLocaleSetting,
+  resolveUiLocale,
+} from '@/locales/i18n'
 import type { UiLocaleCode } from '@/locales/resources'
 
 export type NavTab = 'dashboard' | 'import' | 'review' | 'history' | 'settings'
@@ -19,6 +23,7 @@ interface AppStoreState {
   activeTab: NavTab
   activePool: PoolGroup
   theme: ThemeMode
+  localeSetting: LocaleSetting
   locale: UiLocaleCode
   ocrPreference: OcrPreference
   appInfo: AppInfo | null
@@ -33,7 +38,7 @@ interface AppStoreState {
   setActiveTab: (tab: NavTab) => void
   setActivePool: (pool: PoolGroup) => void
   setTheme: (theme: ThemeMode) => void
-  setLocale: (locale: UiLocaleCode) => void
+  setLocaleSetting: (setting: LocaleSetting) => void
   setOcrPreference: (pref: OcrPreference) => void
   setActiveProfileId: (id: string) => Promise<void>
   bootstrap: () => Promise<void>
@@ -47,11 +52,14 @@ const emptyRecords: Record<PoolGroup, GachaRecord[]> = {
   mystery_box: [],
 }
 
+const initialSetting = loadSavedLocaleSetting()
+
 export const useAppStore = create<AppStoreState>((set, get) => ({
   activeTab: 'dashboard',
   activePool: 'limited_character',
   theme: 'dark',
-  locale: (i18n.language === 'zh-CN' ? 'zh-Hans' : (i18n.language as UiLocaleCode)) || 'zh-Hans',
+  localeSetting: initialSetting,
+  locale: resolveUiLocale(initialSetting),
   ocrPreference: 'tiny',
   appInfo: null,
   profiles: [],
@@ -73,12 +81,13 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
     set({ theme })
   },
 
-  setLocale: (locale) => {
-    void i18n.changeLanguage(locale)
+  setLocaleSetting: (localeSetting) => {
+    const resolved = resolveUiLocale(localeSetting)
+    void i18n.changeLanguage(resolved)
     if (typeof window !== 'undefined') {
-      window.localStorage.setItem('nte-locale', locale)
+      window.localStorage.setItem('nte-locale', localeSetting)
     }
-    set({ locale })
+    set({ localeSetting, locale: resolved })
   },
 
   setOcrPreference: (ocrPreference) => set({ ocrPreference }),

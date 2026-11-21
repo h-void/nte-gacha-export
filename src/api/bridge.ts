@@ -198,6 +198,13 @@ function emptyPoolStats(pool: PoolGroup): PoolStats {
   }
 }
 
+export interface OcrContextDetection {
+  locale: string
+  confidence: number
+  pool_group?: PoolGroup
+  script_family: 'cjk' | 'korean' | 'latin' | 'cyrillic'
+}
+
 export const backendApi = {
   async getAppInfo(): Promise<AppInfo> {
     if (isTauriRuntime()) {
@@ -229,12 +236,23 @@ export const backendApi = {
           'ja',
           'ko',
           'ru',
-          'zh-CN',
           'zh-Hans',
           'zh-Hant',
         ],
         item_count: 185,
       },
+    }
+  },
+
+  async detectOcrContext(texts: string[]): Promise<OcrContextDetection> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<OcrContextDetection>('detect_ocr_context', { texts })
+    }
+    return {
+      locale: 'zh-Hans',
+      confidence: 1.0,
+      pool_group: 'limited_character',
+      script_family: 'cjk',
     }
   },
 

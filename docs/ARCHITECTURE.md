@@ -5,20 +5,20 @@
 1. **Zero Ban Risk**: Completely offline processing. No memory reading, no DLL injection, no kernel drivers (`WinDivert` / `Npcap` / `pktmon`), no packet interception, and no foreground input automation (`SendInput`).
 2. **Pure-Rust Core + Tauri v2 Shell**: All business logic lives in headless, independently testable workspace crates under `crates/`. `src-tauri` is a thin IPC shell so CI and developers can test core logic without WebKit/GTK dependencies.
 3. **Cross-Language Canonical Identity**: Every game item resolves to a locale-independent `item_id` (derived from `NTE_Assets`). Switching game languages never fragments account history.
-4. **Decoupled Dictionary Updates**: Game banner and item metadata ship as a lightweight versioned `dict-pack/` (< 200 KB for all 10 locales), updated independently from desktop binary releases.
+4. **Decoupled Dictionary Updates**: Game banner and item metadata ship as a lightweight versioned `dict-pack/` covering all 9 official NTE locales (`zh-Hans`, `zh-Hant`, `en`, `ja`, `ko`, `de`, `es`, `fr`, `ru`) with automatic OCR language & pool detection, updated independently from desktop binary releases.
 
 ## Workspace Layout
 
 ```text
 crates/
   nte-core/    # Data model, NTE rules engine, deduplication & incremental merge, statistics
-  nte-dict/    # Embedded & hot-updatable 10-locale dictionary loader + fuzzy OCR matcher
+  nte-dict/    # Embedded & hot-updatable 9-locale dictionary loader, auto locale/pool detector, fuzzy OCR matcher
   nte-ocr/     # Layout presets, dice-pip icon detector, HSV rarity classifier, OCR backend trait
   nte-store/   # Multi-profile atomic JSON persistence + rolling pre-write backups
   nte-export/  # Native JSON, community JSON importers (v1 & v2.1), Excel (.xlsx), CSV
 src-tauri/     # Tauri v2 shell, IPC commands, tauri-specta binding generation
 src/           # React 19 + TS + Tailwind v4 + shadcn/ui + Zustand + ECharts + TanStack + react-i18next
-dict-pack/     # Baseline 10-locale dictionary bundle + SHA-256 manifest
+dict-pack/     # Baseline 9-locale dictionary bundle + SHA-256 manifest
 tools/         # sync-dict script (Waifus-Grace/NTE_Assets -> dict-pack/)
 ```
 

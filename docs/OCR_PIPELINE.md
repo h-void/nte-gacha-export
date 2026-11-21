@@ -25,9 +25,17 @@
   - `research_type`: `0.40..0.68`
   - `obtained_at`: `0.68..1.00`
 
-## 3. Specialized Visual Detectors (`crates/nte-ocr`)
+## 3. Automatic Language & Pool Detection (`crates/nte-dict`)
 
-1. **Column 1 Dice Pip Icon Counter**: Normal Monopoly rolls display a 1–6 pip dice icon rather than ASCII digits. After checking for non-pull bonus text (`Points Gift` / `集点赠礼`, `Slumberland` / `沉眠地`, etc. across all 10 locales), connected-component analysis detects the dark die body and counts interior bright pip blobs (`1..=6`).
+Users never have to manually pick which game language or banner pool their screenshots/recordings come from. `DictPack::detect_ocr_context` automatically classifies:
+
+- **Locale (all 9 official NTE languages)**: Uses Unicode script priors (Hiragana/Katakana → `ja`, Hangul → `ko`, Cyrillic → `ru`, Hanzi → `zh-Hans`/`zh-Hant`) combined with exact & fuzzy scoring against all 9 official `NTE_Assets` header labels and item names (disambiguating `zh-Hans` vs `zh-Hant` and `en` / `de` / `es` / `fr`).
+- **Pool Group**: Detects `limited_character`, `standard_character`, `arc_research`, or `mystery_box` directly from localized board/tab headers.
+- **OCR Script Family**: Routes to the matching PP-OCR script pack (`cjk` / `korean` / `latin` / `cyrillic`).
+
+## 4. Specialized Visual Detectors (`crates/nte-ocr`)
+
+1. **Column 1 Dice Pip Icon Counter**: Normal Monopoly rolls display a 1–6 pip dice icon rather than ASCII digits. After checking for non-pull bonus text (`Points Gift` / `集点赠礼`, `Slumberland` / `沉眠地`, etc. across all 9 official locales), connected-component analysis detects the dark die body and counts interior bright pip blobs (`1..=6`).
 2. **HSV Rarity Dual-Verification**:
    - **S-Class (Orange/Gold)**: `H ∈ [25°, 65°]`, `S > 0.25`, `V > 100/255`, `R > G >= B`
    - **A-Class (Purple)**: `H ∈ [280°, 340°]`, `S > 0.25`, `V > 100/255`, `R > G && B > G`

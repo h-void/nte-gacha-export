@@ -2,14 +2,12 @@ import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import { resources, type UiLocaleCode } from './resources'
 
-function detectInitialLocale(): UiLocaleCode {
+export type LocaleSetting = 'auto' | UiLocaleCode
+
+export function detectSystemLocale(): UiLocaleCode {
   if (typeof window !== 'undefined') {
-    const saved = window.localStorage.getItem('nte-locale')
-    if (saved && saved in resources) {
-      return (saved === 'zh-CN' ? 'zh-Hans' : saved) as UiLocaleCode
-    }
-    const nav = window.navigator.language || 'en'
-    if (nav.startsWith('zh-TW') || nav.startsWith('zh-HK') || nav.startsWith('zh-Hant')) {
+    const nav = (window.navigator.language || 'en').toLowerCase()
+    if (nav.startsWith('zh-tw') || nav.startsWith('zh-hk') || nav.startsWith('zh-mo') || nav.startsWith('zh-hant')) {
       return 'zh-Hant'
     }
     if (nav.startsWith('zh')) return 'zh-Hans'
@@ -19,9 +17,23 @@ function detectInitialLocale(): UiLocaleCode {
   return 'zh-Hans'
 }
 
+export function loadSavedLocaleSetting(): LocaleSetting {
+  if (typeof window !== 'undefined') {
+    const saved = window.localStorage.getItem('nte-locale')
+    if (!saved || saved === 'auto') return 'auto'
+    if (saved === 'zh-CN') return 'zh-Hans'
+    if (saved in resources) return saved as UiLocaleCode
+  }
+  return 'auto'
+}
+
+export function resolveUiLocale(setting: LocaleSetting): UiLocaleCode {
+  return setting === 'auto' ? detectSystemLocale() : setting
+}
+
 void i18n.use(initReactI18next).init({
   resources,
-  lng: detectInitialLocale(),
+  lng: resolveUiLocale(loadSavedLocaleSetting()),
   fallbackLng: 'en',
   interpolation: {
     escapeValue: false,

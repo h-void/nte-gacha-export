@@ -5,7 +5,7 @@ use std::sync::Mutex;
 use nte_core::{
     GachaRecord, MergeReport, PoolGroup, ProfileMeta, ProfileOverview, Rarity, compute_overview,
 };
-use nte_dict::{DictManifest, DictPack, MatchCandidate};
+use nte_dict::{DictManifest, DictPack, MatchCandidate, OcrContextDetection};
 use nte_export::{export_csv, export_native_json, export_xlsx, import_json_str};
 use nte_store::{BackupEntry, LocalStore};
 use serde::Serialize;
@@ -155,6 +155,16 @@ fn match_ocr_candidate(
         .map_err(|e| e.to_string())
 }
 
+#[tauri::command]
+fn detect_ocr_context(
+    texts: Vec<String>,
+    state: State<'_, AppState>,
+) -> Result<OcrContextDetection, String> {
+    let dict = state.dict.lock().map_err(|e| e.to_string())?;
+    let refs: Vec<&str> = texts.iter().map(String::as_str).collect();
+    Ok(dict.detect_ocr_context(&refs))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -192,6 +202,7 @@ pub fn run() {
             export_profile_file,
             list_backups,
             match_ocr_candidate,
+            detect_ocr_context,
         ])
         .run(tauri::generate_context!())
         .expect("error while running NTE Gacha Export");

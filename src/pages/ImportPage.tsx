@@ -59,6 +59,7 @@ export function ImportPage() {
         <Card className="flex flex-col items-center justify-center gap-3 border-dashed p-8 text-center">
           <Film className="h-9 w-9 text-amber-500" />
           <p className="text-sm font-medium">{t('import.dropVideo')}</p>
+          <p className="text-xs text-muted-foreground">{t('import.autoDetectHint')}</p>
           <input
             ref={mediaInputRef}
             type="file"
