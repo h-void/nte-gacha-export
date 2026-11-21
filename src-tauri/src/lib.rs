@@ -3,10 +3,11 @@ use std::path::PathBuf;
 use std::sync::Mutex;
 
 use nte_core::{
-    GachaRecord, MergeReport, PoolGroup, ProfileMeta, ProfileOverview, Rarity, compute_overview,
+    GachaRecord, MergeReport, PoolGroup, ProfileMeta, ProfileOverview, compute_overview,
 };
-use nte_dict::{DictManifest, DictPack, MatchCandidate, OcrContextDetection};
+use nte_dict::{DictManifest, DictPack};
 use nte_export::{export_csv, export_native_json, export_xlsx, import_json_str};
+use nte_pcap::{PcapDecodeResult, decode_capture_bytes, decode_capture_file};
 use nte_store::{BackupEntry, LocalStore};
 use serde::Serialize;
 use tauri::{Manager, State};
@@ -31,6 +32,17 @@ pub struct ImportSummary {
     pub total_duplicates: usize,
 }
 
+#[derive(Debug, Clone, Serialize)]
+pub struct PcapImportSummary {
+    pub capture_format: String,
+    pub total_packets: usize,
+    pub udp_datagrams: usize,
+    pub pools_merged: BTreeMap<PoolGroup, MergeReport>,
+    pub total_added: usize,
+    pub total_duplicates: usize,
+    pub warnings: Vec<String>,
+}
+
 #[tauri::command]
 fn get_app_info(state: State<'_, AppState>) -> Result<AppInfo, String> {
     let dict = state.dict.lock().map_err(|e| e.to_string())?;
@@ -39,6 +51,15 @@ fn get_app_info(state: State<'_, AppState>) -> Result<AppInfo, String> {
         dict_manifest: dict.manifest.clone(),
         supported_locales: dict.manifest.locales.clone(),
     })
+}
+
+#[tauri::command]
+fn get_localized_items(
+    locale: String,
+    state: State<'_, AppState>,
+) -> Result<BTreeMap<String, String>, String> {
+    let dict = state.dict.lock().map_err(|e| e.to_string())?;
+    Ok(dict.localized_items_map(&locale))
 }
 
 #[tauri::command]
@@ -75,6 +96,67 @@ fn get_pool_records(
     let store = state.store.lock().map_err(|e| e.to_string())?;
     let doc = store.load_profile(&profile_id).map_err(|e| e.to_string())?;
     Ok(doc.pools.get(&pool_group).cloned().unwrap_or_default())
+}
+
+fn merge_decoded_pcap(
+    profile_id: &str,
+    decoded: PcapDecodeResult,
+    store: &LocalStore,
+) -> Result<PcapImportSummary, String> {
+    let mut pools_merged = BTreeMap::new();
+    let mut total_added = 0usize;
+    let mut total_duplicates = 0usize;
+
+    for (pg, records) in decoded.pools {
+        if records.is_empty() {
+            continue;
+        }
+        let (_, report) = store
+            .merge_into_profile(profile_id, pg, &records)
+            .map_err(|e| e.to_string())?;
+        total_added += report.added_count;
+        total_duplicates += report.duplicate_count;
+        pools_merged.insert(pg, report);
+    }
+
+    Ok(PcapImportSummary {
+        capture_format: decoded.capture_format.as_str().to_string(),
+        total_packets: decoded.total_packets,
+        udp_datagrams: decoded.udp_datagrams,
+        pools_merged,
+        total_added,
+        total_duplicates,
+        warnings: decoded.warnings,
+    })
+}
+
+#[tauri::command]
+fn import_pcap_file(
+    profile_id: String,
+    file_path: String,
+    state: State<'_, AppState>,
+) -> Result<PcapImportSummary, String> {
+    let dict = state.dict.lock().map_err(|e| e.to_string())?;
+    let decoded =
+        decode_capture_file(&PathBuf::from(file_path), &dict).map_err(|e| e.to_string())?;
+    drop(dict);
+
+    let store = state.store.lock().map_err(|e| e.to_string())?;
+    merge_decoded_pcap(&profile_id, decoded, &store)
+}
+
+#[tauri::command]
+fn import_pcap_bytes(
+    profile_id: String,
+    bytes: Vec<u8>,
+    state: State<'_, AppState>,
+) -> Result<PcapImportSummary, String> {
+    let dict = state.dict.lock().map_err(|e| e.to_string())?;
+    let decoded = decode_capture_bytes(&bytes, &dict).map_err(|e| e.to_string())?;
+    drop(dict);
+
+    let store = state.store.lock().map_err(|e| e.to_string())?;
+    merge_decoded_pcap(&profile_id, decoded, &store)
 }
 
 #[tauri::command]
@@ -142,29 +224,6 @@ fn list_backups(
     store.list_backups(&profile_id).map_err(|e| e.to_string())
 }
 
-#[tauri::command]
-fn match_ocr_candidate(
-    locale: String,
-    raw_text: String,
-    pool_filter: Option<PoolGroup>,
-    rarity_filter: Option<Rarity>,
-    state: State<'_, AppState>,
-) -> Result<Vec<MatchCandidate>, String> {
-    let dict = state.dict.lock().map_err(|e| e.to_string())?;
-    dict.match_ocr_item(&locale, &raw_text, pool_filter, rarity_filter, 5)
-        .map_err(|e| e.to_string())
-}
-
-#[tauri::command]
-fn detect_ocr_context(
-    texts: Vec<String>,
-    state: State<'_, AppState>,
-) -> Result<OcrContextDetection, String> {
-    let dict = state.dict.lock().map_err(|e| e.to_string())?;
-    let refs: Vec<&str> = texts.iter().map(String::as_str).collect();
-    Ok(dict.detect_ocr_context(&refs))
-}
-
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -194,15 +253,16 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             get_app_info,
+            get_localized_items,
             list_profiles,
             create_profile,
             get_profile_overview,
             get_pool_records,
+            import_pcap_file,
+            import_pcap_bytes,
             import_json_content,
             export_profile_file,
             list_backups,
-            match_ocr_candidate,
-            detect_ocr_context,
         ])
         .run(tauri::generate_context!())
         .expect("error while running NTE Gacha Export");

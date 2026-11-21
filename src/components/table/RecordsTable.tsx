@@ -11,10 +11,13 @@ import { useTranslation } from 'react-i18next'
 import type { GachaRecord } from '@/api/bridge'
 import { Badge } from '@/components/ui/primitives'
 
+import { useAppStore } from '@/stores/useAppStore'
+
 const columnHelper = createColumnHelper<GachaRecord>()
 
 export function RecordsTable({ records }: { records: GachaRecord[] }) {
   const { t } = useTranslation()
+  const itemNames = useAppStore((s) => s.itemNames)
   const [globalFilter, setGlobalFilter] = useState('')
   const parentRef = useRef<HTMLDivElement | null>(null)
 
@@ -24,12 +27,14 @@ export function RecordsTable({ records }: { records: GachaRecord[] }) {
         header: () => t('history.colTime'),
         cell: (info) => <span className="font-mono text-xs text-muted-foreground">{info.getValue()}</span>,
       }),
-      columnHelper.accessor('raw_name', {
-        header: () => t('history.colItem'),
-        cell: (info) => (
-          <span className="font-medium text-foreground">{info.getValue() || info.row.original.item_id}</span>
-        ),
-      }),
+      columnHelper.accessor(
+        (row) => itemNames[row.item_id] || row.raw_name || row.item_id,
+        {
+          id: 'item_display',
+          header: () => t('history.colItem'),
+          cell: (info) => <span className="font-medium text-foreground">{info.getValue()}</span>,
+        },
+      ),
       columnHelper.accessor('rarity', {
         header: () => t('history.colRarity'),
         cell: (info) => {
@@ -56,7 +61,7 @@ export function RecordsTable({ records }: { records: GachaRecord[] }) {
         ),
       }),
     ],
-    [t],
+    [t, itemNames],
   )
 
   const table = useReactTable({

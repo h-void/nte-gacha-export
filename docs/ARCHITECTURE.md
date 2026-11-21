@@ -2,30 +2,29 @@
 
 ## Design Principles
 
-1. **Zero Ban Risk**: Completely offline processing. No memory reading, no DLL injection, no kernel drivers (`WinDivert` / `Npcap` / `pktmon`), no packet interception, and no foreground input automation (`SendInput`).
-2. **Pure-Rust Core + Tauri v2 Shell**: All business logic lives in headless, independently testable workspace crates under `crates/`. `src-tauri` is a thin IPC shell so CI and developers can test core logic without WebKit/GTK dependencies.
-3. **Cross-Language Canonical Identity**: Every game item resolves to a locale-independent `item_id` (derived from `NTE_Assets`). Switching game languages never fragments account history.
-4. **Decoupled Dictionary Updates**: Game banner and item metadata ship as a lightweight versioned `dict-pack/` covering all 9 official NTE locales (`zh-Hans`, `zh-Hant`, `en`, `ja`, `ko`, `de`, `es`, `fr`, `ru`) with automatic OCR language & pool detection, updated independently from desktop binary releases.
+1. **Zero Ban Risk (Strictly Offline)**: The desktop application never runs live packet capture, never installs or loads kernel drivers (`Npcap` / `WinDivert`), never touches the game process or memory, and never automates inputs. It only reads user-supplied offline `.pcapng` / `.pcap` capture files or exported JSON files from disk.
+2. **Zero OCR Complexity**: Decoding canonical item IDs directly from offline captures or structured JSON eliminates multi-language OCR models, font/script truncation (Simplified vs Traditional Chinese, Japanese, Korean, Cyrillic), 16:9 crop drift, and manual low-confidence review.
+3. **Pure-Rust Core + Tauri v2 Shell**: All business logic — including `.pcap` / `.pcapng` container parsing and UE5 payload decoding — lives in headless, pure-Rust crates under `crates/` with zero `libpcap` or WebKit dependencies.
+4. **Cross-Language Canonical Identity**: Every item resolves case-insensitively to its canonical `item_id` from `dict-pack/core.json`, allowing instant UI display and export in all 9 official NTE locales (`zh-Hans`, `zh-Hant`, `en`, `ja`, `ko`, `de`, `es`, `fr`, `ru`).
 
 ## Workspace Layout
 
 ```text
 crates/
   nte-core/    # Data model, NTE rules engine, deduplication & incremental merge, statistics
-  nte-dict/    # Embedded & hot-updatable 9-locale dictionary loader, auto locale/pool detector, fuzzy OCR matcher
-  nte-ocr/     # Layout presets, dice-pip icon detector, HSV rarity classifier, OCR backend trait
+  nte-dict/    # Embedded & hot-updatable 9-locale dictionary loader, CI item lookup, localized maps
+  nte-pcap/    # Pure-Rust offline .pcap/.pcapng container parser + clean-room NTE UDP decoder
   nte-store/   # Multi-profile atomic JSON persistence + rolling pre-write backups
   nte-export/  # Native JSON, community JSON importers (v1 & v2.1), Excel (.xlsx), CSV
-src-tauri/     # Tauri v2 shell, IPC commands, tauri-specta binding generation
-src/           # React 19 + TS + Tailwind v4 + shadcn/ui + Zustand + ECharts + TanStack + react-i18next
-dict-pack/     # Baseline 9-locale dictionary bundle + SHA-256 manifest
+src-tauri/     # Tauri v2 desktop shell & IPC commands
+src/           # React 19 + TS + Tailwind v4 + Zustand + ECharts + TanStack + react-i18next
+dict-pack/     # Baseline 9-locale official dictionary bundle + SHA-256 manifest
 tools/         # sync-dict script (Waifus-Grace/NTE_Assets -> dict-pack/)
 ```
 
 ## Data Flow
 
-1. **Screen Recordings (MP4/MOV/WebM)**: Decoded natively in WebView `<video>` + `<canvas>` (zero bundled `ffmpeg`), filtered for stable page frames, sent to `nte-ocr`.
-2. **Screenshots (PNG/JPG/WebP)**: Sent directly to `nte-ocr`.
-3. **Recognition & Normalization**: `nte-ocr` extracts per-row dice pips / bonus labels, HSV rarity, raw names, and normalized timestamps; `nte-dict` matches raw names to canonical `item_id`s within pool & rarity candidates.
-4. **Human-in-the-Loop Review**: Any low-confidence row, unknown item, rarity conflict, or missing-row anomaly is surfaced in `ReviewPage` alongside the cropped source slice.
-5. **Merge & Persistence**: Confirmed rows flow into `nte-core` for cross-batch incremental merging and into `nte-store` with automatic rolling snapshots before overwriting.
+1. **Offline `.pcapng` / `.pcap` Import**: User captures traffic externally (e.g., Windows built-in `pktmon`, Wireshark, or router `tcpdump`) and selects the file in `ImportPage`. `nte-pcap` parses the capture container in pure Rust, reassembles fragmented IPv4 UDP packets, tests all 8 LSB bit alignments, anchors continuous pages, and outputs canonical `GachaRecord`s.
+2. **External JSON Import**: `nte-export` auto-detects and normalizes `nte-gacha-record v1.0`, `nte-history-export v1` (StarDB / `nte-exporter`), and `nte-gacha-export v2.1` (`NTE_Gacha_Exporter`).
+3. **Incremental Merge & Persistence**: `nte-core` merges incoming records by `(pool_group, obtained_at)` semantic multiset while strictly preserving aged-out records (>180 days / >200 Mystery Box entries). `nte-store` snapshots a rolling backup before atomic write.
+4. **Localized Analytics & Export**: `nte-dict` provides dynamic 9-locale item display maps for Dashboard, virtualized History table, Excel (`.xlsx`), and CSV exports.

@@ -26,15 +26,12 @@ export type RollType =
 
 export interface RecordSource {
   method:
-    | 'ocr_video'
-    | 'ocr_screenshot'
+    | 'offline_pcap'
     | 'import_native_json'
     | 'import_community_json'
     | 'import_csv'
     | 'manual'
   locale?: string
-  confidence?: number
-  reviewed: boolean
 }
 
 export interface GachaRecord {
@@ -138,6 +135,15 @@ export interface ImportSummary {
   total_duplicates: number
 }
 
+export interface PcapImportSummary {
+  capture_format: string
+  total_packets: number
+  udp_datagrams: number
+  total_added: number
+  total_duplicates: number
+  warnings: string[]
+}
+
 export function isTauriRuntime(): boolean {
   return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window
 }
@@ -198,13 +204,6 @@ function emptyPoolStats(pool: PoolGroup): PoolStats {
   }
 }
 
-export interface OcrContextDetection {
-  locale: string
-  confidence: number
-  pool_group?: PoolGroup
-  script_family: 'cjk' | 'korean' | 'latin' | 'cyrillic'
-}
-
 export const backendApi = {
   async getAppInfo(): Promise<AppInfo> {
     if (isTauriRuntime()) {
@@ -244,16 +243,11 @@ export const backendApi = {
     }
   },
 
-  async detectOcrContext(texts: string[]): Promise<OcrContextDetection> {
+  async getLocalizedItems(locale: string): Promise<Record<string, string>> {
     if (isTauriRuntime()) {
-      return tauriInvoke<OcrContextDetection>('detect_ocr_context', { texts })
+      return tauriInvoke<Record<string, string>>('get_localized_items', { locale })
     }
-    return {
-      locale: 'zh-Hans',
-      confidence: 1.0,
-      pool_group: 'limited_character',
-      script_family: 'cjk',
-    }
+    return {}
   },
 
   async listProfiles(): Promise<ProfileMeta[]> {
@@ -304,6 +298,40 @@ export const backendApi = {
       })
     }
     return []
+  },
+
+  async importPcapFile(profileId: string, filePath: string): Promise<PcapImportSummary> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<PcapImportSummary>('import_pcap_file', {
+        profileId,
+        filePath,
+      })
+    }
+    return {
+      capture_format: 'pcapng',
+      total_packets: 0,
+      udp_datagrams: 0,
+      total_added: 0,
+      total_duplicates: 0,
+      warnings: ['BROWSER_PREVIEW_ONLY'],
+    }
+  },
+
+  async importPcapBytes(profileId: string, bytes: Uint8Array): Promise<PcapImportSummary> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<PcapImportSummary>('import_pcap_bytes', {
+        profileId,
+        bytes: Array.from(bytes),
+      })
+    }
+    return {
+      capture_format: 'pcapng',
+      total_packets: 0,
+      udp_datagrams: 0,
+      total_added: 0,
+      total_duplicates: 0,
+      warnings: ['BROWSER_PREVIEW_ONLY'],
+    }
   },
 
   async importJsonContent(profileId: string, rawJson: string): Promise<ImportSummary> {

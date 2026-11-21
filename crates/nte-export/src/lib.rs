@@ -142,11 +142,14 @@ fn parse_nte_history_export(value: &Value, dict: &DictPack) -> Result<ImportedBa
             .map(map_pool_group)
             .unwrap_or(default_pool);
 
-        let item_id = row
+        let raw_item_id = row
             .get("reward_id")
             .and_then(Value::as_str)
-            .unwrap_or("unknown")
-            .to_string();
+            .unwrap_or("unknown");
+        let looked_up = dict.lookup_item_ci(raw_item_id);
+        let item_id = looked_up
+            .map(|(k, _)| k.to_string())
+            .unwrap_or_else(|| raw_item_id.to_string());
         let raw_name = row
             .get("reward_name")
             .and_then(Value::as_str)
@@ -154,7 +157,7 @@ fn parse_nte_history_export(value: &Value, dict: &DictPack) -> Result<ImportedBa
             .map(ToString::to_string)
             .unwrap_or_else(|| dict.display_name("en", &item_id));
 
-        let core_meta = dict.core.items.get(&item_id);
+        let core_meta = looked_up.map(|(_, m)| m);
         let category = core_meta
             .map(|m| m.category)
             .unwrap_or_else(|| map_category_str(row.get("reward_type").and_then(Value::as_str)));
@@ -208,8 +211,6 @@ fn parse_nte_history_export(value: &Value, dict: &DictPack) -> Result<ImportedBa
             source: RecordSource {
                 method: SourceMethod::ImportCommunityJson,
                 locale: Some("en".to_string()),
-                confidence: None,
-                reviewed: true,
             },
         };
         pools.entry(pool_group).or_default().push(record);
@@ -242,18 +243,21 @@ fn parse_nte_gacha_export_v2(value: &Value, dict: &DictPack) -> Result<ImportedB
         let pool_id = row.get("pool_id").and_then(Value::as_str).unwrap_or("");
         let pool_group = map_pool_group(pool_id);
 
-        let item_id = row
+        let raw_item_id = row
             .get("item_id")
             .and_then(Value::as_str)
-            .unwrap_or("unknown")
-            .to_string();
+            .unwrap_or("unknown");
+        let looked_up = dict.lookup_item_ci(raw_item_id);
+        let item_id = looked_up
+            .map(|(k, _)| k.to_string())
+            .unwrap_or_else(|| raw_item_id.to_string());
         let raw_name = row
             .get("item_name")
             .and_then(Value::as_str)
             .unwrap_or(&item_id)
             .to_string();
 
-        let core_meta = dict.core.items.get(&item_id);
+        let core_meta = looked_up.map(|(_, m)| m);
         let category = core_meta
             .map(|m| m.category)
             .unwrap_or(ItemCategory::Unknown);
@@ -322,8 +326,6 @@ fn parse_nte_gacha_export_v2(value: &Value, dict: &DictPack) -> Result<ImportedB
             source: RecordSource {
                 method: SourceMethod::ImportCommunityJson,
                 locale: locale.clone(),
-                confidence: None,
-                reviewed: true,
             },
         };
         pools.entry(pool_group).or_default().push(record);

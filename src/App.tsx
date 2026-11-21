@@ -1,11 +1,4 @@
-import {
-  BarChart3,
-  CheckSquare,
-  Download,
-  History,
-  Settings,
-  ShieldCheck,
-} from 'lucide-react'
+import { BarChart3, Download, History, Settings, ShieldCheck } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/primitives'
@@ -13,14 +6,12 @@ import { cn } from '@/lib/utils'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { HistoryPage } from '@/pages/HistoryPage'
 import { ImportPage } from '@/pages/ImportPage'
-import { ReviewPage } from '@/pages/ReviewPage'
 import { SettingsPage } from '@/pages/SettingsPage'
 import { type NavTab, useAppStore } from '@/stores/useAppStore'
 
 const NAV_ITEMS: { id: NavTab; icon: typeof BarChart3 }[] = [
   { id: 'dashboard', icon: BarChart3 },
   { id: 'import', icon: Download },
-  { id: 'review', icon: CheckSquare },
   { id: 'history', icon: History },
   { id: 'settings', icon: Settings },
 ]
@@ -67,7 +58,7 @@ export function App() {
           ))}
         </nav>
 
-        <div className="mt-4 pt-3 border-t border-border">
+        <div className="mt-4 border-t border-border pt-3">
           <Badge variant="safe" className="w-full justify-center py-1 text-[11px]">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
             <span className="truncate">{t('app.safeBadge')}</span>
@@ -83,7 +74,6 @@ export function App() {
         )}
         {activeTab === 'dashboard' && <DashboardPage />}
         {activeTab === 'import' && <ImportPage />}
-        {activeTab === 'review' && <ReviewPage />}
         {activeTab === 'history' && <HistoryPage />}
         {activeTab === 'settings' && <SettingsPage />}
       </main>

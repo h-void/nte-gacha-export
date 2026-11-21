@@ -1,26 +1,88 @@
-import { FileJson, Film, ShieldCheck } from 'lucide-react'
+import { Check, Copy, FileCode2, FileJson, ShieldCheck, Terminal } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { backendApi } from '@/api/bridge'
+import { type PcapImportSummary, backendApi, isTauriRuntime } from '@/api/bridge'
 import { Button, Card } from '@/components/ui/primitives'
-import { useVideoKeyframeExtractor } from '@/hooks/useVideoKeyframeExtractor'
 import { useAppStore } from '@/stores/useAppStore'
+
+const PKTMON_COMMANDS = `# 1. Filter UDP traffic (built-in Windows tool, no driver install)
+pktmon filter remove
+pktmon filter add -t UDP
+
+# 2. Start capture, open in-game history pages, then stop
+pktmon start --capture --pkt-size 0 -f nte.etl
+# ... flip through gacha history pages in NTE ...
+pktmon stop
+
+# 3. Convert to standard .pcapng and import offline
+pktmon etl2pcap nte.etl -o nte.pcapng`
+
+const TCPDUMP_COMMANDS = `# macOS / Linux / Router (capture UDP traffic to .pcapng)
+tcpdump -i any udp -w nte.pcapng
+# Open in-game history pages, press Ctrl+C, then drop nte.pcapng here`
 
 export function ImportPage() {
   const { t } = useTranslation()
   const { activeProfileId, refreshActiveProfile } = useAppStore()
-  const { extracting, progress, frames, extractFromFile } = useVideoKeyframeExtractor()
-  const [statusMsg, setStatusMsg] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [pcapReport, setPcapReport] = useState<PcapImportSummary | null>(null)
+  const [jsonStatus, setJsonStatus] = useState<string | null>(null)
+  const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  const [guideTab, setGuideTab] = useState<'pktmon' | 'tcpdump'>('pktmon')
+  const [copied, setCopied] = useState(false)
+
   const jsonInputRef = useRef<HTMLInputElement | null>(null)
-  const mediaInputRef = useRef<HTMLInputElement | null>(null)
+  const pcapInputRef = useRef<HTMLInputElement | null>(null)
+
+  const handleSelectPcapNative = async () => {
+    setErrorMsg(null)
+    if (!isTauriRuntime()) {
+      pcapInputRef.current?.click()
+      return
+    }
+    try {
+      const { open } = await import('@tauri-apps/plugin-dialog')
+      const selected = await open({
+        multiple: false,
+        filters: [{ name: 'Packet Capture', extensions: ['pcapng', 'pcap'] }],
+      })
+      if (!selected || Array.isArray(selected)) return
+      setBusy(true)
+      const summary = await backendApi.importPcapFile(activeProfileId, selected)
+      setPcapReport(summary)
+      await refreshActiveProfile()
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : String(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const handlePcapBrowserFiles = async (files: FileList | null) => {
+    const file = files?.[0]
+    if (!file) return
+    setErrorMsg(null)
+    setBusy(true)
+    try {
+      const buf = new Uint8Array(await file.arrayBuffer())
+      const summary = await backendApi.importPcapBytes(activeProfileId, buf)
+      setPcapReport(summary)
+      await refreshActiveProfile()
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : String(err))
+    } finally {
+      setBusy(false)
+    }
+  }
 
   const handleJsonFiles = async (files: FileList | null) => {
     const file = files?.[0]
     if (!file) return
-    const text = await file.text()
+    setErrorMsg(null)
     try {
+      const text = await file.text()
       const summary = await backendApi.importJsonContent(activeProfileId, text)
-      setStatusMsg(
+      setJsonStatus(
         t('import.importSuccess', {
           added: summary.total_added,
           dups: summary.total_duplicates,
@@ -29,16 +91,15 @@ export function ImportPage() {
       )
       await refreshActiveProfile()
     } catch (err) {
-      setStatusMsg(err instanceof Error ? err.message : String(err))
+      setErrorMsg(err instanceof Error ? err.message : String(err))
     }
   }
 
-  const handleMediaFiles = async (files: FileList | null) => {
-    const file = files?.[0]
-    if (!file) return
-    if (file.type.startsWith('video/')) {
-      await extractFromFile(file)
-    }
+  const handleCopyGuide = async () => {
+    const snippet = guideTab === 'pktmon' ? PKTMON_COMMANDS : TCPDUMP_COMMANDS
+    await navigator.clipboard.writeText(snippet)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1800)
   }
 
   return (
@@ -55,37 +116,51 @@ export function ImportPage() {
         </div>
       </Card>
 
+      {errorMsg && (
+        <div className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-2 text-xs text-red-400">
+          {errorMsg}
+        </div>
+      )}
+
       <div className="grid gap-4 md:grid-cols-2">
         <Card className="flex flex-col items-center justify-center gap-3 border-dashed p-8 text-center">
-          <Film className="h-9 w-9 text-amber-500" />
-          <p className="text-sm font-medium">{t('import.dropVideo')}</p>
-          <p className="text-xs text-muted-foreground">{t('import.autoDetectHint')}</p>
+          <FileCode2 className="h-9 w-9 text-amber-500" />
+          <p className="text-sm font-medium">{t('import.dropPcap')}</p>
+          <p className="text-xs text-muted-foreground">{t('import.pcapHint')}</p>
           <input
-            ref={mediaInputRef}
+            ref={pcapInputRef}
             type="file"
-            accept="video/*,image/*"
-            multiple
+            accept=".pcapng,.pcap"
             className="hidden"
-            onChange={(e) => void handleMediaFiles(e.target.files)}
+            onChange={(e) => void handlePcapBrowserFiles(e.target.files)}
           />
-          <Button onClick={() => mediaInputRef.current?.click()} disabled={extracting}>
-            {t('import.selectMedia')}
+          <Button onClick={() => void handleSelectPcapNative()} disabled={busy}>
+            {busy ? t('import.decodingPcap') : t('import.selectPcap')}
           </Button>
-          {extracting && (
-            <p className="text-xs text-muted-foreground">
-              {t('import.extracting')} ({progress}%)
-            </p>
-          )}
-          {!extracting && frames.length > 0 && (
-            <p className="text-xs font-medium text-amber-500">
-              {t('import.extractedCount', { count: frames.length })}
-            </p>
+          {pcapReport && (
+            <div className="mt-2 w-full rounded-lg border border-border bg-muted/40 p-3 text-left text-xs">
+              <p className="font-medium text-emerald-500">
+                {t('import.pcapSuccess', {
+                  added: pcapReport.total_added,
+                  dups: pcapReport.total_duplicates,
+                  format: pcapReport.capture_format.toUpperCase(),
+                  packets: pcapReport.total_packets,
+                  udp: pcapReport.udp_datagrams,
+                })}
+              </p>
+              {pcapReport.warnings.length > 0 && (
+                <p className="mt-1 font-mono text-[11px] text-amber-400">
+                  {pcapReport.warnings.join(', ')}
+                </p>
+              )}
+            </div>
           )}
         </Card>
 
         <Card className="flex flex-col items-center justify-center gap-3 border-dashed p-8 text-center">
           <FileJson className="h-9 w-9 text-violet-400" />
           <p className="text-sm font-medium">{t('import.dropJson')}</p>
+          <p className="text-xs text-muted-foreground">{t('import.jsonHint')}</p>
           <input
             ref={jsonInputRef}
             type="file"
@@ -96,24 +171,40 @@ export function ImportPage() {
           <Button variant="secondary" onClick={() => jsonInputRef.current?.click()}>
             {t('import.selectJson')}
           </Button>
-          {statusMsg && <p className="text-xs text-emerald-500">{statusMsg}</p>}
+          {jsonStatus && <p className="text-xs text-emerald-500">{jsonStatus}</p>}
         </Card>
       </div>
 
-      {frames.length > 0 && (
-        <Card className="p-4">
-          <div className="grid grid-cols-3 gap-3 md:grid-cols-5">
-            {frames.slice(0, 10).map((f) => (
-              <div key={f.timestampSec} className="overflow-hidden rounded-lg border border-border">
-                <img src={f.dataUrl} alt={`${f.timestampSec}s`} className="aspect-video w-full object-cover" />
-                <div className="bg-muted px-2 py-1 text-center font-mono text-[11px] text-muted-foreground">
-                  {f.timestampSec}s
-                </div>
-              </div>
-            ))}
+      <Card className="p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Terminal className="h-4 w-4 text-amber-500" />
+            <h3 className="text-sm font-semibold">{t('import.guideTitle')}</h3>
           </div>
-        </Card>
-      )}
+          <div className="flex items-center gap-2">
+            <Button
+              size="sm"
+              variant={guideTab === 'pktmon' ? 'default' : 'secondary'}
+              onClick={() => setGuideTab('pktmon')}
+            >
+              Windows (pktmon)
+            </Button>
+            <Button
+              size="sm"
+              variant={guideTab === 'tcpdump' ? 'default' : 'secondary'}
+              onClick={() => setGuideTab('tcpdump')}
+            >
+              macOS / Linux / Router
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => void handleCopyGuide()}>
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+            </Button>
+          </div>
+        </div>
+        <pre className="overflow-x-auto rounded-lg bg-muted/60 p-3 font-mono text-xs leading-relaxed text-foreground">
+          {guideTab === 'pktmon' ? PKTMON_COMMANDS : TCPDUMP_COMMANDS}
+        </pre>
+      </Card>
     </div>
   )
 }

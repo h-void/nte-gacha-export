@@ -15,7 +15,7 @@ tauri-build = { version = "2", features = [] }
 nte-core = { path = "../crates/nte-core" }
 nte-dict = { path = "../crates/nte-dict" }
 nte-export = { path = "../crates/nte-export" }
-nte-ocr = { path = "../crates/nte-ocr" }
+nte-pcap = { path = "../crates/nte-pcap" }
 nte-store = { path = "../crates/nte-store" }
 serde.workspace = true
 serde_json.workspace = true

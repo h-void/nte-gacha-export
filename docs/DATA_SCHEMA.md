@@ -40,8 +40,8 @@
 - `banner_id` / `occurrence_id`: Optional resolved banner & rerun window identifier.
 - `obtained_at`: Normalized `YYYY-MM-DD HH:MM:SS` timestamp.
 - `event_ordinal`: 0-based stable position within records sharing the exact same `obtained_at` timestamp (newest-first display order).
-- `item_id`: Canonical cross-locale identifier from `dict-pack/core.json` (or `unknown:<normalized>` fallback).
-- `raw_name`: Original recognized or imported text.
+- `item_id`: Canonical cross-locale identifier from `dict-pack/core.json` (matched case-insensitively).
+- `raw_name`: Fallback English / imported display name (UI renders dynamically from `dict-pack/locales/*.json` for all 9 official locales).
 - `category`: `character` | `arc` | `outfit` | `glider` | `vehicle` | `vehicle_module` | `item` | `unknown`
 - `rarity`: `S` | `A` | `B` | `unknown`
 - `quantity`: Positive integer (default `1`).

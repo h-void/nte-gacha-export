@@ -1,37 +1,41 @@
-# NTE Gacha Export | 异环零风险抽卡统计与导出工具
+# NTE Gacha Export | 异环零风险离线抽卡统计与导出工具
 
 简体中文 | [English](./docs/README_EN.md)
 
 面向 **《异环》（Neverness to Everness / NTE）** 全区服、全平台玩家的开源抽卡记录统计与导出桌面应用（基于 **Tauri v2 + Rust + React 19**）。
 
 > [!IMPORTANT]
-> **零封号风险设计原则**
-> 本工具**全程离线运行**，不注入进程、不读取内存、不加载内核驱动（不使用 `WinDivert` / `Npcap` / `pktmon`）、不抓包、不模拟键鼠自动翻页。玩家使用系统/显卡/主机/手机自带录屏或截图手动翻完记录，甚至可先关闭游戏，再拖入工具离线分析。
+> **零封号风险离线架构**
+> 本工具**不运行实时抓包、不安装内核驱动（不加载 `Npcap` / `WinDivert`）、不注入进程、不读取内存、不模拟键鼠操作**，也彻底无需折腾多语种 OCR 模型。
+> 玩家可使用 Windows 系统自带 `pktmon`、Wireshark 或路由器在外部录制标准 `.pcapng` / `.pcap` 文件（可先关闭游戏），再离线导入本工具解码；或直接导入社区导出 JSON。
 
 ## 核心特性
 
-- **零侵入多源导入**：
-  - 离线拖入录屏视频（WebView 原生硬件解码自动提取稳定翻页帧，免打包 `ffmpeg`）
-  - 离线批量截图导入（自适应裁剪 + 骰子点数图标计数 + HSV 稀有度色域双校验）
-  - 兼容只读导入社区导出格式（`nte-history-export v1`、`nte-gacha-export v2.1`）及本工具原生 JSON
-- **官方全 9 语种自动识别**：完整对齐官方 `NTE_Assets` 全部 9 语种（`zh-Hans` / `zh-Hant` / `en` / `ja` / `ko` / `de` / `es` / `fr` / `ru`，`zh-CN` 自动归一至 `zh-Hans`）；界面默认自动跟随系统语言，导入录屏/截图时**自动识别游戏画面语种与卡池**，无需手动选择，跨语言记录通过规范 `item_id` 无缝合并。
+- **纯 Rust 离线 `.pcapng` / `.pcap` 解码（0 OCR、0 外部驱动依赖）**：
+  - 原生解析 `.pcap`（LE/BE，微秒/纳秒）与 `.pcapng`（含 Windows `pktmon etl2pcap` 输出、多网卡 IDB 与自定义块）
+  - 内置 Ethernet / VLAN / Raw IP / Loopback / SLL / IPv4 分片重组 / IPv6 解包，支持 UE5 非字节对齐（0–7 bit 偏移）UDP 历史记录解码
+  - 直接还原规范 `item_id`、精确时间戳与骰子点数，全区服、全语种 **100% 精准**
+- **外部 JSON 兼容导入**：
+  - 只读兼容导入 `nte-history-export v1`（StarDB / `Golumpa/nte-exporter`）、`nte-gacha-export v2.1`（`Anong0u0/NTE_Gacha_Exporter`）及本工具原生 `nte-gacha-record v1.0`
+- **官方全 9 语种自动适配**：
+  - 对齐官方 `NTE_Assets` 全部 9 语种（`zh-Hans` / `zh-Hant` / `en` / `ja` / `ko` / `de` / `es` / `fr` / `ru`，`zh-CN` 自动归一至 `zh-Hans`）
+  - 界面默认自动跟随系统语言，任意切换语言即可实时翻译全部已入库抽卡记录
 - **NTE 专用规则引擎**：
-  - **限定棋盘**：90 抽硬保底（无 50/50 必出当期 UP）、自动剔除「集点赠礼 / 沉眠地」非抽数条目、支持复刻期分期统计
+  - **限定棋盘**：90 抽硬保底（无 50/50 必出当期 UP）、自动剔除「集点赠礼 / 沉眠地 / 追击奖励」非抽数条目
   - **标准棋盘**：90 抽硬保底与出货统计
   - **弧盘研募**：60 抽 S 保底 / 80 抽 UP 大保底、25/75 不歪率与限定均抽统计
   - **活动盲盒**：15 抽有限池记录留存（突破官方仅保留最近 200 条 / 棋盘 6 个月的限制）
-- **低置信度人工校对台**：识别置信度不足、稀有度颜色冲突或新版本未知物品时提供原图切片对照修正。
-- **多账号持久化与导出**：分 Profile 原子存储 + 写前滚动备份，支持导出原生 JSON、多 Sheet Excel（`.xlsx`）、CSV 与汇总长图（`.png`）。
+- **多账号持久化与导出**：分 Profile 原子存储 + 写前滚动备份（最多保留 20 份），支持导出原生 JSON、多 Sheet Excel（`.xlsx`）与 CSV。
 
 ## 文档导航
 
 - [架构设计](./docs/ARCHITECTURE.md)
+- [离线 PCAP 解码管线](./docs/PCAP_PIPELINE.md)
 - [数据规范与去重算法](./docs/DATA_SCHEMA.md)
-- [离线视觉识别与 OCR 管线](./docs/OCR_PIPELINE.md)
 
 ## 本地开发
 
-环境要求：Node.js 22+、`pnpm` 10+、Rust 1.85+（如本地运行完整 Tauri 桌面窗口，Linux 需安装 Tauri v2 系统依赖 `libwebkit2gtk-4.1-dev` 等）。
+环境要求：Node.js 22+、`pnpm` 10+、Rust 1.87+（如本地运行完整 Tauri 桌面窗口，Linux 需安装 Tauri v2 系统依赖 `libwebkit2gtk-4.1-dev` 等）。
 
 ```bash
 # 安装前端依赖
@@ -45,21 +49,20 @@ pnpm typecheck
 pnpm test
 pnpm build
 
-# Rust 核心工作区测试（不依赖 WebKit GTK，可在无头环境运行）
+# Rust 核心工作区测试（纯 Rust，零原生库依赖，可在无头环境运行）
 cargo test
 
 # 运行完整 Tauri 桌面应用
 pnpm tauri dev
 
-# 从 Waifus-Grace/NTE_Assets 同步更新 10 语种字典包
+# 从 Waifus-Grace/NTE_Assets 同步更新 9 语种官方字典包
 python3 tools/sync-dict/sync_dict.py --from-github --out dict-pack
 ```
 
 ## 致谢
 
-- [Waifus-Grace/NTE_Assets](https://github.com/Waifus-Grace/NTE_Assets) — 游戏数据表与多语言本地化文本参考来源
-- [Anong0u0/NTE_Gacha_Exporter](https://github.com/Anong0u0/NTE_Gacha_Exporter)（`MIT License`）— NTE 卡池规则、资产映射思路与导出格式参考
-- [GreatV/oar-ocr](https://github.com/GreatV/oar-ocr)（`Apache-2.0`）— 纯 Rust ONNX Runtime PaddleOCR 工具链
+- [Waifus-Grace/NTE_Assets](https://github.com/Waifus-Grace/NTE_Assets) — 游戏数据表与官方 9 语种本地化文本参考来源
+- [Anong0u0/NTE_Gacha_Exporter](https://github.com/Anong0u0/NTE_Gacha_Exporter)（`MIT License`）— NTE 卡池规则、资产映射与导出格式参考
 
 ## License
 

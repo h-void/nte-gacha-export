@@ -2086,7 +2086,7 @@ dependencies = [
  "nte-core",
  "nte-dict",
  "nte-export",
- "nte-ocr",
+ "nte-pcap",
  "nte-store",
  "serde",
  "serde_json",
@@ -2097,11 +2097,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "nte-ocr"
+name = "nte-pcap"
 version = "0.1.0"
 dependencies = [
+ "chrono",
+ "hex",
  "nte-core",
+ "nte-dict",
  "serde",
+ "sha2 0.10.9",
  "thiserror 2.0.21",
 ]
 

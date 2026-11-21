@@ -13,7 +13,7 @@ const POOLS: PoolGroup[] = [
 
 export function DashboardPage() {
   const { t } = useTranslation()
-  const { activePool, setActivePool, overview, theme } = useAppStore()
+  const { activePool, setActivePool, overview, theme, itemNames } = useAppStore()
   const stats = overview?.pools[activePool]
 
   const hardPity = stats?.rule.hard_pity_s ?? 90
@@ -117,7 +117,7 @@ export function DashboardPage() {
             <div className="flex flex-wrap gap-2">
               {stats.five_star_hits.map((hit) => (
                 <Badge key={hit.record_id} variant="s" className="px-3 py-1 text-xs">
-                  <span>{hit.raw_name}</span>
+                  <span>{itemNames[hit.item_id] || hit.raw_name || hit.item_id}</span>
                   <span className="font-mono font-bold">[{hit.pity_used}]</span>
                 </Badge>
               ))}

@@ -242,8 +242,6 @@ mod tests {
             source: RecordSource {
                 method: SourceMethod::Manual,
                 locale: Some("zh-Hans".to_string()),
-                confidence: Some(1.0),
-                reviewed: true,
             },
         };
         let (doc, report) = store

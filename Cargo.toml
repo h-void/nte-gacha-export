@@ -3,7 +3,7 @@ resolver = "2"
 members = [
   "crates/nte-core",
   "crates/nte-dict",
-  "crates/nte-ocr",
+  "crates/nte-pcap",
   "crates/nte-store",
   "crates/nte-export",
   "src-tauri",
@@ -11,7 +11,7 @@ members = [
 default-members = [
   "crates/nte-core",
   "crates/nte-dict",
-  "crates/nte-ocr",
+  "crates/nte-pcap",
   "crates/nte-store",
   "crates/nte-export",
 ]

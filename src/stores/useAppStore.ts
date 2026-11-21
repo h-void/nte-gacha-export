@@ -15,9 +15,8 @@ import i18n, {
 } from '@/locales/i18n'
 import type { UiLocaleCode } from '@/locales/resources'
 
-export type NavTab = 'dashboard' | 'import' | 'review' | 'history' | 'settings'
+export type NavTab = 'dashboard' | 'import' | 'history' | 'settings'
 export type ThemeMode = 'dark' | 'light'
-export type OcrPreference = 'tiny' | 'small' | 'native'
 
 interface AppStoreState {
   activeTab: NavTab
@@ -25,7 +24,7 @@ interface AppStoreState {
   theme: ThemeMode
   localeSetting: LocaleSetting
   locale: UiLocaleCode
-  ocrPreference: OcrPreference
+  itemNames: Record<string, string>
   appInfo: AppInfo | null
   profiles: ProfileMeta[]
   activeProfileId: string
@@ -39,7 +38,6 @@ interface AppStoreState {
   setActivePool: (pool: PoolGroup) => void
   setTheme: (theme: ThemeMode) => void
   setLocaleSetting: (setting: LocaleSetting) => void
-  setOcrPreference: (pref: OcrPreference) => void
   setActiveProfileId: (id: string) => Promise<void>
   bootstrap: () => Promise<void>
   refreshActiveProfile: () => Promise<void>
@@ -60,7 +58,7 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   theme: 'dark',
   localeSetting: initialSetting,
   locale: resolveUiLocale(initialSetting),
-  ocrPreference: 'tiny',
+  itemNames: {},
   appInfo: null,
   profiles: [],
   activeProfileId: 'default',
@@ -88,9 +86,8 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
       window.localStorage.setItem('nte-locale', localeSetting)
     }
     set({ localeSetting, locale: resolved })
+    void backendApi.getLocalizedItems(resolved).then((itemNames) => set({ itemNames }))
   },
-
-  setOcrPreference: (ocrPreference) => set({ ocrPreference }),
 
   setActiveProfileId: async (id) => {
     set({ activeProfileId: id })
@@ -100,12 +97,14 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   bootstrap: async () => {
     set({ loading: true, error: null })
     try {
-      const [appInfo, profiles] = await Promise.all([
+      const currentLocale = get().locale
+      const [appInfo, profiles, itemNames] = await Promise.all([
         backendApi.getAppInfo(),
         backendApi.listProfiles(),
+        backendApi.getLocalizedItems(currentLocale),
       ])
       const activeProfileId = profiles[0]?.profile_id ?? 'default'
-      set({ appInfo, profiles, activeProfileId })
+      set({ appInfo, profiles, activeProfileId, itemNames })
       await get().refreshActiveProfile()
     } catch (err) {
       set({ error: err instanceof Error ? err.message : String(err) })
