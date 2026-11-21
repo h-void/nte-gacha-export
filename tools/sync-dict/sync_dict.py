@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync 10-locale NTE dictionary pack from Waifus-Grace/NTE_Assets.
+"""Sync 9-locale NTE dictionary pack from Waifus-Grace/NTE_Assets.
 
 Zero external dependencies (Python 3.11+ standard library only).
 
@@ -242,14 +242,19 @@ class AssetLoader:
             return json.loads(p.read_text(encoding="utf-8"))
         if self.from_github:
             url = GITHUB_RAW_BASE + rel_path
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            try:
-                with urllib.request.urlopen(req, timeout=30) as resp:
-                    return json.loads(resp.read().decode("utf-8"))
-            except urllib.error.HTTPError as exc:
-                if exc.code == 404:
-                    return None
-                raise
+            for attempt in range(3):
+                req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+                try:
+                    with urllib.request.urlopen(req, timeout=60) as resp:
+                        return json.loads(resp.read().decode("utf-8"))
+                except urllib.error.HTTPError as exc:
+                    if exc.code == 404:
+                        return None
+                    if attempt == 2:
+                        raise
+                except (TimeoutError, urllib.error.URLError):
+                    if attempt == 2:
+                        raise
         raise RuntimeError("Pass either --assets-root or --from-github")
 
 
@@ -302,13 +307,19 @@ def resolve_text_ref(ref: Any, loc: dict[str, dict[str, str]], fallback_loc: dic
     if isinstance(table_id, str) and table_id:
         tail = table_id.rsplit("/", 1)[-1]
         namespace = tail.rsplit(".", 1)[-1] if "." in tail else tail
-    if namespace and isinstance(key, str):
-        val = loc.get(namespace, {}).get(key)
-        if isinstance(val, str) and val.strip():
-            return clean_text(val)
-        val_fb = fallback_loc.get(namespace, {}).get(key)
-        if isinstance(val_fb, str) and val_fb.strip():
-            return clean_text(val_fb)
+    if isinstance(key, str) and key:
+        for ns in (namespace, ""):
+            if ns is None:
+                continue
+            val = loc.get(ns, {}).get(key)
+            if isinstance(val, str) and val.strip():
+                return clean_text(val)
+        for ns in (namespace, ""):
+            if ns is None:
+                continue
+            val_fb = fallback_loc.get(ns, {}).get(key)
+            if isinstance(val_fb, str) and val_fb.strip():
+                return clean_text(val_fb)
     for k in ("LocalizedString", "SourceString"):
         val = ref.get(k)
         if isinstance(val, str) and val.strip():

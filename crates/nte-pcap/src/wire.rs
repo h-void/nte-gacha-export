@@ -30,12 +30,27 @@ pub fn shift_lsb_bits(bytes: &[u8], bit_offset: u8) -> Vec<u8> {
     out
 }
 
+/// Left-shifts an LSB-first bitstream by `bit_offset` (`0..=7`) bits (inverse of `shift_lsb_bits`).
+pub fn shift_left_lsb_bits(bytes: &[u8], bit_offset: u8) -> Vec<u8> {
+    let shift = bit_offset & 7;
+    if shift == 0 || bytes.is_empty() {
+        return bytes.to_vec();
+    }
+    let inv = 8 - shift;
+    let mut out = Vec::with_capacity(bytes.len() + 1);
+    let mut carry = 0u8;
+    for &b in bytes {
+        out.push((b << shift) | carry);
+        carry = b >> inv;
+    }
+    out.push(carry);
+    out
+}
+
 /// Decodes a carry-chained shifted ASCII reward key.
 ///
 /// - Monopoly keys are shifted left by 2 bits (`* 4`, `shift_bits = 2`).
 /// - Arc keys are shifted left by 1 bit (`* 2`, `shift_bits = 1`).
-///
-/// The trailing carry terminator byte (`0x00` or `0x01`) may be present or omitted.
 pub fn decode_carry_chained_ascii(bytes: &[u8], shift_bits: u8) -> Option<String> {
     if bytes.is_empty() || shift_bits > 7 {
         return None;
@@ -49,7 +64,6 @@ pub fn decode_carry_chained_ascii(bytes: &[u8], shift_bits: u8) -> Option<String
     }
 
     let aligned = shift_lsb_bits(bytes, shift_bits);
-    // When a trailing carry byte was included, the last shifted byte is 0x00.
     let trimmed = if aligned.last() == Some(&0) && bytes.len() >= 2 {
         &aligned[..aligned.len() - 1]
     } else {
@@ -85,6 +99,17 @@ pub fn is_valid_reward_id(s: &str) -> bool {
         .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
 }
 
+/// Parses `"item_id,qty"` (as sent in Monopoly `FMonopolyLotteryRecordData`) into `(item_id, qty)`.
+pub fn split_reward_and_quantity(raw: &str) -> (&str, u32) {
+    if let Some((id, qty_str)) = raw.split_once(',')
+        && let Ok(qty) = qty_str.trim().parse::<u32>()
+        && qty > 0
+    {
+        return (id.trim(), qty);
+    }
+    (raw.trim(), 1)
+}
+
 /// Converts standard `.NET` / UE5 `FDateTime` ticks (100ns units since `0001-01-01 UTC`)
 /// to `"YYYY-MM-DD HH:MM:SS"` if within the valid NTE date window (`2024..=2036`).
 pub fn dotnet_ticks_to_datetime(ticks: u64) -> Option<String> {
@@ -115,7 +140,7 @@ pub fn scaled_ticks_to_datetime(raw_ticks: u64, shift_bits: u8) -> Option<(u64, 
     Some((standard_ticks, formatted))
 }
 
-/// Reads a standard UE5 `FString` (`i32 len` including NUL terminator, followed by `len` ASCII bytes).
+/// Reads a standard non-empty UE5 `FString` (`i32 len` including trailing `\0`, followed by `len` ASCII bytes).
 pub fn read_ue_fstring(bytes: &[u8], offset: usize) -> Option<(String, usize)> {
     let len_bytes: [u8; 4] = bytes.get(offset..offset + 4)?.try_into().ok()?;
     let raw_len = i32::from_le_bytes(len_bytes);
@@ -135,15 +160,31 @@ pub fn read_ue_fstring(bytes: &[u8], offset: usize) -> Option<(String, usize)> {
     Some((s, offset + 4 + len))
 }
 
+/// Reads a UE5 `FString` where `len == 0` represents an empty string (`""`).
+pub fn read_ue_fstring_allow_empty(bytes: &[u8], offset: usize) -> Option<(String, usize)> {
+    let len_bytes: [u8; 4] = bytes.get(offset..offset + 4)?.try_into().ok()?;
+    let raw_len = i32::from_le_bytes(len_bytes);
+    if raw_len == 0 {
+        return Some((String::new(), offset + 4));
+    }
+    read_ue_fstring(bytes, offset)
+}
+
 /// Computes an `nte-history-export` v1 compatible deterministic 32-hex-char UID.
+///
+/// `timestamp_shift_bits`: `2` for Monopoly (`ticks << 2`), `1` for Arc (`ticks << 1`),
+/// `0` for byte-aligned timestamps.
 pub fn compute_compatible_uid(
     system: &str,
     pool_group_id: &str,
-    timestamp_raw: u64,
+    standard_ticks: u64,
+    timestamp_shift_bits: u8,
     ordinal: u32,
 ) -> String {
+    let shifted_ticks = standard_ticks.wrapping_shl(u32::from(timestamp_shift_bits));
+    let raw_hex = hex::encode(shifted_ticks.to_le_bytes());
     let mut hasher = Sha256::new();
-    hasher.update(format!("nte|{system}|{pool_group_id}|{timestamp_raw}|{ordinal}").as_bytes());
+    hasher.update(format!("nte|{system}|{pool_group_id}|{raw_hex}|{ordinal}").as_bytes());
     let digest = hasher.finalize();
     hex::encode(&digest[..16])
 }
@@ -172,7 +213,6 @@ mod tests {
             Some("1033")
         );
 
-        // Round-trip encode/decode for both Monopoly (*4) and Arc (*2).
         assert_eq!(encode_carry_chained_ascii("fork_vine", 2), fork_vine);
         let arc_enc = encode_carry_chained_ascii("fork_nonos", 1);
         assert_eq!(
@@ -182,7 +222,7 @@ mod tests {
     }
 
     #[test]
-    fn converts_dotnet_and_scaled_timestamps_accurately() {
+    fn converts_dotnet_timestamps_and_matches_stardb_compatible_uids() {
         // 2026-06-10 13:32:17 UTC
         let unix_secs: u64 = 1_781_098_337;
         let standard_ticks = (unix_secs + DOTNET_TO_UNIX_EPOCH_SECS) * DOTNET_TICKS_PER_SEC;
@@ -198,7 +238,27 @@ mod tests {
             scaled_ticks_to_datetime(standard_ticks << 1, 1),
             Some((standard_ticks, "2026-06-10 13:32:17".to_string()))
         );
-        // Reject out-of-range dates (e.g. 2010)
         assert_eq!(dotnet_ticks_to_datetime(634_000_000_000_000_000), None);
+
+        // Verify exact interoperable UID hashes for Monopoly (shift 2) and Arc (shift 1).
+        let mono_ticks: u64 = 640_290_528_000_000_000;
+        assert_eq!(
+            compute_compatible_uid("monopoly", "Lottery_Permanent", mono_ticks, 2, 0),
+            "bdf0395ad3fb21f89b62ca92aaef7e36"
+        );
+        let arc_ticks: u64 = 640_291_392_000_000_000;
+        assert_eq!(
+            compute_compatible_uid("gashapon", "Arc_MiracleBox", arc_ticks, 1, 0),
+            "221b6accc3de16a145293b8804761c7c"
+        );
+    }
+
+    #[test]
+    fn splits_monopoly_reward_quantity_strings() {
+        assert_eq!(
+            split_reward_and_quantity("Dice_ticket_02,50"),
+            ("Dice_ticket_02", 50)
+        );
+        assert_eq!(split_reward_and_quantity("1033"), ("1033", 1));
     }
 }

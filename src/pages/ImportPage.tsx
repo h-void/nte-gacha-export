@@ -5,17 +5,18 @@ import { type PcapImportSummary, backendApi, isTauriRuntime } from '@/api/bridge
 import { Button, Card } from '@/components/ui/primitives'
 import { useAppStore } from '@/stores/useAppStore'
 
-const PKTMON_COMMANDS = `# 1. Filter UDP traffic (built-in Windows tool, no driver install)
+const PKTMON_COMMANDS = `# 1. Log into the game first, then open Admin PowerShell / CMD (zero third-party driver)
 pktmon filter remove
 pktmon filter add -t UDP
 
-# 2. Start capture, open in-game history pages, then stop
-pktmon start --capture --pkt-size 0 -f nte.etl
+# 2. Start capture, flip through in-game history pages, then stop
+pktmon start --capture --comp nics --pkt-size 0 -f nte.etl
 # ... flip through gacha history pages in NTE ...
 pktmon stop
 
-# 3. Convert to standard .pcapng and import offline
-pktmon etl2pcap nte.etl -o nte.pcapng`
+# 3. Convert to standard .pcapng, clean filter, and import offline
+pktmon etl2pcap nte.etl --out nte.pcapng
+pktmon filter remove`
 
 const TCPDUMP_COMMANDS = `# macOS / Linux / Router (capture UDP traffic to .pcapng)
 tcpdump -i any udp -w nte.pcapng

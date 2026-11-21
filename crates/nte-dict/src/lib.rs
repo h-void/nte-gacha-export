@@ -339,6 +339,13 @@ mod tests {
         assert_eq!(pack.display_name("zh-Hant", "1003"), "早霧");
         assert_eq!(pack.display_name("en", "1003"), "Sakiri");
 
+        assert_eq!(pack.display_name("zh-Hans", "fork_nonos"), "成功的第一步");
+        assert_eq!(pack.display_name("ja", "fork_nonos"), "成功への第一歩");
+        assert_eq!(
+            pack.display_name("en", "fork_nonos"),
+            "First Step to Success"
+        );
+
         let ja_map = pack.localized_items_map("ja");
         assert!(ja_map.contains_key("1003"));
         assert!(ja_map.len() >= 180);
