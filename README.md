@@ -58,8 +58,18 @@ python3 tools/sync-dict/sync_dict.py --from-github --out dict-pack
 
 ## 致谢
 
-- [Waifus-Grace/NTE_Assets](https://github.com/Waifus-Grace/NTE_Assets) — 游戏数据表与官方 9 语种本地化文本参考来源
-- [Anong0u0/NTE_Gacha_Exporter](https://github.com/Anong0u0/NTE_Gacha_Exporter)（`MIT License`）— NTE 卡池规则、资产映射与导出格式参考
+本项目核心代码（纯 Rust 离线 PCAP/UE5 解码器、规则引擎、Tauri v2 后端与 React 19 前端）均为独立实现，上游数据表、卡池规则及社区导入格式兼容性参考了以下开源项目：
+
+- [Waifus-Grace/NTE_Assets](https://github.com/Waifus-Grace/NTE_Assets) — 游戏数据表、官方 9 语种本地化文本与官方 256×256 角色/弧盘图标路径来源
+- [Anong0u0/NTE_Gacha_Exporter](https://github.com/Anong0u0/NTE_Gacha_Exporter)（`MIT License`）— NTE 四大卡池规则、UE5 UDP 载荷布局校对与 `nte-gacha-export v2.1` JSON 兼容导入参考
+- [StarDB](https://stardb.gg) / `Golumpa/nte-exporter` — `nte-history-export v1` JSON 只读兼容导入与 UID 格式参考
+- [h-void/wuwa-gacha-export](https://github.com/h-void/wuwa-gacha-export) — 同系列 Tauri v2 + Rust 2024 + Vite 8 + TypeScript 7 + Oxc + ECharts 6 桌面架构
+
+## 版权与免责声明
+
+- 本项目为第三方开源工具，与 **幻塔工作室（Hotta Studio）/ 完美世界游戏（Perfect World Games）** 无任何官方隶属、赞助或背书关系。
+- 《异环》（Neverness to Everness / NTE）及相关角色/弧盘名称、商标与运行时动态缓存的官方头像素材版权均归其各自权利人所有；本代码仓库**不包含任何游戏美术图片资源**，所有头像仅在用户本地运行时按需缓存用于个人抽卡统计展示。
+- 本工具坚持严格离线零风险架构：不运行实时抓包、不安装内核驱动（`Npcap` / `WinDivert`）、不注入游戏进程、不读取内存、不模拟键鼠操作。
 
 ## License
 

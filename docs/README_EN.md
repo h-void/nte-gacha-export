@@ -46,6 +46,21 @@ pnpm tauri:dev
 python3 tools/sync-dict/sync_dict.py --from-github --out dict-pack
 ```
 
+## Acknowledgements
+
+All core Rust crates (offline `.pcap`/`.pcapng` & UE5 decoder, rules engine, storage, exporters), Tauri v2 shell, and React 19 UI are clean-room implementations; upstream game tables, banner rules, and import interoperability were informed by:
+
+- [Waifus-Grace/NTE_Assets](https://github.com/Waifus-Grace/NTE_Assets) — Game DataTables, official 9-locale localization text, and official 256×256 character & Arc icon paths
+- [Anong0u0/NTE_Gacha_Exporter](https://github.com/Anong0u0/NTE_Gacha_Exporter) (`MIT License`) — NTE banner rules, UE5 UDP payload structure verification, and `nte-gacha-export v2.1` JSON import compatibility
+- [StarDB](https://stardb.gg) / `Golumpa/nte-exporter` — `nte-history-export v1` read-only JSON import compatibility and UID convention
+- [h-void/wuwa-gacha-export](https://github.com/h-void/wuwa-gacha-export) — Shared Tauri v2 + Rust 2024 + Vite 8 + TypeScript 7 + Oxc + ECharts 6 desktop architecture
+
+## Disclaimer
+
+- This is an independent, fan-made open-source tool and is not affiliated with, endorsed by, or sponsored by **Hotta Studio** or **Perfect World Games**.
+- *Neverness to Everness (NTE)* and all related character/Arc names, trademarks, and dynamically cached official portraits are the property of their respective owners. This repository bundles zero game art assets; official portraits are cached locally at runtime solely for personal pull visualization.
+- Strictly offline, zero-ban-risk architecture: zero live packet capture, zero kernel drivers (`Npcap` / `WinDivert`), zero process injection, zero memory reading, and zero input automation.
+
 ## License
 
 [MIT](../LICENSE)
