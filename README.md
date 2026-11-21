@@ -1,76 +1,72 @@
-# NTE Gacha Export | 异环零风险离线抽卡统计与导出工具
+<div align="center">
+  <img src="./src/assets/app-icon.png" width="96" alt="NTE Gacha Export" />
+  <h1>异环抽卡统计工具 (NTE Gacha Export)</h1>
+  <p>纯离线、零封号风险的《异环》全区服抽卡统计与导出桌面端（Windows / macOS / Linux）</p>
+  <p><strong>简体中文</strong> | <a href="./docs/README_EN.md">English</a></p>
+</div>
 
-简体中文 | [English](./docs/README_EN.md)
+![主界面深色模式](./docs/images/dashboard-dark.png)
 
-面向 **《异环》（Neverness to Everness / NTE）** 全区服、全平台玩家的开源抽卡记录统计与导出桌面应用（基于 **Tauri v2 + Rust 2024 + React 19 + Vite 8 + Tailwind CSS v4 + TypeScript 7 + Oxc + ECharts 6**）。
+## 亮点功能
 
-> [!IMPORTANT]
-> **零封号风险离线架构**
-> 本工具**不运行实时抓包、不安装内核驱动（不加载 `Npcap` / `WinDivert`）、不注入进程、不读取内存、不模拟键鼠操作**，也彻底无需折腾多语种 OCR 模型。
-> 玩家可使用 Windows 系统自带 `pktmon`、Wireshark 或路由器在外部录制标准 `.pcapng` / `.pcap` 文件（可先关闭游戏），再离线导入本工具解码；或直接导入社区导出 JSON。
+- **绝对零封号风险**：不后台抓包、不装内核驱动（无 `Npcap` / `WinDivert`）、不注入进程、不读内存、不模拟键鼠、无需 OCR。
+- **纯 Rust 离线解码 `.pcapng` / `.pcap`**：解析系统自带 `pktmon` / `tcpdump` / Wireshark 录制的离线抓包文件，全区服 9 语种 100% 精准还原。
+- **异环全 4 类卡池精准规则**：支持限定棋盘（90 抽必出 UP + 自动排除非抽数赠礼）、标准棋盘、弧盘研募（60/80 保底与 25/75 不歪率）、活动盲盒（突破 200 条留存上限）。
+- **官方 9 语种 & 官方头像缓存**：一键切换 9 语种实时翻译已入库记录，按需缓存官方 256×256 角色/弧盘头像，支持字典包在线热更与 Excel / JSON / CSV 导出。
 
-## 核心特性
+## 界面预览
 
-- **纯 Rust 离线 `.pcapng` / `.pcap` 解码（0 OCR、0 外部驱动依赖）**：
-  - 原生解析 `.pcap`（LE/BE，微秒/纳秒）与 `.pcapng`（含 Windows `pktmon etl2pcap` 输出、多网卡 IDB 与自定义块）
-  - 内置 Ethernet / VLAN / Raw IP / Loopback / SLL / IPv4 分片重组 / IPv6 解包，支持 UE5 非字节对齐（0–7 bit 偏移）UDP 历史记录解码
-  - 直接还原规范 `item_id`、精确时间戳与骰子点数，全区服、全语种 **100% 精准**
-- **外部 JSON 兼容导入**：
-  - 只读兼容导入 `nte-history-export v1`（StarDB / `Golumpa/nte-exporter`）、`nte-gacha-export v2.1`（`Anong0u0/NTE_Gacha_Exporter`）及本工具原生 `nte-gacha-record v1.0`
-- **官方全 9 语种自动适配与官方头像动态缓存**：
-  - 对齐官方 `NTE_Assets` 全部 9 语种（`zh-Hans` / `zh-Hant` / `en` / `ja` / `ko` / `de` / `es` / `fr` / `ru`，`zh-CN` 自动归一至 `zh-Hans`）
-  - 界面默认自动跟随系统语言，顶部栏支持一键切换 9 语种与深浅色主题，切换语言即可实时翻译全部已入库抽卡记录
-  - 运行时按 `dict-pack/core.json` 中记录的官方资产路径按需拉取角色/弧盘 256×256 官方头像并持久化缓存到本地（魔数校验 + SSRF 路径防护，仓库内零打包版权图片）
-- **NTE 专用规则引擎与双图统计**：
-  - **限定棋盘**：90 抽硬保底（无 50/50 必出当期 UP）、自动剔除「集点赠礼 / 沉眠地 / 追击奖励」非抽数条目
-  - **标准棋盘**：90 抽硬保底与出货统计
-  - **弧盘研募**：60 抽 S 保底 / 80 抽 UP 大保底、25/75 不歪率与限定均抽统计
-  - **活动盲盒**：15 抽有限池记录留存（突破官方仅保留最近 200 条 / 棋盘 6 个月的限制）
-  - 配备 ECharts 6 稀有度分布与 S 级出货抽数分布双图、带官方头像的 S 级出货时间线与虚拟滚动明细表
-- **多账号持久化与导出**：分 Profile 原子存储 + 写前滚动备份（最多保留 20 份），支持导出原生 JSON、多 Sheet Excel（`.xlsx`，`rust_xlsxwriter`）与 CSV。
+| 浅色模式 | 抽卡明细（虚拟滚动 + 官方头像） | 离线导入与录制指引 |
+| --- | --- | --- |
+| ![浅色模式](./docs/images/dashboard-light.png) | ![抽卡明细](./docs/images/history-dark.png) | ![离线导入](./docs/images/import-dark.png) |
 
-## 文档导航
+## 使用教程
 
-- [架构设计](./docs/ARCHITECTURE.md)
-- [离线 PCAP 解码管线](./docs/PCAP_PIPELINE.md)
-- [数据规范与去重算法](./docs/DATA_SCHEMA.md)
+从 [GitHub Releases](https://github.com/h-void/nte-gacha-export/releases) 下载对应系统安装包并打开，按以下步骤操作即可：
+
+### 方式一：Windows 零驱动离线录制导入（推荐）
+1. 正常登录《异环》并进入抽卡页面；**右键以管理员身份打开 PowerShell**，执行系统自带的 `pktmon`：
+   ```powershell
+   pktmon filter remove
+   pktmon filter add -t UDP
+   pktmon start --capture --comp nics --pkt-size 0 -f nte.etl
+   ```
+2. 切回游戏，依次打开并翻看想记录的卡池历史页（限定棋盘 / 标准棋盘 / 弧盘研募 / 活动盲盒）。
+3. 翻完后切回 PowerShell 停止录制并转为 `.pcapng`（此时可以先关闭游戏）：
+   ```powershell
+   pktmon stop
+   pktmon etl2pcap nte.etl --out nte.pcapng
+   pktmon filter remove
+   ```
+4. 打开本工具，进入 **「导入记录」** 选择 `nte.pcapng`，即可离线解码并自动去重合并。
+
+### 方式二：macOS / Linux / 路由器录制
+```bash
+tcpdump -i any udp -w nte.pcapng
+# 在游戏内翻看历史页后按 Ctrl+C 停止，再将 nte.pcapng 导入本工具
+```
+
+### 方式三：导入社区已有 JSON 记录
+- 进入 **「导入记录 → 选择 JSON 文件」**，直接兼容导入本工具原生备份、StarDB（`nte-history-export v1`）以及 `NTE_Gacha_Exporter v2.1`。
+
+### 实用小贴士
+
+- **新版本出了新角色/弧盘？** 进入 **「设置 → 字典包 → 在线检查并更新」** 即可一键热更（带 SHA-256 校验），并自动回填之前显示为未知 ID 的记录。
+- **如何导出分享？** 进入 **「抽卡明细」**，点击右上角即可一键导出 **Excel (`.xlsx`) / JSON / CSV**；每次写入前自动保留最多 20 份滚动备份。
+- **更多技术文档**：[架构设计](./docs/ARCHITECTURE.md) · [离线 PCAP 解码管线](./docs/PCAP_PIPELINE.md) · [数据规范](./docs/DATA_SCHEMA.md)
 
 ## 本地开发
 
-环境要求：Node.js 24+、`pnpm` 12+、Rust 1.90+（如本地运行完整 Tauri 桌面窗口，Linux 需安装 Tauri v2 系统依赖 `libwebkit2gtk-4.1-dev` 等）。
+需要 Node.js 24+、pnpm 12+、Rust（稳定版）：
 
 ```bash
-# 安装前端依赖
 pnpm install
-
-# 前端开发预览（浏览器降级模式）
-pnpm dev
-
-# 全量校验（TypeScript 7 / Oxlint / Oxfmt / Vitest 5 / Vite 8 构建 / Rust 全工作区单测）
-pnpm check:all
-
-# 运行完整 Tauri 桌面应用
-pnpm tauri:dev
-
-# 从 Waifus-Grace/NTE_Assets 同步更新 9 语种官方字典包与官方图标路径
-python3 tools/sync-dict/sync_dict.py --from-github --out dict-pack
+pnpm tauri:dev      # 桌面端开发预览
+pnpm check:all      # TS 7 / Oxlint / Oxfmt / Vitest 5 / Vite 8 / Rust 全工作区测试
+python3 tools/sync-dict/sync_dict.py --from-github --out dict-pack  # 同步官方 9 语种字典与图标路径
 ```
 
-## 致谢
+## 致谢与声明
 
-本项目核心代码（纯 Rust 离线 PCAP/UE5 解码器、规则引擎、Tauri v2 后端与 React 19 前端）均为独立实现，上游数据表、卡池规则及社区导入格式兼容性参考了以下开源项目：
-
-- [Waifus-Grace/NTE_Assets](https://github.com/Waifus-Grace/NTE_Assets) — 游戏数据表、官方 9 语种本地化文本与官方 256×256 角色/弧盘图标路径来源
-- [Anong0u0/NTE_Gacha_Exporter](https://github.com/Anong0u0/NTE_Gacha_Exporter)（`MIT License`）— NTE 四大卡池规则、UE5 UDP 载荷布局校对与 `nte-gacha-export v2.1` JSON 兼容导入参考
-- [StarDB](https://stardb.gg) / `Golumpa/nte-exporter` — `nte-history-export v1` JSON 只读兼容导入与 UID 格式参考
-- [h-void/wuwa-gacha-export](https://github.com/h-void/wuwa-gacha-export) — 同系列 Tauri v2 + Rust 2024 + Vite 8 + TypeScript 7 + Oxc + ECharts 6 桌面架构
-
-## 版权与免责声明
-
-- 本项目为第三方开源工具，与 **幻塔工作室（Hotta Studio）/ 完美世界游戏（Perfect World Games）** 无任何官方隶属、赞助或背书关系。
-- 《异环》（Neverness to Everness / NTE）及相关角色/弧盘名称、商标与运行时动态缓存的官方头像素材版权均归其各自权利人所有；本代码仓库**不包含任何游戏美术图片资源**，所有头像仅在用户本地运行时按需缓存用于个人抽卡统计展示。
-- 本工具坚持严格离线零风险架构：不运行实时抓包、不安装内核驱动（`Npcap` / `WinDivert`）、不注入游戏进程、不读取内存、不模拟键鼠操作。
-
-## License
-
-[MIT](./LICENSE)
+- 数据与协议兼容参考：[Waifus-Grace/NTE_Assets](https://github.com/Waifus-Grace/NTE_Assets)、[Anong0u0/NTE_Gacha_Exporter](https://github.com/Anong0u0/NTE_Gacha_Exporter)（MIT）、[StarDB](https://stardb.gg) / `Golumpa/nte-exporter`、[wuwa-gacha-export](https://github.com/h-void/wuwa-gacha-export)。
+- 本项目为第三方开源工具，与 **幻塔工作室 / 完美世界游戏** 无关；仓库内不打包游戏图片资源，严格离线解析、零后台抓包/驱动/注入。Licensed under [MIT](./LICENSE)。
