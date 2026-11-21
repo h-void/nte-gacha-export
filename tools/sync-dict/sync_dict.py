@@ -356,14 +356,54 @@ def build_core_items(
             merged_tags = sorted(set(items[canon]["pool_tags"]) | set(tags))
             items[canon]["pool_tags"] = merged_tags
         else:
-            items[canon] = {
+            entry_meta: dict[str, Any] = {
                 "category": category,
                 "rarity": rarity,
                 "pool_tags": tags,
             }
+            icon_rel = extract_icon_path(src[0], src[1])
+            if icon_rel:
+                entry_meta["icon"] = icon_rel
+            items[canon] = entry_meta
             sources[canon] = src
 
     return items, sources
+
+
+def _asset_path_to_rel_png(raw: Any) -> str | None:
+    path = raw.get("AssetPathName") if isinstance(raw, dict) else raw
+    if not isinstance(path, str):
+        return None
+    path = path.strip()
+    if not path or path == "None" or ".." in path:
+        return None
+    if path.startswith("/Game/UI/"):
+        rel = path[len("/Game/UI/") :]
+    elif path.startswith("/Game/"):
+        rel = path[len("/Game/") :]
+    else:
+        return None
+    # Strip UE object suffix `/Foo/Bar.Bar` -> `/Foo/Bar`
+    if "." in rel.rsplit("/", 1)[-1]:
+        rel = rel.rsplit(".", 1)[0]
+    rel = rel.lstrip("/")
+    if not (rel.startswith("UI_Icon/") or rel.startswith("UI/")):
+        return None
+    return f"{rel}.png"
+
+
+def extract_icon_path(kind: str, row: dict[str, Any]) -> str | None:
+    if kind == "character":
+        fields = ("ItemIconBig", "ItemIcon", "ItemIconSmall", "HeadIconBig", "HeadIcon")
+    elif kind in ("outfit", "glider"):
+        fields = ("HeadIconBig", "HeadIcon", "ItemIcon", "DisplayIcon", "SmallPortraitImg")
+    else:
+        fields = ("ItemIcon", "ItemIconBig", "ItemIconSmall", "Icon")
+    for field in fields:
+        rel = _asset_path_to_rel_png(row.get(field))
+        if rel:
+            return rel
+    return None
 
 
 def localize_item_name(

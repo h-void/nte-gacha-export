@@ -12,14 +12,16 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+base64 = "0.23"
 nte-core = { path = "../crates/nte-core" }
 nte-dict = { path = "../crates/nte-dict" }
 nte-export = { path = "../crates/nte-export" }
 nte-pcap = { path = "../crates/nte-pcap" }
 nte-store = { path = "../crates/nte-store" }
-reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+reqwest = { version = "0.13" }
 serde.workspace = true
 serde_json.workspace = true
 tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
+tokio = { version = "1", features = ["sync"] }

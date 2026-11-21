@@ -1,8 +1,11 @@
+mod icons;
+
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::sync::Mutex;
 use std::time::Duration;
 
+use icons::NteIconCache;
 use nte_core::{
     GachaRecord, MergeReport, PoolGroup, ProfileMeta, ProfileOverview, compute_overview,
 };
@@ -20,6 +23,7 @@ pub struct AppState {
     pub store: Mutex<LocalStore>,
     pub dict: Mutex<DictPack>,
     pub dict_dir: PathBuf,
+    pub icon_cache: NteIconCache,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -404,6 +408,24 @@ fn list_backups(
     store.list_backups(&profile_id).map_err(|e| e.to_string())
 }
 
+#[tauri::command]
+async fn get_item_icons(
+    item_ids: Vec<String>,
+    state: State<'_, AppState>,
+) -> Result<BTreeMap<String, String>, String> {
+    let lookups: Vec<(String, String)> = {
+        let dict = state.dict.lock().map_err(|e| e.to_string())?;
+        item_ids
+            .into_iter()
+            .filter_map(|id| {
+                let rel = dict.item_icon_path(&id)?.to_string();
+                Some((id, rel))
+            })
+            .collect()
+    };
+    Ok(state.icon_cache.get_icons(lookups).await)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -415,6 +437,7 @@ pub fn run() {
                 .app_data_dir()
                 .unwrap_or_else(|_| PathBuf::from("userData"));
             let dict_dir = data_dir.join("dict-pack");
+            let icon_cache = NteIconCache::new(&data_dir);
             let store = LocalStore::new(&data_dir)?;
             if store.list_profiles()?.is_empty() {
                 let _ = store.create_profile(ProfileMeta {
@@ -431,6 +454,7 @@ pub fn run() {
                 store: Mutex::new(store),
                 dict: Mutex::new(dict),
                 dict_dir,
+                icon_cache,
             });
             Ok(())
         })
@@ -448,6 +472,7 @@ pub fn run() {
             import_json_content,
             export_profile_file,
             list_backups,
+            get_item_icons,
         ])
         .run(tauri::generate_context!())
         .expect("error while running NTE Gacha Export");

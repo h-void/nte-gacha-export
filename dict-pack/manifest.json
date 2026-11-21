@@ -1,7 +1,7 @@
 {
   "checksums_sha256": {
     "banner-occurrences.json": "397be5f6c18841a8ce58ed80f68cb2759fec038d2250f7ca109fb0130c068a96",
-    "core.json": "866abdfc5571b2b35526bad5f5d8d777aa094da30f3dbd91f548325c578b520f",
+    "core.json": "a3e59fed07001ca004aa6ee38237160150ad5a578870fa3e390d4a1b385e9df1",
     "locales/de.json": "e7ca4bcd905ba7fc4f46d390737f65c5a966f0302a45dcb6f923ebf7a4527856",
     "locales/en.json": "a40c33ce12f3d7c602b93ab467f82abad2dfe7ca6b0e23d76369f75e9921f213",
     "locales/es.json": "29f04fba0ba01632c83861614b8f49cc2c7153b2ce66a58e5fc72ffa0bea378e",
@@ -13,7 +13,7 @@
     "locales/zh-Hant.json": "94d6fb7e94aab1a88cc6bba8baca137ae8434139f0e73566ef9e12350886794b"
   },
   "game_version": "1.5",
-  "generated_at": "2026-11-21T11:14:05Z",
+  "generated_at": "2026-11-21T12:21:20Z",
   "item_count": 185,
   "locales": [
     "de",

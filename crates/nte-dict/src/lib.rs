@@ -107,6 +107,8 @@ pub struct CoreItemMeta {
     pub category: ItemCategory,
     pub rarity: Rarity,
     pub pool_tags: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub icon: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -408,6 +410,13 @@ impl DictPack {
             .map(|(k, v)| (k.as_str(), v))
     }
 
+    /// Resolves the relative official icon asset path (e.g. `UI_Icon/AvatarImage/256/player_003_256.png`)
+    /// for a given item ID if present in `core.json`.
+    pub fn item_icon_path(&self, raw_id: &str) -> Option<&str> {
+        let (_, meta) = self.lookup_item_ci(raw_id)?;
+        meta.icon.as_deref()
+    }
+
     /// Collects all known featured UP Arc item IDs across `ForkLottery_*` pools.
     pub fn featured_arc_ids(&self) -> HashSet<String> {
         self.core
@@ -507,6 +516,10 @@ mod tests {
         let ja_map = pack.localized_items_map("ja");
         assert!(ja_map.contains_key("1003"));
         assert!(ja_map.len() >= 180);
+        assert_eq!(
+            pack.item_icon_path("1003"),
+            Some("UI_Icon/AvatarImage/256/player_003_256.png")
+        );
     }
 
     #[test]
