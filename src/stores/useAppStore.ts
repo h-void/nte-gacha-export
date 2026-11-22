@@ -6,6 +6,7 @@ import {
   type PoolGroup,
   type ProfileMeta,
   type ProfileOverview,
+  type ProfileSummary,
   backendApi,
 } from "@/api/bridge";
 import i18n, { type LocaleSetting, loadSavedLocaleSetting, resolveUiLocale } from "@/locales/i18n";
@@ -14,6 +15,8 @@ import type { UiLocaleCode } from "@/locales/resources";
 export type NavTab = "dashboard" | "import" | "history" | "settings";
 export type ThemeMode = "dark" | "light";
 
+const ACTIVE_PROFILE_STORAGE_KEY = "nte-active-profile";
+
 interface AppStoreState {
   activeTab: NavTab;
   activePool: PoolGroup;
@@ -21,13 +24,16 @@ interface AppStoreState {
   localeSetting: LocaleSetting;
   locale: UiLocaleCode;
   itemNames: Record<string, string>;
+  bannerNames: Record<string, string>;
   itemIcons: Record<string, string>;
   appInfo: AppInfo | null;
   profiles: ProfileMeta[];
+  profileSummaries: ProfileSummary[];
   activeProfileId: string;
   overview: ProfileOverview | null;
   recordsByPool: Record<PoolGroup, GachaRecord[]>;
   backups: BackupEntry[];
+  allBackups: BackupEntry[];
   loading: boolean;
   error: string | null;
 
@@ -36,9 +42,16 @@ interface AppStoreState {
   setTheme: (theme: ThemeMode) => void;
   setLocaleSetting: (setting: LocaleSetting) => void;
   setActiveProfileId: (id: string) => Promise<void>;
+  clearError: () => void;
   bootstrap: () => Promise<void>;
   refreshActiveProfile: () => Promise<void>;
   reloadDictionary: () => Promise<void>;
+  createProfile: (meta: ProfileMeta) => Promise<ProfileMeta>;
+  updateProfile: (meta: ProfileMeta) => Promise<ProfileMeta>;
+  deleteProfile: (profileId: string) => Promise<void>;
+  createManualBackup: (profileId?: string) => Promise<void>;
+  restoreBackup: (filename: string) => Promise<ProfileMeta>;
+  deleteBackup: (filename: string) => Promise<void>;
 }
 
 const emptyRecords: Record<PoolGroup, GachaRecord[]> = {
@@ -58,6 +71,19 @@ function detectInitialTheme(): ThemeMode {
   return "dark";
 }
 
+function loadSavedProfileId(): string {
+  if (typeof window !== "undefined") {
+    return window.localStorage.getItem(ACTIVE_PROFILE_STORAGE_KEY) || "default";
+  }
+  return "default";
+}
+
+function saveActiveProfileId(id: string) {
+  if (typeof window !== "undefined") {
+    window.localStorage.setItem(ACTIVE_PROFILE_STORAGE_KEY, id);
+  }
+}
+
 function collectPrioritizedItemIds(
   recordsByPool: Record<PoolGroup, GachaRecord[]>,
   overview: ProfileOverview | null,
@@ -72,6 +98,13 @@ function collectPrioritizedItemIds(
         if (!hit.item_id || seen.has(hit.item_id)) continue;
         seen.add(hit.item_id);
         highPriority.push(hit.item_id);
+      }
+      for (const seg of pool.banner_segments) {
+        for (const b of seg.banners) {
+          if (!b.featured_item_id || seen.has(b.featured_item_id)) continue;
+          seen.add(b.featured_item_id);
+          highPriority.push(b.featured_item_id);
+        }
       }
     }
   }
@@ -98,18 +131,22 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   localeSetting: initialSetting,
   locale: resolveUiLocale(initialSetting),
   itemNames: {},
+  bannerNames: {},
   itemIcons: {},
   appInfo: null,
   profiles: [],
-  activeProfileId: "default",
+  profileSummaries: [],
+  activeProfileId: loadSavedProfileId(),
   overview: null,
   recordsByPool: emptyRecords,
   backups: [],
+  allBackups: [],
   loading: false,
   error: null,
 
   setActiveTab: (activeTab) => set({ activeTab }),
   setActivePool: (activePool) => set({ activePool }),
+  clearError: () => set({ error: null }),
 
   setTheme: (theme) => {
     if (typeof document !== "undefined") {
@@ -126,11 +163,15 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
       window.localStorage.setItem("nte-locale", localeSetting);
     }
     set({ localeSetting, locale: resolved });
-    void backendApi.getLocalizedItems(resolved).then((itemNames) => set({ itemNames }));
+    void Promise.all([
+      backendApi.getLocalizedItems(resolved),
+      backendApi.getLocalizedBanners(resolved),
+    ]).then(([itemNames, bannerNames]) => set({ itemNames, bannerNames }));
   },
 
   setActiveProfileId: async (id) => {
-    set({ activeProfileId: id });
+    saveActiveProfileId(id);
+    set({ activeProfileId: id, error: null });
     await get().refreshActiveProfile();
   },
 
@@ -138,13 +179,28 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
     set({ loading: true, error: null });
     try {
       const currentLocale = get().locale;
-      const [appInfo, profiles, itemNames] = await Promise.all([
+      const [appInfo, profileSummaries, itemNames, bannerNames, allBackups] = await Promise.all([
         backendApi.getAppInfo(),
-        backendApi.listProfiles(),
+        backendApi.listProfileSummaries(),
         backendApi.getLocalizedItems(currentLocale),
+        backendApi.getLocalizedBanners(currentLocale),
+        backendApi.listAllBackups(),
       ]);
-      const activeProfileId = profiles[0]?.profile_id ?? "default";
-      set({ appInfo, profiles, activeProfileId, itemNames });
+      const profiles = profileSummaries.map((s) => s.profile);
+      const savedId = get().activeProfileId;
+      const activeProfileId = profiles.some((p) => p.profile_id === savedId)
+        ? savedId
+        : (profiles[0]?.profile_id ?? "default");
+      saveActiveProfileId(activeProfileId);
+      set({
+        appInfo,
+        profiles,
+        profileSummaries,
+        activeProfileId,
+        itemNames,
+        bannerNames,
+        allBackups,
+      });
       await get().refreshActiveProfile();
     } catch (err) {
       set({ error: err instanceof Error ? err.message : String(err) });
@@ -156,21 +212,31 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   refreshActiveProfile: async () => {
     const profileId = get().activeProfileId;
     try {
-      const [overview, lim, std, arc, box, backups] = await Promise.all([
-        backendApi.getProfileOverview(profileId),
-        backendApi.getPoolRecords(profileId, "limited_character"),
-        backendApi.getPoolRecords(profileId, "standard_character"),
-        backendApi.getPoolRecords(profileId, "arc_research"),
-        backendApi.getPoolRecords(profileId, "mystery_box"),
-        backendApi.listBackups(profileId),
-      ]);
+      const [overview, lim, std, arc, box, backups, allBackups, profileSummaries] =
+        await Promise.all([
+          backendApi.getProfileOverview(profileId),
+          backendApi.getPoolRecords(profileId, "limited_character"),
+          backendApi.getPoolRecords(profileId, "standard_character"),
+          backendApi.getPoolRecords(profileId, "arc_research"),
+          backendApi.getPoolRecords(profileId, "mystery_box"),
+          backendApi.listBackups(profileId),
+          backendApi.listAllBackups(),
+          backendApi.listProfileSummaries(),
+        ]);
       const recordsByPool: Record<PoolGroup, GachaRecord[]> = {
         limited_character: lim,
         standard_character: std,
         arc_research: arc,
         mystery_box: box,
       };
-      set({ overview, backups, recordsByPool });
+      set({
+        overview,
+        backups,
+        allBackups,
+        profileSummaries,
+        profiles: profileSummaries.map((s) => s.profile),
+        recordsByPool,
+      });
 
       // Lazily fetch & cache official NTE character/Arc avatars for all visible items
       const allIds = collectPrioritizedItemIds(recordsByPool, overview);
@@ -196,15 +262,69 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
   reloadDictionary: async () => {
     const currentLocale = get().locale;
     try {
-      const [appInfo, itemNames] = await Promise.all([
+      const [appInfo, itemNames, bannerNames] = await Promise.all([
         backendApi.getAppInfo(),
         backendApi.getLocalizedItems(currentLocale),
+        backendApi.getLocalizedBanners(currentLocale),
       ]);
       requestedIconIds.clear();
-      set({ appInfo, itemNames });
+      set({ appInfo, itemNames, bannerNames });
       await get().refreshActiveProfile();
     } catch (err) {
       set({ error: err instanceof Error ? err.message : String(err) });
     }
+  },
+
+  createProfile: async (meta) => {
+    const created = await backendApi.createProfile(meta);
+    saveActiveProfileId(created.profile_id);
+    set({ activeProfileId: created.profile_id, error: null });
+    await get().refreshActiveProfile();
+    return created;
+  },
+
+  updateProfile: async (meta) => {
+    const updated = await backendApi.updateProfile(meta);
+    set({ error: null });
+    await get().refreshActiveProfile();
+    return updated;
+  },
+
+  deleteProfile: async (profileId) => {
+    const remaining = await backendApi.deleteProfile(profileId);
+    const profiles = remaining.map((s) => s.profile);
+    const currentId = get().activeProfileId;
+    const nextId = profiles.some((p) => p.profile_id === currentId)
+      ? currentId
+      : (profiles[0]?.profile_id ?? "default");
+    saveActiveProfileId(nextId);
+    set({
+      profileSummaries: remaining,
+      profiles,
+      activeProfileId: nextId,
+      error: null,
+    });
+    await get().refreshActiveProfile();
+  },
+
+  createManualBackup: async (profileId) => {
+    const target = profileId ?? get().activeProfileId;
+    const allBackups = await backendApi.createManualBackup(target);
+    const backups = allBackups.filter((b) => b.profile_id === get().activeProfileId);
+    set({ allBackups, backups, error: null });
+  },
+
+  restoreBackup: async (filename) => {
+    const restoredProfile = await backendApi.restoreBackup(filename);
+    saveActiveProfileId(restoredProfile.profile_id);
+    set({ activeProfileId: restoredProfile.profile_id, error: null });
+    await get().refreshActiveProfile();
+    return restoredProfile;
+  },
+
+  deleteBackup: async (filename) => {
+    const allBackups = await backendApi.deleteBackup(filename);
+    const backups = allBackups.filter((b) => b.profile_id === get().activeProfileId);
+    set({ allBackups, backups, error: null });
   },
 }));

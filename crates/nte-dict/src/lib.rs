@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs;
 use std::path::{Component, Path};
 
-use nte_core::{ItemCategory, PoolGroup, Rarity};
+use nte_core::{BannerOccurrenceInfo, ItemCategory, PoolGroup, Rarity};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
@@ -464,6 +464,156 @@ impl DictPack {
         }
         out
     }
+
+    /// Returns a `banner_key -> localized banner title` map for UI rendering in any official locale.
+    pub fn localized_banners_map(&self, locale: &str) -> BTreeMap<String, String> {
+        let normalized = normalize_locale_code(locale);
+        let en = self.locales.get("en");
+        let doc = self.locales.get(&normalized).or(en);
+        let mut out = BTreeMap::new();
+        if let Some(en_doc) = en {
+            for (k, v) in &en_doc.banners {
+                let localized = doc
+                    .and_then(|d| d.banners.get(k))
+                    .cloned()
+                    .unwrap_or_else(|| v.clone());
+                out.insert(k.clone(), localized);
+            }
+        }
+        if let Some(loc_doc) = doc {
+            for (k, v) in &loc_doc.banners {
+                out.entry(k.clone()).or_insert_with(|| v.clone());
+            }
+        }
+        out
+    }
+
+    fn resolve_lottery_banner_key(&self, source_id: &str) -> Option<String> {
+        let en_banners = self.locales.get("en").map(|d| &d.banners);
+        let candidate = match source_id {
+            "Lottery_Permanent" => Some("Lottery_Kachimingcheng_changzhu".to_string()),
+            "Lottery_AnHunQu" => Some("Lottery_Kachimingcheng_ahq".to_string()),
+            _ => source_id
+                .strip_prefix("Lottery_")
+                .map(|suffix| format!("Lottery_Kachimingcheng_{}", suffix.to_ascii_lowercase())),
+        };
+        if let Some(key) = candidate
+            && en_banners.is_some_and(|b| b.contains_key(&key))
+        {
+            return Some(key);
+        }
+        if en_banners.is_some_and(|b| b.contains_key(source_id)) {
+            return Some(source_id.to_string());
+        }
+        None
+    }
+
+    fn resolve_featured_character_id(source_id: &str) -> Option<String> {
+        let suffix = source_id
+            .strip_prefix("Lottery_")
+            .or_else(|| source_id.strip_prefix("ForkLottery_"))?;
+        let id = match suffix.to_ascii_lowercase().as_str() {
+            "nanali" => "1010",
+            "kaesi" => "1071",
+            "anhunqu" => "1004",
+            "xun" => "1052",
+            "zhenhong" => "1076",
+            "yiluoyi" => "1075",
+            "canhong" => "1036",
+            "lingke" => "1072",
+            "heiyu" => "1042",
+            "mingyin" => "1057",
+            "yeermu" => "1090",
+            "exe" => "1074",
+            _ => return None,
+        };
+        Some(id.to_string())
+    }
+
+    /// Resolves chronological banner occurrences (including computed debut/rerun `run_number`
+    /// and paired Arc Research `ForkLottery_*` windows) for segmented statistics.
+    pub fn occurrence_infos(&self) -> Vec<BannerOccurrenceInfo> {
+        let mut sorted: Vec<&BannerOccurrence> = self.occurrences.occurrences.iter().collect();
+        sorted.sort_by(|a, b| {
+            a.active_from
+                .cmp(&b.active_from)
+                .then_with(|| a.occurrence_id.cmp(&b.occurrence_id))
+        });
+
+        // Build case-insensitive suffix -> canonical ForkLottery_* pool key lookup.
+        let mut fork_by_suffix: HashMap<String, String> = HashMap::new();
+        for key in self.core.pools.keys() {
+            if let Some(suffix) = key.strip_prefix("ForkLottery_") {
+                fork_by_suffix.insert(suffix.to_ascii_lowercase(), key.clone());
+            }
+        }
+        if let Some(en) = self.locales.get("en") {
+            for key in en.banners.keys() {
+                if let Some(suffix) = key.strip_prefix("ForkLottery_") {
+                    fork_by_suffix
+                        .entry(suffix.to_ascii_lowercase())
+                        .or_insert_with(|| key.clone());
+                }
+            }
+        }
+
+        let mut counts: HashMap<(PoolGroup, String), u32> = HashMap::new();
+        let mut out = Vec::new();
+
+        for occ in sorted {
+            let key = (occ.pool_group, occ.source_id.to_ascii_lowercase());
+            let run_number = {
+                let c = counts.entry(key).or_insert(0);
+                *c += 1;
+                *c
+            };
+            let featured_item_id = Self::resolve_featured_character_id(&occ.source_id);
+            let banner_key = self.resolve_lottery_banner_key(&occ.source_id);
+
+            out.push(BannerOccurrenceInfo {
+                occurrence_id: occ.occurrence_id.clone(),
+                source_id: occ.source_id.clone(),
+                pool_group: occ.pool_group,
+                active_from: occ.active_from.clone(),
+                active_until: occ.active_until.clone(),
+                version: occ.version.clone(),
+                run_number,
+                banner_key,
+                featured_item_id: featured_item_id.clone(),
+            });
+
+            // Pair LimitedCharacter banners with their matching ForkLottery_* Arc Research banners.
+            if occ.pool_group == PoolGroup::LimitedCharacter
+                && let Some(suffix) = occ.source_id.strip_prefix("Lottery_")
+                && let Some(fork_id) = fork_by_suffix.get(&suffix.to_ascii_lowercase())
+            {
+                let arc_occ_id = if let Some((_, date_part)) = occ.occurrence_id.split_once('@') {
+                    format!("{fork_id}@{date_part}")
+                } else {
+                    format!("{fork_id}@{}", occ.version)
+                };
+                let arc_featured = self
+                    .core
+                    .pools
+                    .get(fork_id)
+                    .and_then(|p| p.pickup_item_ids.first().cloned())
+                    .or(featured_item_id);
+                out.push(BannerOccurrenceInfo {
+                    occurrence_id: arc_occ_id,
+                    source_id: fork_id.clone(),
+                    pool_group: PoolGroup::ArcResearch,
+                    active_from: occ.active_from.clone(),
+                    active_until: occ.active_until.clone(),
+                    version: occ.version.clone(),
+                    run_number,
+                    banner_key: Some(fork_id.clone()),
+                    featured_item_id: arc_featured,
+                });
+            }
+        }
+
+        out
+    }
 }
 
 #[cfg(test)]
@@ -563,5 +713,51 @@ mod tests {
         let best = DictPack::load_best(&target).unwrap();
         assert_eq!(best.origin, DictOrigin::LocalHotUpdate);
         assert_eq!(best.manifest.pack_version, "2099.01.01");
+    }
+
+    #[test]
+    fn occurrence_infos_computes_reruns_pairs_arc_banners_and_localizes_titles() {
+        let pack = DictPack::load_bundled().unwrap();
+        let infos = pack.occurrence_infos();
+
+        let nanali_runs: Vec<_> = infos
+            .iter()
+            .filter(|o| {
+                o.pool_group == PoolGroup::LimitedCharacter && o.source_id == "Lottery_Nanali"
+            })
+            .collect();
+        assert_eq!(nanali_runs.len(), 2);
+        assert_eq!(nanali_runs[0].version, "1.0");
+        assert_eq!(nanali_runs[0].run_number, 1);
+        assert_eq!(nanali_runs[0].featured_item_id.as_deref(), Some("1010"));
+        assert_eq!(
+            nanali_runs[0].banner_key.as_deref(),
+            Some("Lottery_Kachimingcheng_nanali")
+        );
+        assert_eq!(nanali_runs[1].version, "1.3");
+        assert_eq!(nanali_runs[1].run_number, 2);
+
+        // Case-insensitive pairing: Lottery_ZhenHong <-> ForkLottery_Zhenhong
+        let zhenhong_arcs: Vec<_> = infos
+            .iter()
+            .filter(|o| {
+                o.pool_group == PoolGroup::ArcResearch && o.source_id == "ForkLottery_Zhenhong"
+            })
+            .collect();
+        assert_eq!(zhenhong_arcs.len(), 2);
+        assert_eq!(zhenhong_arcs[0].run_number, 1);
+        assert_eq!(zhenhong_arcs[1].run_number, 2);
+
+        let zh_banners = pack.localized_banners_map("zh-Hans");
+        assert_eq!(
+            zh_banners
+                .get("Lottery_Kachimingcheng_nanali")
+                .map(String::as_str),
+            Some("王牌一代目")
+        );
+        assert_eq!(
+            zh_banners.get("ForkLottery_Zhenhong").map(String::as_str),
+            Some("决意特刊")
+        );
     }
 }

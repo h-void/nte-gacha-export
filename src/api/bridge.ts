@@ -51,6 +51,13 @@ export interface ProfileMeta {
   timezone_offset: string;
 }
 
+export interface ProfileSummary {
+  profile: ProfileMeta;
+  total_pulls: number;
+  s_count: number;
+  updated_at: string;
+}
+
 export interface GachaRule {
   rule_id: string;
   pool_group: PoolGroup;
@@ -72,6 +79,43 @@ export interface FiveStarHit {
   is_rate_up?: boolean;
 }
 
+export interface PityBucket {
+  label: string;
+  min: number;
+  max: number;
+  count: number;
+}
+
+export interface BannerSegmentBannerRef {
+  occurrence_id: string;
+  source_id: string;
+  run_number: number;
+  banner_key?: string;
+  featured_item_id?: string;
+}
+
+export interface BannerSegmentStats {
+  segment_id: string;
+  version?: string;
+  active_from?: string;
+  active_until?: string;
+  is_monthly_fallback: boolean;
+  banners: BannerSegmentBannerRef[];
+  total_records: number;
+  total_pulls: number;
+  excluded_bonus_count: number;
+  s_count: number;
+  a_count: number;
+  b_count: number;
+  total_roll_points: number;
+  average_pulls_per_s?: number;
+  featured_s_count: number;
+  off_rate_s_count: number;
+  five_star_hits: FiveStarHit[];
+  earliest_time?: string;
+  latest_time?: string;
+}
+
 export interface PoolStats {
   pool_group: PoolGroup;
   rule: GachaRule;
@@ -85,6 +129,9 @@ export interface PoolStats {
   average_pulls_per_s?: number;
   total_roll_points: number;
   five_star_hits: FiveStarHit[];
+  pity_distribution: PityBucket[];
+  banner_segments: BannerSegmentStats[];
+  monthly_segments: BannerSegmentStats[];
   featured_s_count: number;
   off_rate_s_count: number;
   featured_win_rate?: number;
@@ -128,10 +175,18 @@ export interface DictUpdateSummary {
   already_up_to_date: boolean;
 }
 
+export type BackupKind = "auto" | "manual" | "deleted";
+
 export interface BackupEntry {
   filename: string;
+  profile_id: string;
+  kind: BackupKind;
+  label?: string;
+  uid?: string;
   created_at: string;
   size_bytes: number;
+  total_pulls: number;
+  s_count: number;
 }
 
 export interface ImportSummary {
@@ -204,6 +259,9 @@ function emptyPoolStats(pool: PoolGroup): PoolStats {
     b_count: 0,
     total_roll_points: 0,
     five_star_hits: [],
+    pity_distribution: [],
+    banner_segments: [],
+    monthly_segments: [],
     featured_s_count: 0,
     off_rate_s_count: 0,
   };
@@ -233,6 +291,13 @@ export const backendApi = {
   async getLocalizedItems(locale: string): Promise<Record<string, string>> {
     if (isTauriRuntime()) {
       return tauriInvoke<Record<string, string>>("get_localized_items", { locale });
+    }
+    return {};
+  },
+
+  async getLocalizedBanners(locale: string): Promise<Record<string, string>> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<Record<string, string>>("get_localized_banners", { locale });
     }
     return {};
   },
@@ -285,11 +350,38 @@ export const backendApi = {
     ];
   },
 
+  async listProfileSummaries(): Promise<ProfileSummary[]> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<ProfileSummary[]>("list_profile_summaries");
+    }
+    const profiles = await this.listProfiles();
+    return profiles.map((profile) => ({
+      profile,
+      total_pulls: 0,
+      s_count: 0,
+      updated_at: new Date().toISOString(),
+    }));
+  },
+
   async createProfile(meta: ProfileMeta): Promise<ProfileMeta> {
     if (isTauriRuntime()) {
       return tauriInvoke<ProfileMeta>("create_profile", { meta });
     }
     return meta;
+  },
+
+  async updateProfile(meta: ProfileMeta): Promise<ProfileMeta> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<ProfileMeta>("update_profile", { meta });
+    }
+    return meta;
+  },
+
+  async deleteProfile(profileId: string): Promise<ProfileSummary[]> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<ProfileSummary[]>("delete_profile", { profileId });
+    }
+    return this.listProfileSummaries();
   },
 
   async getProfileOverview(profileId: string): Promise<ProfileOverview> {
@@ -389,6 +481,44 @@ export const backendApi = {
       return tauriInvoke<BackupEntry[]>("list_backups", { profileId });
     }
     return [];
+  },
+
+  async listAllBackups(): Promise<BackupEntry[]> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<BackupEntry[]>("list_all_backups");
+    }
+    return [];
+  },
+
+  async createManualBackup(profileId: string): Promise<BackupEntry[]> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<BackupEntry[]>("create_manual_backup", { profileId });
+    }
+    return [];
+  },
+
+  async restoreBackup(filename: string): Promise<ProfileMeta> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<ProfileMeta>("restore_backup", { filename });
+    }
+    return {
+      profile_id: "default",
+      label: "Default",
+      timezone_offset: "+08:00",
+    };
+  },
+
+  async deleteBackup(filename: string): Promise<BackupEntry[]> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<BackupEntry[]>("delete_backup", { filename });
+    }
+    return [];
+  },
+
+  async saveShareImage(pngBase64: string, outPath: string): Promise<void> {
+    if (isTauriRuntime()) {
+      return tauriInvoke<void>("save_share_image", { pngBase64, outPath });
+    }
   },
 
   async getItemIcons(itemIds: string[]): Promise<Record<string, string>> {

@@ -1,9 +1,13 @@
+import { Share2 } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { PoolGroup } from "@/api/bridge";
+import { BannerBreakdown } from "@/components/BannerBreakdown";
 import { ItemAvatar } from "@/components/ItemAvatar";
+import { ShareCardModal } from "@/components/ShareCardModal";
 import { PityDistributionChart } from "@/components/charts/PityDistributionChart";
 import { RarityPieChart } from "@/components/charts/RarityPieChart";
-import { Card } from "@/components/ui/primitives";
+import { Button, Card } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 import { useAppStore } from "@/stores/useAppStore";
 
@@ -40,8 +44,26 @@ function pityPillTone(pityUsed: number, hardPity: number, softStart?: number): s
 
 export function DashboardPage() {
   const { t } = useTranslation();
-  const { activePool, setActivePool, overview, theme, itemNames, itemIcons } = useAppStore();
+  const {
+    activePool,
+    setActivePool,
+    overview,
+    theme,
+    itemNames,
+    bannerNames,
+    itemIcons,
+    profiles,
+    activeProfileId,
+  } = useAppStore();
+  const [shareOpen, setShareOpen] = useState(false);
+
   const stats = overview?.pools[activePool];
+  const activeProfile = profiles.find((p) => p.profile_id === activeProfileId) ??
+    profiles[0] ?? {
+      profile_id: activeProfileId,
+      label: activeProfileId,
+      timezone_offset: "+08:00",
+    };
 
   const hardPity = stats?.rule.hard_pity_s ?? 90;
   const softStart = stats?.rule.soft_pity_start_s;
@@ -56,37 +78,50 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-5">
-      {/* Pool Selector Pills */}
-      <div className="flex flex-wrap gap-2">
-        {POOLS.map((pg) => {
-          const pStats = overview?.pools[pg];
-          const pulls = pStats?.total_pulls ?? 0;
-          const pity = pStats?.current_pity_s ?? 0;
-          const cap = pStats?.rule.hard_pity_s ?? 90;
-          const selected = activePool === pg;
+      {/* Pool Selector Pills + Share Card Button */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-2">
+          {POOLS.map((pg) => {
+            const pStats = overview?.pools[pg];
+            const pulls = pStats?.total_pulls ?? 0;
+            const pity = pStats?.current_pity_s ?? 0;
+            const cap = pStats?.rule.hard_pity_s ?? 90;
+            const selected = activePool === pg;
 
-          return (
-            <button
-              key={pg}
-              type="button"
-              onClick={() => setActivePool(pg)}
-              className={cn(
-                "inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors",
-                selected
-                  ? "border-amber-500/70 bg-amber-500/12 text-amber-700 shadow-xs dark:border-amber-400/70 dark:text-amber-300"
-                  : "border-border bg-card text-foreground hover:bg-accent/60",
-              )}
-            >
-              <span>{t(`pools.${pg}`)}</span>
-              <span className="rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-bold text-foreground tabular-nums">
-                {pulls}
-              </span>
-              <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 tabular-nums">
-                {pity}/{cap}
-              </span>
-            </button>
-          );
-        })}
+            return (
+              <button
+                key={pg}
+                type="button"
+                onClick={() => setActivePool(pg)}
+                className={cn(
+                  "inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors",
+                  selected
+                    ? "border-amber-500/70 bg-amber-500/12 text-amber-700 shadow-xs dark:border-amber-400/70 dark:text-amber-300"
+                    : "border-border bg-card text-foreground hover:bg-accent/60",
+                )}
+              >
+                <span>{t(`pools.${pg}`)}</span>
+                <span className="rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-bold text-foreground tabular-nums">
+                  {pulls}
+                </span>
+                <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 tabular-nums">
+                  {pity}/{cap}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={!overview}
+          onClick={() => setShareOpen(true)}
+          className="border-amber-500/40 text-amber-700 hover:bg-amber-500/10 dark:text-amber-300"
+        >
+          <Share2 className="h-3.5 w-3.5" />
+          {t("share.button")}
+        </Button>
       </div>
 
       {/* 4 KPI Cards */}
@@ -308,6 +343,7 @@ export function DashboardPage() {
               hardPity={hardPity}
               softPityStart={softStart}
               dark={theme === "dark"}
+              itemNames={itemNames}
             />
           ) : (
             <div className="flex h-56 items-center justify-center text-center text-xs text-muted-foreground">
@@ -316,6 +352,30 @@ export function DashboardPage() {
           )}
         </Card>
       </div>
+
+      {/* Banner / Rerun Phase & Monthly Breakdown */}
+      {stats && (
+        <BannerBreakdown
+          stats={stats}
+          bannerNames={bannerNames}
+          itemNames={itemNames}
+          itemIcons={itemIcons}
+        />
+      )}
+
+      {/* Shareable Long-Image Modal */}
+      {shareOpen && overview && (
+        <ShareCardModal
+          profile={activeProfile}
+          overview={overview}
+          activePool={activePool}
+          initialTheme={theme}
+          itemNames={itemNames}
+          bannerNames={bannerNames}
+          itemIcons={itemIcons}
+          onClose={() => setShareOpen(false)}
+        />
+      )}
     </div>
   );
 }

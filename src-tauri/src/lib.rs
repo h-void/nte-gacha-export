@@ -5,14 +5,16 @@ use std::path::PathBuf;
 use std::sync::Mutex;
 use std::time::Duration;
 
+use base64::Engine;
 use icons::NteIconCache;
 use nte_core::{
-    GachaRecord, MergeReport, PoolGroup, ProfileMeta, ProfileOverview, compute_overview,
+    GachaRecord, MergeReport, PoolGroup, ProfileMeta, ProfileOverview,
+    compute_overview_with_occurrences,
 };
 use nte_dict::{DictManifest, DictOrigin, DictPack};
 use nte_export::{export_csv, export_native_json, export_xlsx, import_json_str};
 use nte_pcap::{PcapDecodeResult, decode_capture_bytes, decode_capture_file};
-use nte_store::{BackupEntry, LocalStore};
+use nte_store::{BackupEntry, LocalStore, ProfileSummary};
 use serde::Serialize;
 use tauri::{Manager, State};
 
@@ -99,6 +101,15 @@ fn get_localized_items(
 ) -> Result<BTreeMap<String, String>, String> {
     let dict = state.dict.lock().map_err(|e| e.to_string())?;
     Ok(dict.localized_items_map(&locale))
+}
+
+#[tauri::command]
+fn get_localized_banners(
+    locale: String,
+    state: State<'_, AppState>,
+) -> Result<BTreeMap<String, String>, String> {
+    let dict = state.dict.lock().map_err(|e| e.to_string())?;
+    Ok(dict.localized_banners_map(&locale))
 }
 
 #[tauri::command]
@@ -253,10 +264,31 @@ fn list_profiles(state: State<'_, AppState>) -> Result<Vec<ProfileMeta>, String>
 }
 
 #[tauri::command]
+fn list_profile_summaries(state: State<'_, AppState>) -> Result<Vec<ProfileSummary>, String> {
+    let store = state.store.lock().map_err(|e| e.to_string())?;
+    store.list_profile_summaries().map_err(|e| e.to_string())
+}
+
+#[tauri::command]
 fn create_profile(meta: ProfileMeta, state: State<'_, AppState>) -> Result<ProfileMeta, String> {
     let store = state.store.lock().map_err(|e| e.to_string())?;
     let doc = store.create_profile(meta).map_err(|e| e.to_string())?;
     Ok(doc.profile)
+}
+
+#[tauri::command]
+fn update_profile(meta: ProfileMeta, state: State<'_, AppState>) -> Result<ProfileMeta, String> {
+    let store = state.store.lock().map_err(|e| e.to_string())?;
+    store.update_profile(meta).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn delete_profile(
+    profile_id: String,
+    state: State<'_, AppState>,
+) -> Result<Vec<ProfileSummary>, String> {
+    let store = state.store.lock().map_err(|e| e.to_string())?;
+    store.delete_profile(&profile_id).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -268,7 +300,12 @@ fn get_profile_overview(
     let dict = state.dict.lock().map_err(|e| e.to_string())?;
     let doc = store.load_profile(&profile_id).map_err(|e| e.to_string())?;
     let featured = dict.featured_arc_ids();
-    Ok(compute_overview(&doc, &featured))
+    let occurrences = dict.occurrence_infos();
+    Ok(compute_overview_with_occurrences(
+        &doc,
+        &featured,
+        &occurrences,
+    ))
 }
 
 #[tauri::command]
@@ -409,6 +446,61 @@ fn list_backups(
 }
 
 #[tauri::command]
+fn list_all_backups(state: State<'_, AppState>) -> Result<Vec<BackupEntry>, String> {
+    let store = state.store.lock().map_err(|e| e.to_string())?;
+    store.list_all_backups().map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn create_manual_backup(
+    profile_id: String,
+    state: State<'_, AppState>,
+) -> Result<Vec<BackupEntry>, String> {
+    let store = state.store.lock().map_err(|e| e.to_string())?;
+    store
+        .create_manual_backup(&profile_id)
+        .map_err(|e| e.to_string())?;
+    store.list_all_backups().map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn restore_backup(filename: String, state: State<'_, AppState>) -> Result<ProfileMeta, String> {
+    let store = state.store.lock().map_err(|e| e.to_string())?;
+    let doc = store
+        .restore_backup_by_filename(&filename)
+        .map_err(|e| e.to_string())?;
+    Ok(doc.profile)
+}
+
+#[tauri::command]
+fn delete_backup(filename: String, state: State<'_, AppState>) -> Result<Vec<BackupEntry>, String> {
+    let store = state.store.lock().map_err(|e| e.to_string())?;
+    store.delete_backup(&filename).map_err(|e| e.to_string())?;
+    store.list_all_backups().map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn save_share_image(png_base64: String, out_path: String) -> Result<(), String> {
+    let trimmed = png_base64
+        .trim()
+        .strip_prefix("data:image/png;base64,")
+        .unwrap_or(png_base64.trim());
+    let bytes = base64::engine::general_purpose::STANDARD
+        .decode(trimmed)
+        .map_err(|e| format!("invalid base64 PNG data: {e}"))?;
+    const PNG_MAGIC: &[u8; 8] = b"\x89PNG\r\n\x1a\n";
+    if bytes.len() < PNG_MAGIC.len() || &bytes[..8] != PNG_MAGIC {
+        return Err("invalid PNG header".to_string());
+    }
+    let path = PathBuf::from(&out_path);
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+    }
+    std::fs::write(&path, &bytes).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+#[tauri::command]
 async fn get_item_icons(
     item_ids: Vec<String>,
     state: State<'_, AppState>,
@@ -461,10 +553,14 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             get_app_info,
             get_localized_items,
+            get_localized_banners,
             update_dict_pack_online,
             import_dict_pack_dir,
             list_profiles,
+            list_profile_summaries,
             create_profile,
+            update_profile,
+            delete_profile,
             get_profile_overview,
             get_pool_records,
             import_pcap_file,
@@ -472,6 +568,11 @@ pub fn run() {
             import_json_content,
             export_profile_file,
             list_backups,
+            list_all_backups,
+            create_manual_backup,
+            restore_backup,
+            delete_backup,
+            save_share_image,
             get_item_icons,
         ])
         .run(tauri::generate_context!())

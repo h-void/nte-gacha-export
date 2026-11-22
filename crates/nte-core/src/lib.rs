@@ -9,4 +9,8 @@ pub use model::{
     RecordSource, RollType, SCHEMA_NAME, SCHEMA_VERSION, SourceMethod,
 };
 pub use rules::{GachaRule, rule_for_pool};
-pub use stats::{FiveStarHit, PoolStats, ProfileOverview, compute_overview, compute_pool_stats};
+pub use stats::{
+    BannerOccurrenceInfo, BannerSegmentBannerRef, BannerSegmentStats, FiveStarHit, PityBucket,
+    PoolStats, ProfileOverview, build_pity_distribution, compute_overview,
+    compute_overview_with_occurrences, compute_pool_stats, compute_pool_stats_with_occurrences,
+};
