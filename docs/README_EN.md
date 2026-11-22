@@ -10,15 +10,20 @@
 ## Highlights
 
 - **Offline `.pcapng` / `.pcap` & JSON Import**: Pure-Rust decoder for captures recorded via Windows built-in `pktmon`, `tcpdump`, or Wireshark across all servers & 9 languages, plus StarDB and `NTE_Gacha_Exporter` JSON import.
-- **NTE-Native Rules Engine**: Supports Limited Board (90 pity, excludes bonus non-pull rows), Standard Board, Arc Research (60/80 pity & 25/75 win rate), and Mystery Box (preserves history past the 200-entry limit).
+- **NTE-Native Rules & Banner/Rerun Segmentation**: Supports Limited Board (90 pity, excludes bonus non-pull rows), Standard Board, Arc Research (60/80 pity & 25/75 win rate), and Mystery Box (preserves history past the 200-entry limit). Includes an upgraded ECharts 6 pity distribution bar chart (**bin granularity toggle, min/median/max, soft-pity line, hit-list tooltips**) and **banner/rerun phase & monthly breakdowns** powered by the official `dict-pack` schedule (supporting dual-UP phases, paired Arc `ForkLottery_*` banners, and true cross-phase carried pity).
+- **Multi-Account Profiles & One-Click Backup Restore**: Header account switcher popover plus full profile creation/editing/deletion in **Settings**; rolling pre-write backups, manual snapshots, and **one-click restore** (auto-backs up current data first and can even recover deleted profiles).
+- **Shareable Long-Image PNG & Multi-Format Export**: Built-in offline Canvas 2D **2x Retina share card** generator (current pool or all-pools overview, dark/light themes, UID privacy mask, Save PNG & Copy Image), plus **Excel (`.xlsx`) / JSON / CSV** export.
 - **9 Official Locales & Official Portraits**: Instant language switching translates all stored history; official 256×256 character & Arc icons are cached locally on demand with SHA-256 dictionary hot-updates.
-- **Multi-Format Export & Multi-Profile**: Export to **Excel (`.xlsx`) / JSON / CSV**, with multi-account profile switching and automatic rolling backups.
 
 ## Screenshots
 
-| Light Mode | Pull History (Virtualized + Official Avatars) | Offline Import & Capture Guide |
+| Light Mode | Shareable Long-Image Export | Multi-Account & One-Click Backup Restore |
 | --- | --- | --- |
-| ![Light Mode](./images/dashboard-light.png) | ![Pull History](./images/history-dark.png) | ![Offline Import](./images/import-dark.png) |
+| ![Light Mode](./images/dashboard-light.png) | ![Share Card Modal](./images/share-card-modal.png) | ![Profiles & Backups](./images/settings-profiles-backups.png) |
+
+| Pull History (Virtualized + Official Avatars) | Offline Import & Capture Guide |
+| --- | --- |
+| ![Pull History](./images/history-dark.png) | ![Offline Import](./images/import-dark.png) |
 
 ## Quick Start Guide
 
@@ -52,7 +57,8 @@ tcpdump -i any udp -w nte.pcapng
 ### Handy Tips
 
 - **New game update / characters?** Go to **Settings → Dictionary Pack → Check & Update Online** to hot-update names & icon paths and automatically backfill previously unknown records.
-- **Export & Backups**: Open **History** to export **Excel (`.xlsx`) / JSON / CSV**; up to 20 rolling pre-write backups are kept automatically.
+- **Multi-account & backup recovery**: Use the top-right account popover to switch profiles, or visit **Settings** to create/edit/delete profiles, take manual snapshots, or restore any auto/manual/pre-delete backup in one click.
+- **Export & share cards**: Click **Share Card** on the **Dashboard** to export/copy a high-DPI PNG summary (with optional UID masking), or open **History** to export **Excel (`.xlsx`) / JSON / CSV**.
 - **Technical Docs**: [Architecture](./ARCHITECTURE.md) · [Offline PCAP Pipeline](./PCAP_PIPELINE.md) · [Data Schema](./DATA_SCHEMA.md)
 
 ## Development
