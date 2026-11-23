@@ -9,9 +9,9 @@ use base64::Engine;
 use icons::NteIconCache;
 use nte_core::{
     GachaRecord, MergeReport, PoolGroup, ProfileMeta, ProfileOverview,
-    compute_overview_with_occurrences,
+    compute_overview_with_rules_and_occurrences,
 };
-use nte_dict::{DictManifest, DictOrigin, DictPack};
+use nte_dict::{DictManifest, DictOrigin, DictPack, compare_pack_versions};
 use nte_export::{export_csv, export_native_json, export_xlsx, import_json_str};
 use nte_pcap::{PcapDecodeResult, decode_capture_bytes, decode_capture_file};
 use nte_store::{BackupEntry, LocalStore, ProfileSummary};
@@ -20,6 +20,8 @@ use tauri::{Manager, State};
 
 const DEFAULT_DICT_PACK_URL: &str =
     "https://raw.githubusercontent.com/h-void/nte-gacha-export/main/dict-pack";
+const DEFAULT_DICT_PACK_MIRROR_URL: &str =
+    "https://cdn.jsdelivr.net/gh/h-void/nte-gacha-export@main/dict-pack";
 
 pub struct AppState {
     pub store: Mutex<LocalStore>,
@@ -118,17 +120,24 @@ async fn update_dict_pack_online(
     force: Option<bool>,
     state: State<'_, AppState>,
 ) -> Result<DictUpdateSummary, String> {
-    let base = base_url
+    let custom_base = base_url
         .as_deref()
         .map(str::trim)
         .filter(|s| !s.is_empty())
-        .unwrap_or(DEFAULT_DICT_PACK_URL)
-        .trim_end_matches('/')
-        .to_string();
+        .map(|s| s.trim_end_matches('/').to_string());
 
-    if !base.starts_with("https://") && !base.starts_with("http://") {
-        return Err("Dictionary URL must start with https:// or http://".to_string());
-    }
+    let candidate_bases: Vec<String> = match custom_base {
+        Some(custom) if custom != DEFAULT_DICT_PACK_URL => {
+            if !custom.starts_with("https://") && !custom.starts_with("http://") {
+                return Err("Dictionary URL must start with https:// or http://".to_string());
+            }
+            vec![custom]
+        }
+        _ => vec![
+            DEFAULT_DICT_PACK_URL.to_string(),
+            DEFAULT_DICT_PACK_MIRROR_URL.to_string(),
+        ],
+    };
 
     let client = reqwest::Client::builder()
         .timeout(Duration::from_secs(30))
@@ -136,27 +145,45 @@ async fn update_dict_pack_online(
         .build()
         .map_err(|e| e.to_string())?;
 
-    let manifest_url = format!("{base}/manifest.json");
-    let manifest_resp = client
-        .get(&manifest_url)
-        .send()
-        .await
-        .map_err(|e| format!("failed to fetch manifest.json: {e}"))?;
-    if !manifest_resp.status().is_success() {
-        return Err(format!(
-            "manifest.json request failed with HTTP {}",
-            manifest_resp.status()
-        ));
+    let mut fetched_manifest: Option<(String, Vec<u8>, DictManifest)> = None;
+    let mut last_err = String::new();
+    for base in &candidate_bases {
+        let manifest_url = format!("{base}/manifest.json");
+        match client.get(&manifest_url).send().await {
+            Ok(resp) if resp.status().is_success() => match resp.bytes().await {
+                Ok(bytes) => {
+                    let bytes_vec = bytes.to_vec();
+                    match serde_json::from_slice::<DictManifest>(&bytes_vec) {
+                        Ok(parsed) => {
+                            fetched_manifest = Some((base.clone(), bytes_vec, parsed));
+                            break;
+                        }
+                        Err(e) => last_err = format!("invalid remote manifest.json: {e}"),
+                    }
+                }
+                Err(e) => last_err = e.to_string(),
+            },
+            Ok(resp) => {
+                last_err = format!("manifest.json request failed with HTTP {}", resp.status());
+            }
+            Err(e) => {
+                last_err = format!("failed to fetch manifest.json: {e}");
+            }
+        }
     }
-    let manifest_bytes = manifest_resp
-        .bytes()
-        .await
-        .map_err(|e| e.to_string())?
-        .to_vec();
-    let remote_manifest: DictManifest = serde_json::from_slice(&manifest_bytes)
-        .map_err(|e| format!("invalid remote manifest.json: {e}"))?;
 
-    let (current_version, current_origin, current_game, current_items, current_locales) = {
+    let Some((active_base, manifest_bytes, remote_manifest)) = fetched_manifest else {
+        return Err(last_err);
+    };
+
+    let (
+        current_version,
+        current_origin,
+        current_game,
+        current_items,
+        current_locales,
+        current_checksums,
+    ) = {
         let dict = state.dict.lock().map_err(|e| e.to_string())?;
         (
             dict.manifest.pack_version.clone(),
@@ -164,13 +191,19 @@ async fn update_dict_pack_online(
             dict.manifest.game_version.clone(),
             dict.manifest.item_count,
             dict.manifest.locales.len(),
+            dict.manifest.checksums_sha256.clone(),
         )
     };
 
-    if !force.unwrap_or(false)
-        && remote_manifest.pack_version <= current_version
-        && remote_manifest.item_count <= current_items
-    {
+    let version_cmp = compare_pack_versions(&remote_manifest.pack_version, &current_version);
+    let checksums_changed = remote_manifest.checksums_sha256 != current_checksums;
+    let is_up_to_date = !force.unwrap_or(false)
+        && (version_cmp.is_lt()
+            || (version_cmp.is_eq()
+                && !checksums_changed
+                && remote_manifest.item_count <= current_items));
+
+    if is_up_to_date {
         return Ok(DictUpdateSummary {
             pack_version: current_version,
             game_version: current_game,
@@ -184,7 +217,7 @@ async fn update_dict_pack_online(
 
     let mut files = BTreeMap::new();
     for rel in remote_manifest.checksums_sha256.keys() {
-        let file_url = format!("{base}/{rel}");
+        let file_url = format!("{active_base}/{rel}");
         let resp = client
             .get(&file_url)
             .send()
@@ -300,10 +333,12 @@ fn get_profile_overview(
     let dict = state.dict.lock().map_err(|e| e.to_string())?;
     let doc = store.load_profile(&profile_id).map_err(|e| e.to_string())?;
     let featured = dict.featured_arc_ids();
+    let rules = dict.rules_by_pool();
     let occurrences = dict.occurrence_infos();
-    Ok(compute_overview_with_occurrences(
+    Ok(compute_overview_with_rules_and_occurrences(
         &doc,
         &featured,
+        &rules,
         &occurrences,
     ))
 }

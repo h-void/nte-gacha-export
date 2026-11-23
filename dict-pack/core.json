@@ -1,4 +1,8 @@
 {
+  "banner_key_aliases": {
+    "Lottery_AnHunQu": "Lottery_Kachimingcheng_ahq",
+    "Lottery_Permanent": "Lottery_Kachimingcheng_changzhu"
+  },
   "gacha_rules": {
     "fork_lottery_s": {
       "carry_scope": "pool_group",
@@ -1552,6 +1556,53 @@
       "rarity": "S"
     }
   },
+  "lottery_character_map": {
+    "adele": "1033",
+    "aidejia": "1021",
+    "akane": "1057",
+    "anhunqu": "1004",
+    "baizhang": "1023",
+    "blackbird": "1042",
+    "bohe": "1019",
+    "canhong": "1036",
+    "chaos": "1071",
+    "daffodill": "1054",
+    "dafudier": "1054",
+    "edgar": "1021",
+    "elyms": "1090",
+    "exe": "1074",
+    "fadia": "1039",
+    "fadiya": "1039",
+    "hahuosuoer": "1025",
+    "haiyue": "1070",
+    "haiyue1": "1070",
+    "haniya": "1020",
+    "heiyu": "1042",
+    "jin": "1052",
+    "jiuyuan": "1055",
+    "kaesi": "1071",
+    "kuhara": "1055",
+    "lacrimosa": "1004",
+    "langren": "1008",
+    "lingke": "1072",
+    "mingyin": "1057",
+    "mint": "1019",
+    "mitsuki": "1070",
+    "nanali": "1010",
+    "nanally": "1010",
+    "oneir": "1075",
+    "rabbit": "1073",
+    "radio": "1072",
+    "sagiri": "1003",
+    "shinku": "1076",
+    "xiaozhi": "1073",
+    "xun": "1052",
+    "yeermu": "1090",
+    "yiluoyi": "1075",
+    "zankou": "1036",
+    "zaowu": "1003",
+    "zhenhong": "1076"
+  },
   "pools": {
     "CardPool_Character": {
       "pool_group": "limited_character",
@@ -1562,62 +1613,86 @@
       "rule_id": "monopoly_standard"
     },
     "ForkLottery_AnHunQu": {
-      "pickup_item_ids": [],
+      "pickup_item_ids": [
+        "fork_Rose"
+      ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },
     "ForkLottery_Canhong": {
-      "pickup_item_ids": [],
+      "pickup_item_ids": [
+        "fork_DemonBlade"
+      ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },
     "ForkLottery_Exe": {
-      "pickup_item_ids": [],
+      "pickup_item_ids": [
+        "fork_exe"
+      ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },
     "ForkLottery_HeiYu": {
-      "pickup_item_ids": [],
+      "pickup_item_ids": [
+        "fork_twinbirds"
+      ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },
     "ForkLottery_Kaesi": {
-      "pickup_item_ids": [],
+      "pickup_item_ids": [
+        "fork_GoldWool"
+      ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },
     "ForkLottery_LingKe": {
-      "pickup_item_ids": [],
+      "pickup_item_ids": [
+        "fork_GoldRecord"
+      ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },
     "ForkLottery_MingYin": {
-      "pickup_item_ids": [],
+      "pickup_item_ids": [
+        "fork_prism"
+      ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },
     "ForkLottery_Nanali": {
-      "pickup_item_ids": [],
+      "pickup_item_ids": [
+        "fork_TigerTally"
+      ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },
     "ForkLottery_Xun": {
-      "pickup_item_ids": [],
+      "pickup_item_ids": [
+        "fork_Time"
+      ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },
     "ForkLottery_YeErMu": {
-      "pickup_item_ids": [],
+      "pickup_item_ids": [
+        "fork_elyms"
+      ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },
     "ForkLottery_Yiluoyi": {
-      "pickup_item_ids": [],
+      "pickup_item_ids": [
+        "fork_Door"
+      ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },
     "ForkLottery_Zhenhong": {
-      "pickup_item_ids": [],
+      "pickup_item_ids": [
+        "fork_LunarPhase"
+      ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },

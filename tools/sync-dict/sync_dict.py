@@ -14,6 +14,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import sys
 import urllib.error
@@ -69,6 +70,15 @@ class AssetLoader:
     def __init__(self, assets_root: Path | None, from_github: bool) -> None:
         self.assets_root = assets_root
         self.from_github = from_github
+        self.github_token = os.environ.get("GITHUB_TOKEN", "").strip()
+
+    def _github_headers(self, accept: str | None = None) -> dict[str, str]:
+        headers = {"User-Agent": USER_AGENT}
+        if accept:
+            headers["Accept"] = accept
+        if self.github_token:
+            headers["Authorization"] = f"Bearer {self.github_token}"
+        return headers
 
     def load_json(self, rel_path: str) -> Any:
         if self.assets_root is not None:
@@ -107,7 +117,7 @@ class AssetLoader:
             url = GITHUB_API_CONTENTS_BASE + rel_dir
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"},
+                headers=self._github_headers("application/vnd.github+json"),
             )
             try:
                 with urllib.request.urlopen(req, timeout=30) as resp:
@@ -235,7 +245,7 @@ def collect_referenced_item_ids(tables: dict[str, dict[str, dict[str, Any]]]) ->
             if isinstance(v, str) and v and v != "None":
                 pickups.append(v)
                 add(v, "arc_research")
-        for field in ("UpItemIDList", "ShowItemList", "UpItems"):
+        for field in ("UpList", "UpItemIDList", "ShowItemList", "UpItems"):
             arr = row.get(field)
             if isinstance(arr, list):
                 for el in arr:
@@ -245,6 +255,13 @@ def collect_referenced_item_ids(tables: dict[str, dict[str, dict[str, Any]]]) ->
                     elif isinstance(el, dict) and isinstance(el.get("ItemID"), str):
                         pickups.append(el["ItemID"])
                         add(el["ItemID"], "arc_research")
+        for reward in row.get("ShowRewards") or []:
+            if isinstance(reward, dict) and isinstance(reward.get("ItemID"), str):
+                rid = reward["ItemID"].strip()
+                if rid and rid != "None":
+                    add(rid, "arc_research")
+                    if reward.get("IsUp"):
+                        pickups.append(rid)
         fork_pickups[pool_id] = sorted(set(pickups))
 
     # 5. DropSequence entries for gacha / fork / monopoly
@@ -448,6 +465,125 @@ def load_banner_occurrences(path: Path) -> tuple[list[dict[str, Any]], str]:
     return (occurrences, latest)
 
 
+def build_lottery_character_map(
+    tables: dict[str, dict[str, dict[str, Any]]],
+    en_loc: dict[str, dict[str, str]],
+) -> dict[str, str]:
+    """Derive lowercase lottery/fork banner suffix -> canonical character item_id from NTE_Assets."""
+    slug_to_cid: dict[str, str] = {}
+    illustrate_cids: set[str] = set()
+
+    # 1. Extract canonical pinyin / codename slugs from GachaIllustrate.json (playable gacha characters)
+    for cid, row in sorted(tables["gacha_illustrate"].items()):
+        if not cid.isdigit():
+            continue
+        illustrate_cids.add(cid)
+        icon = row.get("ItemIcon")
+        icon_path = icon.get("AssetPathName", "") if isinstance(icon, dict) else ""
+        icon_tail = icon_path.rsplit("/", 1)[-1].split(".")[0]
+        m = re.match(r"YH_lihui_(?:character|fashionshop)_([A-Za-z0-9]+)", icon_tail, re.I)
+        if m:
+            raw_slug = m.group(1).lower()
+            slug_to_cid.setdefault(raw_slug, cid)
+            stripped = raw_slug.rstrip("0123456789")
+            if stripped:
+                slug_to_cid.setdefault(stripped, cid)
+
+        seq = row.get("CharacterSequence")
+        seq_path = seq.get("AssetPathName", "") if isinstance(seq, dict) else ""
+        seq_tail = seq_path.rsplit("/", 1)[-1].split(".")[0]
+        m2 = re.search(r"getplayer_\d+_([A-Za-z]+?)(?:_all|_sc\d+)?$", seq_tail, re.I)
+        if m2:
+            slug_to_cid.setdefault(m2.group(1).lower(), cid)
+
+    # 2. Extract localized English names (preferring GachaIllustrate playable characters first)
+    name_to_cid: dict[str, str] = {}
+    ordered_chars = sorted(
+        tables["character"].items(),
+        key=lambda kv: (0 if kv[0] in illustrate_cids else 1, kv[0]),
+    )
+    for cid, row in ordered_chars:
+        if not cid.isdigit():
+            continue
+        en_name = resolve_text_ref(row.get("ItemName") or row.get("Name"), en_loc, en_loc)
+        if en_name:
+            clean = re.sub(r"[^a-z0-9]", "", en_name.lower())
+            if clean:
+                name_to_cid.setdefault(clean, cid)
+
+    # 3. Map every ForkLottery_* pool suffix to its character ID (cross-referencing LimitCurrencyID & UpList)
+    resolved: dict[str, str] = {}
+    for cid_slug, cid in slug_to_cid.items():
+        resolved[cid_slug] = cid
+
+    for pool_id, row in sorted(tables["fork_pool"].items()):
+        if not pool_id.startswith("ForkLottery_"):
+            continue
+        suffix = pool_id[len("ForkLottery_") :].lower()
+        candidates: list[str] = [suffix]
+        limit_cur = row.get("LimitCurrencyID")
+        if isinstance(limit_cur, str) and "_" in limit_cur:
+            candidates.append(limit_cur.split("_", 1)[1].lower())
+        for up_item in row.get("UpList") or []:
+            if isinstance(up_item, str) and "_" in up_item:
+                candidates.append(up_item.split("_", 1)[1].lower())
+
+        matched_cid = None
+        for cand in candidates:
+            matched_cid = slug_to_cid.get(cand) or name_to_cid.get(cand)
+            if matched_cid:
+                break
+        if matched_cid:
+            resolved[suffix] = matched_cid
+
+    return dict(sorted(resolved.items()))
+
+
+def build_banner_key_aliases(
+    en_loc: dict[str, dict[str, str]],
+    occurrences: list[dict[str, Any]],
+) -> dict[str, str]:
+    """Derive non-trivial Lottery_* source_id -> ST_Ui banner title key aliases."""
+    st_ui = en_loc.get("ST_Ui", {})
+    kachi_keys = {k for k in st_ui if k.startswith("Lottery_Kachimingcheng_")}
+
+    aliases: dict[str, str] = {}
+    if "Lottery_Kachimingcheng_changzhu" in kachi_keys:
+        aliases["Lottery_Permanent"] = "Lottery_Kachimingcheng_changzhu"
+
+    for occ in occurrences:
+        source_id = occ.get("source_id")
+        if not isinstance(source_id, str) or not source_id.startswith("Lottery_"):
+            continue
+        if source_id in aliases:
+            continue
+        suffix = source_id[len("Lottery_") :]
+        direct = f"Lottery_Kachimingcheng_{suffix.lower()}"
+        if direct in kachi_keys:
+            continue
+        # Match CamelCase initials (e.g. Lottery_AnHunQu -> Lottery_Kachimingcheng_ahq)
+        initials = "".join(ch.lower() for ch in suffix if ch.isupper())
+        if len(initials) >= 2:
+            abbr_key = f"Lottery_Kachimingcheng_{initials}"
+            if abbr_key in kachi_keys:
+                aliases[source_id] = abbr_key
+
+    return dict(sorted(aliases.items()))
+
+
+def next_pack_version(today_str: str, prev_version: str | None) -> str:
+    if not prev_version:
+        return today_str
+    if prev_version == today_str:
+        return f"{today_str}.1"
+    prefix = f"{today_str}."
+    if prev_version.startswith(prefix):
+        tail = prev_version[len(prefix) :]
+        if tail.isdigit():
+            return f"{today_str}.{int(tail) + 1}"
+    return today_str
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build 9-locale NTE dict-pack from Waifus-Grace/NTE_Assets")
     parser.add_argument("--assets-root", type=Path, default=None, help="Local path to NTE_Assets checkout")
@@ -459,10 +595,24 @@ def main() -> int:
         default=DEFAULT_OCCURRENCES_PATH,
         help="External banner-occurrences.json schedule file",
     )
+    parser.add_argument(
+        "--allow-regression",
+        action="store_true",
+        help="Bypass item count regression guard when writing dict-pack",
+    )
     args = parser.parse_args()
 
     if args.assets_root is None and not args.from_github:
         parser.error("Specify either --assets-root or --from-github")
+
+    out_dir: Path = args.out
+    prev_manifest: dict[str, Any] | None = None
+    prev_manifest_path = out_dir / "manifest.json"
+    if prev_manifest_path.exists():
+        try:
+            prev_manifest = json.loads(prev_manifest_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            prev_manifest = None
 
     loader = AssetLoader(args.assets_root, args.from_github)
     print("Loading NTE_Assets DataTables...", file=sys.stderr)
@@ -494,6 +644,22 @@ def main() -> int:
     pool_tags, fork_pickups = collect_referenced_item_ids(raw_tables)
     core_items, item_sources = build_core_items(pool_tags, raw_tables)
     print(f"Resolved {len(core_items)} canonical gacha items.", file=sys.stderr)
+
+    if not args.allow_regression:
+        if len(core_items) < 100:
+            raise RuntimeError(f"Refusing to write dict-pack: only {len(core_items)} items resolved")
+        if prev_manifest and isinstance(prev_manifest.get("item_count"), int):
+            prev_count = prev_manifest["item_count"]
+            if prev_count > 0 and len(core_items) < int(prev_count * 0.8):
+                raise RuntimeError(
+                    f"Refusing to write dict-pack: item_count dropped from {prev_count} to {len(core_items)}"
+                )
+
+    # Load English fallback localization first (needed for character slug & banner alias derivation)
+    en_loc = loader.load_json("Localization/en/game.json") or {}
+    occurrences_list, inferred_game_version = load_banner_occurrences(args.occurrences)
+    lottery_character_map = build_lottery_character_map(raw_tables, en_loc)
+    banner_key_aliases = build_banner_key_aliases(en_loc, occurrences_list)
 
     # Extract Fork UpGuaranteeCnt if uniform
     fork_up_pity = 80
@@ -559,21 +725,18 @@ def main() -> int:
                 "carry_scope": "event_rotation",
             },
         },
+        "lottery_character_map": lottery_character_map,
+        "banner_key_aliases": banner_key_aliases,
         "pools": pools_meta,
         "items": core_items,
     }
 
-    occurrences_list, inferred_game_version = load_banner_occurrences(args.occurrences)
     occurrences_doc = {
         "schema": "nte-banner-occurrences",
         "schema_version": 1,
         "occurrences": occurrences_list,
     }
 
-    # Load English fallback localization first
-    en_loc = loader.load_json("Localization/en/game.json") or {}
-
-    out_dir: Path = args.out
     write_json(out_dir / "core.json", core_doc)
     write_json(out_dir / "banner-occurrences.json", occurrences_doc)
 
@@ -610,6 +773,9 @@ def main() -> int:
                 "name": bare,
                 "prefixed_name": prefixed,
             }
+
+        if not args.allow_regression and len(loc_items) < 100:
+            raise RuntimeError(f"Refusing to write locale {locale}: only {len(loc_items)} localized items")
 
         loc_banners: dict[str, str] = {}
         # Fork pools
@@ -650,11 +816,29 @@ def main() -> int:
 
     now = dt.datetime.now(dt.timezone.utc)
     checksums = {rel: sha256_file(out_dir / rel) for rel in sorted(generated_files)}
+
+    # Preserve pack_version & generated_at when content checksums and metadata are completely unchanged
+    # so scheduled CI runs never emit noisy timestamp-only commits.
+    content_unchanged = (
+        isinstance(prev_manifest, dict)
+        and prev_manifest.get("checksums_sha256") == checksums
+        and prev_manifest.get("game_version") == inferred_game_version
+        and prev_manifest.get("item_count") == len(core_items)
+        and prev_manifest.get("locales") == LOCALES
+    )
+    if content_unchanged and isinstance(prev_manifest, dict):
+        pack_version = str(prev_manifest.get("pack_version") or now.strftime("%Y.%m.%d"))
+        generated_at = str(prev_manifest.get("generated_at") or now.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    else:
+        prev_ver = str(prev_manifest.get("pack_version", "")) if isinstance(prev_manifest, dict) else None
+        pack_version = next_pack_version(now.strftime("%Y.%m.%d"), prev_ver)
+        generated_at = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+
     manifest_doc = {
         "schema": "nte-dict-manifest",
         "schema_version": 1,
-        "pack_version": now.strftime("%Y.%m.%d"),
-        "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "pack_version": pack_version,
+        "generated_at": generated_at,
         "game_version": inferred_game_version,
         "source": "Waifus-Grace/NTE_Assets",
         "locales": LOCALES,
@@ -662,7 +846,11 @@ def main() -> int:
         "checksums_sha256": checksums,
     }
     write_json(out_dir / "manifest.json", manifest_doc)
-    print(f"Done! Wrote dict-pack to {out_dir} ({len(core_items)} items, {len(LOCALES)} locales).", file=sys.stderr)
+    status = "unchanged" if content_unchanged else f"updated to {pack_version}"
+    print(
+        f"Done! Wrote dict-pack to {out_dir} ({len(core_items)} items, {len(LOCALES)} locales, {status}).",
+        file=sys.stderr,
+    )
     return 0
 
 

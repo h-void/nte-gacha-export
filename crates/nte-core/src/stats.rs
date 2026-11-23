@@ -461,8 +461,24 @@ pub fn compute_pool_stats_with_occurrences(
     featured_item_ids: &HashSet<String>,
     occurrences: &[BannerOccurrenceInfo],
 ) -> PoolStats {
-    let rule = rule_for_pool(pool_group);
+    compute_pool_stats_with_rule_and_occurrences(
+        pool_group,
+        records,
+        featured_item_ids,
+        rule_for_pool(pool_group),
+        occurrences,
+    )
+}
 
+/// Computes NTE-accurate statistics for a pool using an explicit `GachaRule` (e.g. from hot-updated
+/// `dict-pack/core.json`) along with banner/rerun phase and monthly segmentation.
+pub fn compute_pool_stats_with_rule_and_occurrences(
+    pool_group: PoolGroup,
+    records: &[GachaRecord],
+    featured_item_ids: &HashSet<String>,
+    rule: GachaRule,
+    occurrences: &[BannerOccurrenceInfo],
+) -> PoolStats {
     let pool_occurrences: Vec<&BannerOccurrenceInfo> = occurrences
         .iter()
         .filter(|o| o.pool_group == pool_group)
@@ -671,6 +687,16 @@ pub fn compute_overview_with_occurrences(
     featured_arc_ids: &HashSet<String>,
     occurrences: &[BannerOccurrenceInfo],
 ) -> ProfileOverview {
+    let empty_rules = BTreeMap::new();
+    compute_overview_with_rules_and_occurrences(doc, featured_arc_ids, &empty_rules, occurrences)
+}
+
+pub fn compute_overview_with_rules_and_occurrences(
+    doc: &GachaDocument,
+    featured_arc_ids: &HashSet<String>,
+    rules_by_pool: &BTreeMap<PoolGroup, GachaRule>,
+    occurrences: &[BannerOccurrenceInfo],
+) -> ProfileOverview {
     let mut pools = BTreeMap::new();
     let mut total_pulls = 0u32;
     let mut total_s_count = 0u32;
@@ -683,7 +709,12 @@ pub fn compute_overview_with_occurrences(
         } else {
             &empty_set
         };
-        let stats = compute_pool_stats_with_occurrences(pg, recs, featured, occurrences);
+        let rule = rules_by_pool
+            .get(&pg)
+            .cloned()
+            .unwrap_or_else(|| rule_for_pool(pg));
+        let stats =
+            compute_pool_stats_with_rule_and_occurrences(pg, recs, featured, rule, occurrences);
         total_pulls += stats.total_pulls;
         total_s_count += stats.s_count;
         pools.insert(pg, stats);

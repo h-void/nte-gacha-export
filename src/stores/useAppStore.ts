@@ -8,6 +8,7 @@ import {
   type ProfileOverview,
   type ProfileSummary,
   backendApi,
+  isTauriRuntime,
 } from "@/api/bridge";
 import i18n, { type LocaleSetting, loadSavedLocaleSetting, resolveUiLocale } from "@/locales/i18n";
 import type { UiLocaleCode } from "@/locales/resources";
@@ -16,6 +17,10 @@ export type NavTab = "dashboard" | "import" | "history" | "settings";
 export type ThemeMode = "dark" | "light";
 
 const ACTIVE_PROFILE_STORAGE_KEY = "nte-active-profile";
+const DICT_URL_STORAGE_KEY = "nte-dict-pack-url";
+const DICT_LAST_AUTO_CHECK_KEY = "nte-dict-last-auto-check";
+const DICT_AUTO_CHECK_TTL_MS = 24 * 60 * 60 * 1000;
+const DICT_UNKNOWN_COOLDOWN_MS = 5 * 60 * 1000;
 
 interface AppStoreState {
   activeTab: NavTab;
@@ -46,6 +51,7 @@ interface AppStoreState {
   bootstrap: () => Promise<void>;
   refreshActiveProfile: () => Promise<void>;
   reloadDictionary: () => Promise<void>;
+  autoSyncDictionary: (reason: "startup" | "unknown_items") => Promise<void>;
   createProfile: (meta: ProfileMeta) => Promise<ProfileMeta>;
   updateProfile: (meta: ProfileMeta) => Promise<ProfileMeta>;
   deleteProfile: (profileId: string) => Promise<void>;
@@ -62,6 +68,8 @@ const emptyRecords: Record<PoolGroup, GachaRecord[]> = {
 };
 
 const requestedIconIds = new Set<string>();
+let dictAutoSyncInFlight = false;
+let lastUnknownDictCheckAt = 0;
 const initialSetting = loadSavedLocaleSetting();
 
 function detectInitialTheme(): ThemeMode {
@@ -82,6 +90,17 @@ function saveActiveProfileId(id: string) {
   if (typeof window !== "undefined") {
     window.localStorage.setItem(ACTIVE_PROFILE_STORAGE_KEY, id);
   }
+}
+
+function hasUnknownMetadataRecords(recordsByPool: Record<PoolGroup, GachaRecord[]>): boolean {
+  for (const list of Object.values(recordsByPool)) {
+    for (const rec of list) {
+      if (rec.rarity === "unknown" || rec.category === "unknown") {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 function collectPrioritizedItemIds(
@@ -202,6 +221,8 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
         allBackups,
       });
       await get().refreshActiveProfile();
+      // Silently check for hot-updated dictionary packs in the background (24h TTL, offline-safe)
+      void get().autoSyncDictionary("startup");
     } catch (err) {
       set({ error: err instanceof Error ? err.message : String(err) });
     } finally {
@@ -238,6 +259,10 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
         recordsByPool,
       });
 
+      if (hasUnknownMetadataRecords(recordsByPool)) {
+        void get().autoSyncDictionary("unknown_items");
+      }
+
       // Lazily fetch & cache official NTE character/Arc avatars for all visible items
       const allIds = collectPrioritizedItemIds(recordsByPool, overview);
       const missing = allIds.filter((id) => !requestedIconIds.has(id));
@@ -272,6 +297,43 @@ export const useAppStore = create<AppStoreState>((set, get) => ({
       await get().refreshActiveProfile();
     } catch (err) {
       set({ error: err instanceof Error ? err.message : String(err) });
+    }
+  },
+
+  autoSyncDictionary: async (reason) => {
+    if (!isTauriRuntime() || dictAutoSyncInFlight) return;
+    const now = Date.now();
+    if (reason === "startup" && typeof window !== "undefined") {
+      const last = Number(window.localStorage.getItem(DICT_LAST_AUTO_CHECK_KEY) || "0");
+      if (Number.isFinite(last) && last > 0 && now - last < DICT_AUTO_CHECK_TTL_MS) {
+        return;
+      }
+    }
+    if (reason === "unknown_items" && now - lastUnknownDictCheckAt < DICT_UNKNOWN_COOLDOWN_MS) {
+      return;
+    }
+
+    dictAutoSyncInFlight = true;
+    if (reason === "unknown_items") {
+      lastUnknownDictCheckAt = now;
+    }
+    try {
+      const customUrl =
+        typeof window !== "undefined"
+          ? window.localStorage.getItem(DICT_URL_STORAGE_KEY)?.trim() || undefined
+          : undefined;
+      const targetUrl = customUrl || get().appInfo?.default_dict_url;
+      const res = await backendApi.updateDictPackOnline(targetUrl, false);
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem(DICT_LAST_AUTO_CHECK_KEY, String(now));
+      }
+      if (!res.already_up_to_date) {
+        await get().reloadDictionary();
+      }
+    } catch {
+      // Offline-first: ignore silent background sync errors gracefully
+    } finally {
+      dictAutoSyncInFlight = false;
     }
   },
 

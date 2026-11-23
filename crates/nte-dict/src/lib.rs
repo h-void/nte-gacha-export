@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs;
 use std::path::{Component, Path};
 
-use nte_core::{BannerOccurrenceInfo, ItemCategory, PoolGroup, Rarity};
+use nte_core::{BannerOccurrenceInfo, GachaRule, ItemCategory, PoolGroup, Rarity, rule_for_pool};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
@@ -123,6 +123,12 @@ pub struct PoolMeta {
 pub struct CoreDocument {
     pub schema: String,
     pub schema_version: u32,
+    #[serde(default)]
+    pub gacha_rules: BTreeMap<String, GachaRule>,
+    #[serde(default)]
+    pub lottery_character_map: BTreeMap<String, String>,
+    #[serde(default)]
+    pub banner_key_aliases: BTreeMap<String, String>,
     pub pools: BTreeMap<String, PoolMeta>,
     pub items: BTreeMap<String, CoreItemMeta>,
 }
@@ -135,6 +141,10 @@ pub struct BannerOccurrence {
     pub active_from: Option<String>,
     pub active_until: Option<String>,
     pub version: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub featured_item_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub banner_key: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -182,6 +192,27 @@ fn validate_rel_path(rel: &str) -> Result<(), DictError> {
         }
     }
     Ok(())
+}
+
+/// Compares dotted numeric pack versions (e.g. `2026.11.22.1 > 2026.11.22`,
+/// `2026.11.22.10 > 2026.11.22.2`).
+pub fn compare_pack_versions(a: &str, b: &str) -> std::cmp::Ordering {
+    let parse = |s: &str| -> Vec<u32> {
+        s.split('.')
+            .map(|p| p.trim().parse::<u32>().unwrap_or(0))
+            .collect()
+    };
+    let pa = parse(a);
+    let pb = parse(b);
+    let len = pa.len().max(pb.len());
+    for i in 0..len {
+        let va = pa.get(i).copied().unwrap_or(0);
+        let vb = pb.get(i).copied().unwrap_or(0);
+        if va != vb {
+            return va.cmp(&vb);
+        }
+    }
+    a.cmp(b)
 }
 
 impl DictPack {
@@ -283,7 +314,8 @@ impl DictPack {
         let bundled = Self::load_bundled()?;
         if local_dir.join("manifest.json").exists()
             && let Ok(local) = Self::load_from_dir(local_dir)
-            && local.manifest.pack_version >= bundled.manifest.pack_version
+            && compare_pack_versions(&local.manifest.pack_version, &bundled.manifest.pack_version)
+                .is_ge()
         {
             return Ok(local);
         }
@@ -488,46 +520,89 @@ impl DictPack {
         out
     }
 
-    fn resolve_lottery_banner_key(&self, source_id: &str) -> Option<String> {
-        let en_banners = self.locales.get("en").map(|d| &d.banners);
-        let candidate = match source_id {
-            "Lottery_Permanent" => Some("Lottery_Kachimingcheng_changzhu".to_string()),
-            "Lottery_AnHunQu" => Some("Lottery_Kachimingcheng_ahq".to_string()),
-            _ => source_id
-                .strip_prefix("Lottery_")
-                .map(|suffix| format!("Lottery_Kachimingcheng_{}", suffix.to_ascii_lowercase())),
-        };
-        if let Some(key) = candidate
-            && en_banners.is_some_and(|b| b.contains_key(&key))
-        {
-            return Some(key);
+    /// Resolves effective `GachaRule` per pool group, preferring hot-updatable rules from
+    /// `core.json` and falling back to built-in `nte_core::rule_for_pool` defaults.
+    pub fn rules_by_pool(&self) -> BTreeMap<PoolGroup, GachaRule> {
+        let mut out: BTreeMap<PoolGroup, GachaRule> = PoolGroup::ALL
+            .into_iter()
+            .map(|pg| (pg, rule_for_pool(pg)))
+            .collect();
+        for rule in self.core.gacha_rules.values() {
+            out.insert(rule.pool_group, rule.clone());
         }
+        out
+    }
+
+    fn resolve_lottery_banner_key(&self, occ: &BannerOccurrence) -> Option<String> {
+        let en_banners = self.locales.get("en").map(|d| &d.banners);
+        if let Some(explicit) = occ.banner_key.as_deref().filter(|s| !s.is_empty()) {
+            return Some(explicit.to_string());
+        }
+
+        let source_id = occ.source_id.as_str();
+        if let Some(alias) = self.core.banner_key_aliases.get(source_id)
+            && en_banners.is_some_and(|b| b.contains_key(alias))
+        {
+            return Some(alias.clone());
+        }
+
+        if let Some(suffix) = source_id.strip_prefix("Lottery_") {
+            let direct = format!("Lottery_Kachimingcheng_{}", suffix.to_ascii_lowercase());
+            if en_banners.is_some_and(|b| b.contains_key(&direct)) {
+                return Some(direct);
+            }
+            // CamelCase initials fallback (e.g. Lottery_AnHunQu -> Lottery_Kachimingcheng_ahq)
+            let initials: String = suffix
+                .chars()
+                .filter(|c| c.is_ascii_uppercase())
+                .map(|c| c.to_ascii_lowercase())
+                .collect();
+            if initials.len() >= 2 {
+                let abbr = format!("Lottery_Kachimingcheng_{initials}");
+                if en_banners.is_some_and(|b| b.contains_key(&abbr)) {
+                    return Some(abbr);
+                }
+            }
+        }
+
         if en_banners.is_some_and(|b| b.contains_key(source_id)) {
             return Some(source_id.to_string());
         }
         None
     }
 
-    fn resolve_featured_character_id(source_id: &str) -> Option<String> {
-        let suffix = source_id
+    fn resolve_featured_character_id(&self, occ: &BannerOccurrence) -> Option<String> {
+        if let Some(explicit) = occ.featured_item_id.as_deref().filter(|s| !s.is_empty()) {
+            return Some(explicit.to_string());
+        }
+        let suffix = occ
+            .source_id
             .strip_prefix("Lottery_")
-            .or_else(|| source_id.strip_prefix("ForkLottery_"))?;
-        let id = match suffix.to_ascii_lowercase().as_str() {
-            "nanali" => "1010",
-            "kaesi" => "1071",
-            "anhunqu" => "1004",
-            "xun" => "1052",
-            "zhenhong" => "1076",
-            "yiluoyi" => "1075",
-            "canhong" => "1036",
-            "lingke" => "1072",
-            "heiyu" => "1042",
-            "mingyin" => "1057",
-            "yeermu" => "1090",
-            "exe" => "1074",
-            _ => return None,
-        };
-        Some(id.to_string())
+            .or_else(|| occ.source_id.strip_prefix("ForkLottery_"))?;
+        let lower = suffix.to_ascii_lowercase();
+        if let Some(id) = self.core.lottery_character_map.get(&lower) {
+            return Some(id.clone());
+        }
+        // Fallback: match against English character names in the loaded dict-pack
+        if let Some(en) = self.locales.get("en") {
+            for (item_id, meta) in &self.core.items {
+                if meta.category != ItemCategory::Character {
+                    continue;
+                }
+                if let Some(loc_item) = en.items.get(item_id) {
+                    let normalized: String = loc_item
+                        .name
+                        .chars()
+                        .filter(char::is_ascii_alphanumeric)
+                        .map(|c| c.to_ascii_lowercase())
+                        .collect();
+                    if normalized == lower {
+                        return Some(item_id.clone());
+                    }
+                }
+            }
+        }
+        None
     }
 
     /// Resolves chronological banner occurrences (including computed debut/rerun `run_number`
@@ -567,8 +642,8 @@ impl DictPack {
                 *c += 1;
                 *c
             };
-            let featured_item_id = Self::resolve_featured_character_id(&occ.source_id);
-            let banner_key = self.resolve_lottery_banner_key(&occ.source_id);
+            let featured_item_id = self.resolve_featured_character_id(occ);
+            let banner_key = self.resolve_lottery_banner_key(occ);
 
             out.push(BannerOccurrenceInfo {
                 occurrence_id: occ.occurrence_id.clone(),
@@ -758,6 +833,78 @@ mod tests {
         assert_eq!(
             zh_banners.get("ForkLottery_Zhenhong").map(String::as_str),
             Some("决意特刊")
+        );
+
+        // Verify ForkLottery pickup_item_ids are populated automatically from NTE_Assets UpList
+        let featured_arcs = pack.featured_arc_ids();
+        assert!(featured_arcs.contains("fork_TigerTally"));
+        assert!(featured_arcs.contains("fork_exe"));
+        assert!(featured_arcs.len() >= 12);
+
+        // Verify all scheduled limited character banners resolve featured_item_id purely from core.json
+        for occ in infos
+            .iter()
+            .filter(|o| o.pool_group == PoolGroup::LimitedCharacter)
+        {
+            assert!(
+                occ.featured_item_id.is_some(),
+                "missing featured_item_id for {}",
+                occ.occurrence_id
+            );
+        }
+    }
+
+    #[test]
+    fn data_driven_future_character_and_hot_updated_rules_require_no_code_changes() {
+        assert!(compare_pack_versions("2026.11.23.1", "2026.11.23").is_gt());
+        assert!(compare_pack_versions("2026.11.23.10", "2026.11.23.2").is_gt());
+
+        let mut pack = DictPack::load_bundled().unwrap();
+        pack.core
+            .lottery_character_map
+            .insert("futurehero".to_string(), "1999".to_string());
+        pack.core.banner_key_aliases.insert(
+            "Lottery_FutureHero".to_string(),
+            "Lottery_Kachimingcheng_fh".to_string(),
+        );
+        if let Some(en) = pack.locales.get_mut("en") {
+            en.banners.insert(
+                "Lottery_Kachimingcheng_fh".to_string(),
+                "Future Horizon".to_string(),
+            );
+        }
+        pack.occurrences.occurrences.push(BannerOccurrence {
+            occurrence_id: "Lottery_FutureHero@2027-01".to_string(),
+            source_id: "Lottery_FutureHero".to_string(),
+            pool_group: PoolGroup::LimitedCharacter,
+            active_from: Some("2027-01-01 06:00:00".to_string()),
+            active_until: Some("2027-01-22 06:00:00".to_string()),
+            version: "2.0".to_string(),
+            featured_item_id: None,
+            banner_key: None,
+        });
+
+        let infos = pack.occurrence_infos();
+        let future = infos
+            .iter()
+            .find(|o| o.occurrence_id == "Lottery_FutureHero@2027-01")
+            .expect("future banner should be emitted");
+        assert_eq!(future.featured_item_id.as_deref(), Some("1999"));
+        assert_eq!(
+            future.banner_key.as_deref(),
+            Some("Lottery_Kachimingcheng_fh")
+        );
+
+        // Hot-updated gacha_rules in core.json override built-in defaults
+        if let Some(rule) = pack.core.gacha_rules.get_mut("monopoly_limited") {
+            rule.hard_pity_s = 80;
+        }
+        let rules = pack.rules_by_pool();
+        assert_eq!(
+            rules
+                .get(&PoolGroup::LimitedCharacter)
+                .map(|r| r.hard_pity_s),
+            Some(80)
         );
     }
 }

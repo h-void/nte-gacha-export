@@ -12,5 +12,7 @@ pub use rules::{GachaRule, rule_for_pool};
 pub use stats::{
     BannerOccurrenceInfo, BannerSegmentBannerRef, BannerSegmentStats, FiveStarHit, PityBucket,
     PoolStats, ProfileOverview, build_pity_distribution, compute_overview,
-    compute_overview_with_occurrences, compute_pool_stats, compute_pool_stats_with_occurrences,
+    compute_overview_with_occurrences, compute_overview_with_rules_and_occurrences,
+    compute_pool_stats, compute_pool_stats_with_occurrences,
+    compute_pool_stats_with_rule_and_occurrences,
 };
