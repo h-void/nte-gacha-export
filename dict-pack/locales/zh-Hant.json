@@ -4,10 +4,13 @@
     "ForkLottery_Canhong": "攝心特刊",
     "ForkLottery_Exe": "密鑰特刊",
     "ForkLottery_HeiYu": "棲羽特刊",
+    "ForkLottery_Huili": "花礼特刊",
     "ForkLottery_Kaesi": "追獵特刊",
     "ForkLottery_LingKe": "萬籟特刊",
     "ForkLottery_MingYin": "日月星特刊",
     "ForkLottery_Nanali": "猛虎特刊",
+    "ForkLottery_Nixia": "终局特刊",
+    "ForkLottery_Select": "<!>自选特刊",
     "ForkLottery_Xun": "名月特刊",
     "ForkLottery_YeErMu": "回音特刊",
     "ForkLottery_Yiluoyi": "啟門特刊",
@@ -79,6 +82,10 @@
       "name": "黑羽",
       "prefixed_name": "角色·黑羽"
     },
+    "1044": {
+      "name": "绘莉",
+      "prefixed_name": "角色·绘莉"
+    },
     "1046": {
       "name": "「零」",
       "prefixed_name": "角色·「零」"
@@ -135,6 +142,10 @@
       "name": "真紅",
       "prefixed_name": "角色·真紅"
     },
+    "1078": {
+      "name": "妮夏",
+      "prefixed_name": "角色·妮夏"
+    },
     "1090": {
       "name": "曳爾沐",
       "prefixed_name": "角色·曳爾沐"
@@ -147,9 +158,17 @@
       "name": "流動占卜屋",
       "prefixed_name": "道具·流動占卜屋"
     },
+    "BigWorldFurniture_Tower_001": {
+      "name": "星誕樹",
+      "prefixed_name": "道具·星誕樹"
+    },
     "BussinessCard_MangHe_005": {
       "name": "康莊大道",
       "prefixed_name": "道具·康莊大道"
+    },
+    "BussinessCard_MangHe_006": {
+      "name": "悠闲之旅",
+      "prefixed_name": "道具·悠闲之旅"
     },
     "BussinessCard_MangHe_bsj": {
       "name": "賽道掠影",
@@ -219,6 +238,10 @@
       "name": "預兆鳥",
       "prefixed_name": "時裝·預兆鳥"
     },
+    "Fashion_Glide_1044": {
+      "name": "糖霜云迹",
+      "prefixed_name": "時裝·糖霜云迹"
+    },
     "Fashion_Glide_1052": {
       "name": "幽蘭",
       "prefixed_name": "時裝·幽蘭"
@@ -247,6 +270,10 @@
       "name": "蔽日之影",
       "prefixed_name": "時裝·蔽日之影"
     },
+    "Fashion_Glide_1078": {
+      "name": "发散思维",
+      "prefixed_name": "時裝·发散思维"
+    },
     "Fashion_Glide_1090": {
       "name": "出遊浮標",
       "prefixed_name": "時裝·出遊浮標"
@@ -274,6 +301,10 @@
     "Fashion_character_1042_02": {
       "name": "紅與黑",
       "prefixed_name": "時裝·紅與黑"
+    },
+    "Fashion_character_1044_01": {
+      "name": "鸢尾协奏",
+      "prefixed_name": "時裝·鸢尾协奏"
     },
     "Fashion_character_1051_07": {
       "name": "最佳拍檔",
@@ -307,61 +338,73 @@
       "name": "地海高校生",
       "prefixed_name": "時裝·地海高校生"
     },
+    "Fashion_character_1078_02": {
+      "name": "山黛月波",
+      "prefixed_name": "時裝·山黛月波"
+    },
     "Fashion_character_1090_02": {
       "name": "花海追想",
       "prefixed_name": "時裝·花海追想"
     },
     "Fashion_vehicleSkin_1052_V016": {
-      "name": "Golden Breeze - Livery",
-      "prefixed_name": "道具·Golden Breeze - Livery"
+      "name": "金风迎客来-涂装",
+      "prefixed_name": "道具·金风迎客来-涂装"
     },
     "Fashion_vehicle_1004_V021": {
-      "name": "Ketchup Cruise - Livery",
-      "prefixed_name": "改裝件·Ketchup Cruise - Livery"
+      "name": "番茄酱巡航-涂装",
+      "prefixed_name": "改裝件·番茄酱巡航-涂装"
     },
     "Fashion_vehicle_1010_V008": {
-      "name": "Tiger Incoming! - Livery",
-      "prefixed_name": "改裝件·Tiger Incoming! - Livery"
+      "name": "萌虎来袭-涂装",
+      "prefixed_name": "改裝件·萌虎来袭-涂装"
     },
     "Fashion_vehicle_1036_V043": {
-      "name": "Sandy Mirage - Livery",
-      "prefixed_name": "改裝件·Sandy Mirage - Livery"
+      "name": "白沙幻境-涂装",
+      "prefixed_name": "改裝件·白沙幻境-涂装"
     },
     "Fashion_vehicle_1042_V013": {
-      "name": "Nightplume - Livery",
-      "prefixed_name": "改裝件·Nightplume - Livery"
+      "name": "夜色飞羽-涂装",
+      "prefixed_name": "改裝件·夜色飞羽-涂装"
+    },
+    "Fashion_vehicle_1044_V031a": {
+      "name": "世界第一❤绘莉殿下-涂装",
+      "prefixed_name": "改裝件·世界第一❤绘莉殿下-涂装"
     },
     "Fashion_vehicle_1052_V024": {
-      "name": "Autumn Haze - Livery",
-      "prefixed_name": "改裝件·Autumn Haze - Livery"
+      "name": "秋色残影-涂装",
+      "prefixed_name": "改裝件·秋色残影-涂装"
     },
     "Fashion_vehicle_1057_V013": {
-      "name": "Starbeat Rush - Livery",
-      "prefixed_name": "改裝件·Starbeat Rush - Livery"
+      "name": "音速流星-涂装",
+      "prefixed_name": "改裝件·音速流星-涂装"
     },
     "Fashion_vehicle_1071_V010": {
-      "name": "Hound Blitz - Livery",
-      "prefixed_name": "改裝件·Hound Blitz - Livery"
+      "name": "猎犬奔袭-涂装",
+      "prefixed_name": "改裝件·猎犬奔袭-涂装"
     },
     "Fashion_vehicle_1072_V013": {
-      "name": "Turbo Linko Set",
-      "prefixed_name": "改裝件·Turbo Linko Set"
+      "name": "高速运转的灵可-套装",
+      "prefixed_name": "改裝件·高速运转的灵可-套装"
     },
     "Fashion_vehicle_1074_V060b": {
-      "name": "executer - Livery",
-      "prefixed_name": "改裝件·executer - Livery"
+      "name": "executer-涂装",
+      "prefixed_name": "改裝件·executer-涂装"
     },
     "Fashion_vehicle_1075_V006": {
-      "name": "Three's Company - Livery",
-      "prefixed_name": "改裝件·Three's Company - Livery"
+      "name": "我们仨-涂装",
+      "prefixed_name": "改裝件·我们仨-涂装"
     },
     "Fashion_vehicle_1076_V024": {
-      "name": "Hidden Dragon - Livery",
-      "prefixed_name": "改裝件·Hidden Dragon - Livery"
+      "name": "赤炎龙影-涂装",
+      "prefixed_name": "改裝件·赤炎龙影-涂装"
+    },
+    "Fashion_vehicle_1078_V027": {
+      "name": "魅影幽火-涂装",
+      "prefixed_name": "改裝件·魅影幽火-涂装"
     },
     "Fashion_vehicle_1090_V060a": {
-      "name": "+Friend & Rescue+ - Livery",
-      "prefixed_name": "改裝件·+Friend & Rescue+ - Livery"
+      "name": "+友情急救中心+-涂装",
+      "prefixed_name": "改裝件·+友情急救中心+-涂装"
     },
     "Fons": {
       "name": "方斯",
@@ -370,6 +413,10 @@
     "Frame_MangHe_005": {
       "name": "問道",
       "prefixed_name": "道具·問道"
+    },
+    "Frame_MangHe_006": {
+      "name": "梦幻游记",
+      "prefixed_name": "道具·梦幻游记"
     },
     "Frame_MangHe_bsj": {
       "name": "怦然瞬間",
@@ -508,20 +555,28 @@
       "prefixed_name": "Tide"
     },
     "Vehicle045_Skin_3": {
-      "name": "Caution: Graffiti! - Livery",
-      "prefixed_name": "道具·Caution: Graffiti! - Livery"
+      "name": "小心涂鸦-涂装",
+      "prefixed_name": "道具·小心涂鸦-涂装"
+    },
+    "Vehicle054": {
+      "name": "OFFLINE",
+      "prefixed_name": "OFFLINE"
+    },
+    "Vehicle059": {
+      "name": "奇迹花车",
+      "prefixed_name": "奇迹花车"
     },
     "WeaponGacha": {
       "name": "三重鑰匙",
       "prefixed_name": "道具·三重鑰匙"
     },
     "WheelMark_10": {
-      "name": "Hyperflame",
-      "prefixed_name": "道具·Hyperflame"
+      "name": "拟真态火焰",
+      "prefixed_name": "道具·拟真态火焰"
     },
     "WheelSmoke_10": {
-      "name": "Neonbula",
-      "prefixed_name": "道具·Neonbula"
+      "name": "霓虹域界",
+      "prefixed_name": "道具·霓虹域界"
     },
     "fork_Arachne": {
       "name": "永恆圓舞曲",
@@ -643,6 +698,10 @@
       "name": "危險遊戲",
       "prefixed_name": "弧盤·危險遊戲"
     },
+    "fork_ellie": {
+      "name": "花匣剧场",
+      "prefixed_name": "弧盤·花匣剧场"
+    },
     "fork_elyms": {
       "name": "靜候彩鈴",
       "prefixed_name": "弧盤·靜候彩鈴"
@@ -678,6 +737,10 @@
     "fork_moon": {
       "name": "「銀河暫留」",
       "prefixed_name": "弧盤·「銀河暫留」"
+    },
+    "fork_nitsa": {
+      "name": "e8=Q#",
+      "prefixed_name": "弧盤·e8=Q#"
     },
     "fork_nonos": {
       "name": "成功的第一步",
@@ -752,16 +815,20 @@
       "prefixed_name": "Draco"
     },
     "vehicle045": {
-      "name": "Iron Ogre",
-      "prefixed_name": "Iron Ogre"
+      "name": "「坦途」",
+      "prefixed_name": "「坦途」"
     },
     "vehicle047": {
-      "name": "Prototype Land Overlord 001",
-      "prefixed_name": "Prototype Land Overlord 001"
+      "name": "「试作型陆地霸者001」",
+      "prefixed_name": "「试作型陆地霸者001」"
     },
     "weeklycloneboss_selectbox_02": {
       "name": "異象巡禮材料自選箱",
       "prefixed_name": "道具·異象巡禮材料自選箱"
+    },
+    "weeklycloneboss_selectbox_04": {
+      "name": "异象巡礼材料自选箱Ⅲ",
+      "prefixed_name": "道具·异象巡礼材料自选箱Ⅲ"
     }
   },
   "labels": {

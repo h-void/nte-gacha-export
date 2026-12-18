@@ -150,6 +150,14 @@
       ],
       "rarity": "S"
     },
+    "1044": {
+      "category": "character",
+      "icon": "UI_Icon/Appearance/1044/Fashion_1044_0/256_Fashion_1044_0.png",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
     "1046": {
       "category": "character",
       "icon": "UI_Icon/AvatarImage/256/player_046_256.png",
@@ -262,6 +270,14 @@
       ],
       "rarity": "S"
     },
+    "1078": {
+      "category": "character",
+      "icon": "UI_Icon/Appearance/1078/Fashion_1078_0/256_Fashion_1078_0.png",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
     "1090": {
       "category": "character",
       "icon": "UI_Icon/Appearance/1090/Fashion_1090_0/256_Fashion_1090_0.png",
@@ -294,9 +310,25 @@
       ],
       "rarity": "S"
     },
+    "BigWorldFurniture_Tower_001": {
+      "category": "item",
+      "icon": "UI_Icon/Item/BigWorldFurniture_Tower_001_256.png",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
     "BussinessCard_MangHe_005": {
       "category": "item",
       "icon": "UI_Icon/Item/PlayerCard/YH_UI_bg_card_show_strip_67_256.png",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "BussinessCard_MangHe_006": {
+      "category": "item",
+      "icon": "UI_Icon/Item/PlayerCard/YH_UI_bg_card_manghe06_256.png",
       "pool_tags": [
         "mystery_box"
       ],
@@ -439,6 +471,14 @@
       ],
       "rarity": "A"
     },
+    "Fashion_Glide_1044": {
+      "category": "outfit",
+      "icon": "UI_Icon/Appearance/1044/Fashion_Glide_1044/432_Fashion_Glide_1044.png",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
     "Fashion_Glide_1052": {
       "category": "outfit",
       "icon": "UI/Appearance/Glider/Fashion_Glide_1052.png",
@@ -495,6 +535,14 @@
       ],
       "rarity": "A"
     },
+    "Fashion_Glide_1078": {
+      "category": "outfit",
+      "icon": "UI_Icon/Appearance/1078/Fashion_Glide_1078/432_Fashion_Glide_1078.png",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "A"
+    },
     "Fashion_Glide_1090": {
       "category": "outfit",
       "icon": "UI_Icon/Appearance/1090/Fashion_Glide_1090/432_Fashion_Glide_1090.png",
@@ -546,6 +594,14 @@
     "Fashion_character_1042_02": {
       "category": "outfit",
       "icon": "UI_Icon/AvatarImage/256/player_heiyu2_256.png",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_character_1044_01": {
+      "category": "outfit",
+      "icon": "UI_Icon/Appearance/1044/Fashion_1044_1/256_Fashion_1044_1.png",
       "pool_tags": [
         "monopoly"
       ],
@@ -615,6 +671,14 @@
       ],
       "rarity": "S"
     },
+    "Fashion_character_1078_02": {
+      "category": "outfit",
+      "icon": "UI_Icon/Appearance/1078/Fashion_1078_2/256_Fashion_1078_2.png",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
     "Fashion_character_1090_02": {
       "category": "outfit",
       "icon": "UI_Icon/Appearance/1090/Fashion_1090_2/256_Fashion_1090_2.png",
@@ -658,6 +722,14 @@
     "Fashion_vehicle_1042_V013": {
       "category": "vehicle_module",
       "icon": "UI_Icon/Item/Fashion_vehicle_1042_V013.png",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
+    "Fashion_vehicle_1044_V031a": {
+      "category": "vehicle_module",
+      "icon": "UI_Icon/Appearance/1044/Fashion_Vehicle_1044/256_Fashion_Vehicle_1044.png",
       "pool_tags": [
         "monopoly"
       ],
@@ -719,6 +791,14 @@
       ],
       "rarity": "S"
     },
+    "Fashion_vehicle_1078_V027": {
+      "category": "vehicle_module",
+      "icon": "UI_Icon/Appearance/1078/Fashion_Vehicle_1078/256_Fashion_Vehicle_1078.png",
+      "pool_tags": [
+        "monopoly"
+      ],
+      "rarity": "S"
+    },
     "Fashion_vehicle_1090_V060a": {
       "category": "vehicle_module",
       "icon": "UI_Icon/Appearance/1090/Fashion_Vehicle_1090/256_Fashion_Vehicle_1090.png",
@@ -738,6 +818,14 @@
     "Frame_MangHe_005": {
       "category": "item",
       "icon": "UI_Icon/Item/UI_IMG_Frame_MangHe_005_256.png",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Frame_MangHe_006": {
+      "category": "item",
+      "icon": "UI_Icon/Item/UI_IMG_Frame_MangHe_006_256.png",
       "pool_tags": [
         "mystery_box"
       ],
@@ -1023,6 +1111,22 @@
       ],
       "rarity": "S"
     },
+    "Vehicle054": {
+      "category": "vehicle",
+      "icon": "UI_Icon/Item/YH_UI_CarCard38.png",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
+    "Vehicle059": {
+      "category": "vehicle",
+      "icon": "UI_Icon/Item/YH_UI_car_ICON39.png",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
+    },
     "WeaponGacha": {
       "category": "item",
       "icon": "UI_Icon/Item/YH_UI_item_triblekey.png",
@@ -1299,6 +1403,14 @@
       ],
       "rarity": "B"
     },
+    "fork_ellie": {
+      "category": "arc",
+      "icon": "UI_Icon/Fork/fork_ellie_256.png",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
     "fork_elyms": {
       "category": "arc",
       "icon": "UI_Icon/Fork/fork_elyms_256.png",
@@ -1372,6 +1484,14 @@
     "fork_moon": {
       "category": "arc",
       "icon": "UI_Icon/Fork/fork_moon_256.png",
+      "pool_tags": [
+        "arc_research"
+      ],
+      "rarity": "S"
+    },
+    "fork_nitsa": {
+      "category": "arc",
+      "icon": "UI_Icon/Fork/fork_nitsa_256.png",
       "pool_tags": [
         "arc_research"
       ],
@@ -1554,12 +1674,20 @@
         "mystery_box"
       ],
       "rarity": "S"
+    },
+    "weeklycloneboss_selectbox_04": {
+      "category": "item",
+      "icon": "UI_Icon/Item/treasure.png",
+      "pool_tags": [
+        "mystery_box"
+      ],
+      "rarity": "S"
     }
   },
   "lottery_character_map": {
     "adele": "1033",
     "aidejia": "1021",
-    "akane": "1057",
+    "akane": "1044",
     "anhunqu": "1004",
     "baizhang": "1023",
     "blackbird": "1042",
@@ -1590,10 +1718,13 @@
     "mitsuki": "1070",
     "nanali": "1010",
     "nanally": "1010",
+    "nitsa": "1078",
+    "nixia": "1078",
     "oneir": "1075",
     "rabbit": "1073",
     "radio": "1072",
     "sagiri": "1003",
+    "select": "1074",
     "shinku": "1076",
     "xiaozhi": "1073",
     "xun": "1052",
@@ -1640,6 +1771,13 @@
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"
     },
+    "ForkLottery_Huili": {
+      "pickup_item_ids": [
+        "fork_ellie"
+      ],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
     "ForkLottery_Kaesi": {
       "pickup_item_ids": [
         "fork_GoldWool"
@@ -1664,6 +1802,20 @@
     "ForkLottery_Nanali": {
       "pickup_item_ids": [
         "fork_TigerTally"
+      ],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_Nixia": {
+      "pickup_item_ids": [
+        "fork_nitsa"
+      ],
+      "pool_group": "arc_research",
+      "rule_id": "fork_lottery_s"
+    },
+    "ForkLottery_Select": {
+      "pickup_item_ids": [
+        "fork_exe"
       ],
       "pool_group": "arc_research",
       "rule_id": "fork_lottery_s"

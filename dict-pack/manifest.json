@@ -1,20 +1,20 @@
 {
   "checksums_sha256": {
     "banner-occurrences.json": "397be5f6c18841a8ce58ed80f68cb2759fec038d2250f7ca109fb0130c068a96",
-    "core.json": "4fa21095fc0e9b7bc276ec1cda16e6001c1f0a7c7b6a1fe6c7ae373aefb5adca",
-    "locales/de.json": "e7ca4bcd905ba7fc4f46d390737f65c5a966f0302a45dcb6f923ebf7a4527856",
-    "locales/en.json": "a40c33ce12f3d7c602b93ab467f82abad2dfe7ca6b0e23d76369f75e9921f213",
-    "locales/es.json": "29f04fba0ba01632c83861614b8f49cc2c7153b2ce66a58e5fc72ffa0bea378e",
-    "locales/fr.json": "7bb5c173c7ed1be65c9c9678a5e98c050ea1980db789c0a4be724ef4e5a7efd8",
-    "locales/ja.json": "1f987758c483821b24d5e761cfddb2c936b49dd02eaafafeeaa04bc28de6068a",
-    "locales/ko.json": "662f72a4be44190361895cb728f9368d726f485159e1600aefe76aa2e413b353",
-    "locales/ru.json": "244c2fd0db13cac9c119289540935d42bb7742265b6fd89d1641f1df505282fd",
-    "locales/zh-Hans.json": "9079dd96b3593454f3c116a334baf4ebe8d7751dc1d9800d5a8070c3c8b9df72",
-    "locales/zh-Hant.json": "94d6fb7e94aab1a88cc6bba8baca137ae8434139f0e73566ef9e12350886794b"
+    "core.json": "98f7db153979752ec1d8668b517743838742f0fb9ab9e17349672c9c077b7866",
+    "locales/de.json": "60e2fc9a54448db00c01377ed802e5295b90a9316abe4b57f5ea2277baab4850",
+    "locales/en.json": "800f1f33826740f639b73bbd0c4171ee98b2ced6c67432915aa1c5ea399198af",
+    "locales/es.json": "fb0f7ab6a08606eaea2d0a07709c8fadeae4ec2c972db80b3d4a120c8f357515",
+    "locales/fr.json": "587d1b741e0bd219ab5aa3670c759adf7bed775208baad4ec36709a817f8c811",
+    "locales/ja.json": "1781ab6dfed7607f84e02c686b8ee024ee102e6b6773a7e2513d1b227419f822",
+    "locales/ko.json": "0e8195740663302b7890803935a435f19d80ea0c6726579f5877e3f5ed0af324",
+    "locales/ru.json": "a4d6c4760ac6671f724ec18f83b4dc21cb1ec340eec3ec3e2d94b3e0a639cce0",
+    "locales/zh-Hans.json": "a5dbdf7d65adac614bf2fa1245d35ed09f97906914764004ab090c716c2260ea",
+    "locales/zh-Hant.json": "e0002833986c7c81f5ef59d36f3b941687993d8bd98ac5672db9510eee79c051"
   },
   "game_version": "1.5",
-  "generated_at": "2026-11-23T03:47:09Z",
-  "item_count": 185,
+  "generated_at": "2026-12-18T10:10:40Z",
+  "item_count": 201,
   "locales": [
     "de",
     "en",
@@ -26,7 +26,7 @@
     "zh-Hans",
     "zh-Hant"
   ],
-  "pack_version": "2026.11.23",
+  "pack_version": "2026.12.18",
   "schema": "nte-dict-manifest",
   "schema_version": 1,
   "source": "Waifus-Grace/NTE_Assets"

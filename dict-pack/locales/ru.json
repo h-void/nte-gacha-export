@@ -1,13 +1,16 @@
 {
   "banners": {
-    "ForkLottery_AnHunQu": "Спецвыпуск «Ноктюрн»",
+    "ForkLottery_AnHunQu": "Спецвыпуск «Сумерки»",
     "ForkLottery_Canhong": "Спецвыпуск «Зачарование»",
     "ForkLottery_Exe": "Спецвыпуск «Шифрование»",
     "ForkLottery_HeiYu": "Спецвыпуск «Гнездовое перо»",
+    "ForkLottery_Huili": "花礼特刊",
     "ForkLottery_Kaesi": "Спецвыпуск «Погоня»",
     "ForkLottery_LingKe": "Спецвыпуск «Симфония»",
     "ForkLottery_MingYin": "Спецвыпуск «Небосвод»",
     "ForkLottery_Nanali": "Спецвыпуск «Тигр»",
+    "ForkLottery_Nixia": "终局特刊",
+    "ForkLottery_Select": "<!>自选特刊",
     "ForkLottery_Xun": "Спецвыпуск «Сияющая луна»",
     "ForkLottery_YeErMu": "Спецвыпуск «Эхо»",
     "ForkLottery_Yiluoyi": "Спецвыпуск «Врата грёз»",
@@ -79,6 +82,10 @@
       "name": "Блэкбёрд",
       "prefixed_name": "Персонаж·Блэкбёрд"
     },
+    "1044": {
+      "name": "绘莉",
+      "prefixed_name": "Персонаж·绘莉"
+    },
     "1046": {
       "name": "Ноль",
       "prefixed_name": "Персонаж·Ноль"
@@ -135,6 +142,10 @@
       "name": "Шинку",
       "prefixed_name": "Персонаж·Шинку"
     },
+    "1078": {
+      "name": "妮夏",
+      "prefixed_name": "Персонаж·妮夏"
+    },
     "1090": {
       "name": "Элимс",
       "prefixed_name": "Персонаж·Элимс"
@@ -147,9 +158,17 @@
       "name": "Переносной дом предсказаний",
       "prefixed_name": "Предмет·Переносной дом предсказаний"
     },
+    "BigWorldFurniture_Tower_001": {
+      "name": "Дерево, рождённое звёздами",
+      "prefixed_name": "Предмет·Дерево, рождённое звёздами"
+    },
     "BussinessCard_MangHe_005": {
       "name": "Открытая дорога",
       "prefixed_name": "Предмет·Открытая дорога"
+    },
+    "BussinessCard_MangHe_006": {
+      "name": "悠闲之旅",
+      "prefixed_name": "Предмет·悠闲之旅"
     },
     "BussinessCard_MangHe_bsj": {
       "name": "Придорожная тень",
@@ -219,6 +238,10 @@
       "name": "Предвестник",
       "prefixed_name": "Костюм·Предвестник"
     },
+    "Fashion_Glide_1044": {
+      "name": "糖霜云迹",
+      "prefixed_name": "Костюм·糖霜云迹"
+    },
     "Fashion_Glide_1052": {
       "name": "Орхидеевый бриз",
       "prefixed_name": "Костюм·Орхидеевый бриз"
@@ -247,6 +270,10 @@
       "name": "Пасмурный навес",
       "prefixed_name": "Костюм·Пасмурный навес"
     },
+    "Fashion_Glide_1078": {
+      "name": "发散思维",
+      "prefixed_name": "Костюм·发散思维"
+    },
     "Fashion_Glide_1090": {
       "name": "Буй радости",
       "prefixed_name": "Костюм·Буй радости"
@@ -274,6 +301,10 @@
     "Fashion_character_1042_02": {
       "name": "Красное и чёрное",
       "prefixed_name": "Костюм·Красное и чёрное"
+    },
+    "Fashion_character_1044_01": {
+      "name": "鸢尾协奏",
+      "prefixed_name": "Костюм·鸢尾协奏"
     },
     "Fashion_character_1051_07": {
       "name": "Идеальный дуэт",
@@ -307,61 +338,73 @@
       "name": "Ученица Терраси",
       "prefixed_name": "Костюм·Ученица Терраси"
     },
+    "Fashion_character_1078_02": {
+      "name": "山黛月波",
+      "prefixed_name": "Костюм·山黛月波"
+    },
     "Fashion_character_1090_02": {
       "name": "Парящие лепестки",
       "prefixed_name": "Костюм·Парящие лепестки"
     },
     "Fashion_vehicleSkin_1052_V016": {
-      "name": "Golden Breeze - Livery",
-      "prefixed_name": "Предмет·Golden Breeze - Livery"
+      "name": "金风迎客来-涂装",
+      "prefixed_name": "Предмет·金风迎客来-涂装"
     },
     "Fashion_vehicle_1004_V021": {
-      "name": "Ketchup Cruise - Livery",
-      "prefixed_name": "Детали модификации·Ketchup Cruise - Livery"
+      "name": "番茄酱巡航-涂装",
+      "prefixed_name": "Детали модификации·番茄酱巡航-涂装"
     },
     "Fashion_vehicle_1010_V008": {
-      "name": "Tiger Incoming! - Livery",
-      "prefixed_name": "Детали модификации·Tiger Incoming! - Livery"
+      "name": "萌虎来袭-涂装",
+      "prefixed_name": "Детали модификации·萌虎来袭-涂装"
     },
     "Fashion_vehicle_1036_V043": {
-      "name": "Sandy Mirage - Livery",
-      "prefixed_name": "Детали модификации·Sandy Mirage - Livery"
+      "name": "白沙幻境-涂装",
+      "prefixed_name": "Детали модификации·白沙幻境-涂装"
     },
     "Fashion_vehicle_1042_V013": {
-      "name": "Nightplume - Livery",
-      "prefixed_name": "Детали модификации·Nightplume - Livery"
+      "name": "夜色飞羽-涂装",
+      "prefixed_name": "Детали модификации·夜色飞羽-涂装"
+    },
+    "Fashion_vehicle_1044_V031a": {
+      "name": "世界第一❤绘莉殿下-涂装",
+      "prefixed_name": "Детали модификации·世界第一❤绘莉殿下-涂装"
     },
     "Fashion_vehicle_1052_V024": {
-      "name": "Autumn Haze - Livery",
-      "prefixed_name": "Детали модификации·Autumn Haze - Livery"
+      "name": "秋色残影-涂装",
+      "prefixed_name": "Детали модификации·秋色残影-涂装"
     },
     "Fashion_vehicle_1057_V013": {
-      "name": "Starbeat Rush - Livery",
-      "prefixed_name": "Детали модификации·Starbeat Rush - Livery"
+      "name": "音速流星-涂装",
+      "prefixed_name": "Детали модификации·音速流星-涂装"
     },
     "Fashion_vehicle_1071_V010": {
-      "name": "Hound Blitz - Livery",
-      "prefixed_name": "Детали модификации·Hound Blitz - Livery"
+      "name": "猎犬奔袭-涂装",
+      "prefixed_name": "Детали модификации·猎犬奔袭-涂装"
     },
     "Fashion_vehicle_1072_V013": {
-      "name": "Turbo Linko Set",
-      "prefixed_name": "Детали модификации·Turbo Linko Set"
+      "name": "高速运转的灵可-套装",
+      "prefixed_name": "Детали модификации·高速运转的灵可-套装"
     },
     "Fashion_vehicle_1074_V060b": {
-      "name": "executer - Livery",
-      "prefixed_name": "Детали модификации·executer - Livery"
+      "name": "executer-涂装",
+      "prefixed_name": "Детали модификации·executer-涂装"
     },
     "Fashion_vehicle_1075_V006": {
-      "name": "Three's Company - Livery",
-      "prefixed_name": "Детали модификации·Three's Company - Livery"
+      "name": "我们仨-涂装",
+      "prefixed_name": "Детали модификации·我们仨-涂装"
     },
     "Fashion_vehicle_1076_V024": {
-      "name": "Hidden Dragon - Livery",
-      "prefixed_name": "Детали модификации·Hidden Dragon - Livery"
+      "name": "赤炎龙影-涂装",
+      "prefixed_name": "Детали модификации·赤炎龙影-涂装"
+    },
+    "Fashion_vehicle_1078_V027": {
+      "name": "魅影幽火-涂装",
+      "prefixed_name": "Детали модификации·魅影幽火-涂装"
     },
     "Fashion_vehicle_1090_V060a": {
-      "name": "+Friend & Rescue+ - Livery",
-      "prefixed_name": "Детали модификации·+Friend & Rescue+ - Livery"
+      "name": "+友情急救中心+-涂装",
+      "prefixed_name": "Детали модификации·+友情急救中心+-涂装"
     },
     "Fons": {
       "name": "Фонс",
@@ -370,6 +413,10 @@
     "Frame_MangHe_005": {
       "name": "Путеводитель",
       "prefixed_name": "Предмет·Путеводитель"
+    },
+    "Frame_MangHe_006": {
+      "name": "梦幻游记",
+      "prefixed_name": "Предмет·梦幻游记"
     },
     "Frame_MangHe_bsj": {
       "name": "Ускользающий миг",
@@ -508,20 +555,28 @@
       "prefixed_name": "Tide"
     },
     "Vehicle045_Skin_3": {
-      "name": "Caution: Graffiti! - Livery",
-      "prefixed_name": "Предмет·Caution: Graffiti! - Livery"
+      "name": "小心涂鸦-涂装",
+      "prefixed_name": "Предмет·小心涂鸦-涂装"
+    },
+    "Vehicle054": {
+      "name": "OFFLINE",
+      "prefixed_name": "OFFLINE"
+    },
+    "Vehicle059": {
+      "name": "奇迹花车",
+      "prefixed_name": "奇迹花车"
     },
     "WeaponGacha": {
       "name": "Тройной ключ",
       "prefixed_name": "Предмет·Тройной ключ"
     },
     "WheelMark_10": {
-      "name": "Hyperflame",
-      "prefixed_name": "Предмет·Hyperflame"
+      "name": "拟真态火焰",
+      "prefixed_name": "Предмет·拟真态火焰"
     },
     "WheelSmoke_10": {
-      "name": "Neonbula",
-      "prefixed_name": "Предмет·Neonbula"
+      "name": "霓虹域界",
+      "prefixed_name": "Предмет·霓虹域界"
     },
     "fork_Arachne": {
       "name": "Вечный вальс",
@@ -643,6 +698,10 @@
       "name": "Опасная игра",
       "prefixed_name": "Дуга·Опасная игра"
     },
+    "fork_ellie": {
+      "name": "花匣剧场",
+      "prefixed_name": "Дуга·花匣剧场"
+    },
     "fork_elyms": {
       "name": "Эхо в режиме ожидания",
       "prefixed_name": "Дуга·Эхо в режиме ожидания"
@@ -678,6 +737,10 @@
     "fork_moon": {
       "name": "Звёздная вуаль",
       "prefixed_name": "Дуга·Звёздная вуаль"
+    },
+    "fork_nitsa": {
+      "name": "e8=Q#",
+      "prefixed_name": "Дуга·e8=Q#"
     },
     "fork_nonos": {
       "name": "Первый шаг к успеху",
@@ -752,16 +815,20 @@
       "prefixed_name": "Draco"
     },
     "vehicle045": {
-      "name": "Iron Ogre",
-      "prefixed_name": "Iron Ogre"
+      "name": "「坦途」",
+      "prefixed_name": "「坦途」"
     },
     "vehicle047": {
-      "name": "Prototype Land Overlord 001",
-      "prefixed_name": "Prototype Land Overlord 001"
+      "name": "「试作型陆地霸者001」",
+      "prefixed_name": "「试作型陆地霸者001」"
     },
     "weeklycloneboss_selectbox_02": {
       "name": "Ящик с материалами паломничества аномалии на выбор",
       "prefixed_name": "Предмет·Ящик с материалами паломничества аномалии на выбор"
+    },
+    "weeklycloneboss_selectbox_04": {
+      "name": "异象巡礼材料自选箱Ⅲ",
+      "prefixed_name": "Предмет·异象巡礼材料自选箱Ⅲ"
     }
   },
   "labels": {
