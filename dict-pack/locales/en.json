@@ -15,6 +15,8 @@
     "ForkLottery_YeErMu": "Echo Special",
     "ForkLottery_Yiluoyi": "Dreamgate Special",
     "ForkLottery_Zhenhong": "Resolve Special",
+    "Lottery_Kachimingcheng_Eri": "人偶的悖论",
+    "Lottery_Kachimingcheng_Nitsa": "流形理论",
     "Lottery_Kachimingcheng_ahq": "Fading Reverie",
     "Lottery_Kachimingcheng_canhong": "Alluring Shadows",
     "Lottery_Kachimingcheng_changzhu": "Strange Encounters",
@@ -26,7 +28,10 @@
     "Lottery_Kachimingcheng_xun": "Misty Tipsy Style",
     "Lottery_Kachimingcheng_yeermu": "Android Dreams",
     "Lottery_Kachimingcheng_yiluoyi": "The Lifeline",
+    "Lottery_kachimingcheng_heiyu": "Foretold Finale",
+    "Lottery_kachimingcheng_zhenhong": "Before the Dawn",
     "MangHe_005": "Open Roads Ahead",
+    "MangHe_006": "露营环游记",
     "MangHe_bsj2": "Born to Race"
   },
   "items": {
@@ -208,7 +213,7 @@
     },
     "Fashion_1051_rpg_level3_Base": {
       "name": "Glory Days",
-      "prefixed_name": "Item·Glory Days"
+      "prefixed_name": "Outfit·Glory Days"
     },
     "Fashion_1051_rpg_level3_Dye1": {
       "name": "Glory Days - Braveheart",
@@ -220,7 +225,7 @@
     },
     "Fashion_1075_rpg_level2_Base": {
       "name": "Archmage",
-      "prefixed_name": "Item·Archmage"
+      "prefixed_name": "Outfit·Archmage"
     },
     "Fashion_Glide_1004": {
       "name": "Tomato Duo",
@@ -348,7 +353,7 @@
     },
     "Fashion_vehicleSkin_1052_V016": {
       "name": "金风迎客来-涂装",
-      "prefixed_name": "Item·金风迎客来-涂装"
+      "prefixed_name": "Mod Parts·金风迎客来-涂装"
     },
     "Fashion_vehicle_1004_V021": {
       "name": "番茄酱巡航-涂装",
@@ -556,7 +561,7 @@
     },
     "Vehicle045_Skin_3": {
       "name": "小心涂鸦-涂装",
-      "prefixed_name": "Item·小心涂鸦-涂装"
+      "prefixed_name": "Mod Parts·小心涂鸦-涂装"
     },
     "Vehicle054": {
       "name": "OFFLINE",
@@ -572,11 +577,11 @@
     },
     "WheelMark_10": {
       "name": "拟真态火焰",
-      "prefixed_name": "Item·拟真态火焰"
+      "prefixed_name": "Mod Parts·拟真态火焰"
     },
     "WheelSmoke_10": {
       "name": "霓虹域界",
-      "prefixed_name": "Item·霓虹域界"
+      "prefixed_name": "Mod Parts·霓虹域界"
     },
     "fork_Arachne": {
       "name": "Eternal Waltz",

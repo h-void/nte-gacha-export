@@ -1,7 +1,11 @@
 {
   "banner_key_aliases": {
     "Lottery_AnHunQu": "Lottery_Kachimingcheng_ahq",
-    "Lottery_Permanent": "Lottery_Kachimingcheng_changzhu"
+    "Lottery_HeiYu": "Lottery_kachimingcheng_heiyu",
+    "Lottery_Huili": "Lottery_Kachimingcheng_Eri",
+    "Lottery_Nixia": "Lottery_Kachimingcheng_Nitsa",
+    "Lottery_Permanent": "Lottery_Kachimingcheng_changzhu",
+    "Lottery_ZhenHong": "Lottery_kachimingcheng_zhenhong"
   },
   "gacha_rules": {
     "fork_lottery_s": {
@@ -408,7 +412,7 @@
       "rarity": "S"
     },
     "Fashion_1051_rpg_level3_Base": {
-      "category": "item",
+      "category": "outfit",
       "icon": "UI_Icon/AvatarImage/256/player_009_10_256.png",
       "pool_tags": [
         "mystery_box"
@@ -432,7 +436,7 @@
       "rarity": "S"
     },
     "Fashion_1075_rpg_level2_Base": {
-      "category": "item",
+      "category": "outfit",
       "icon": "UI_Icon/AvatarImage/256/player_yiluoyi_256.png",
       "pool_tags": [
         "monopoly"
@@ -688,7 +692,7 @@
       "rarity": "S"
     },
     "Fashion_vehicleSkin_1052_V016": {
-      "category": "item",
+      "category": "vehicle_module",
       "icon": "UI_Icon/Item/ItemIcon_V016_Decal_002.png",
       "pool_tags": [
         "monopoly"
@@ -1104,7 +1108,7 @@
       "rarity": "S"
     },
     "Vehicle045_Skin_3": {
-      "category": "item",
+      "category": "vehicle_module",
       "icon": "UI_Icon/Item/Vehicle045_Skin_3.png",
       "pool_tags": [
         "mystery_box"
@@ -1136,7 +1140,7 @@
       "rarity": "S"
     },
     "WheelMark_10": {
-      "category": "item",
+      "category": "vehicle_module",
       "icon": "UI/Vehicle/icon/YH_UI_car_icon_Mark10.png",
       "pool_tags": [
         "monopoly"
@@ -1144,7 +1148,7 @@
       "rarity": "S"
     },
     "WheelSmoke_10": {
-      "category": "item",
+      "category": "vehicle_module",
       "icon": "UI/Vehicle/icon/YH_UI_car_icon_Smoke10.png",
       "pool_tags": [
         "monopoly"
@@ -1698,6 +1702,7 @@
     "dafudier": "1054",
     "edgar": "1021",
     "elyms": "1090",
+    "eri": "1044",
     "exe": "1074",
     "fadia": "1039",
     "fadiya": "1039",
@@ -1706,6 +1711,7 @@
     "haiyue1": "1070",
     "haniya": "1020",
     "heiyu": "1042",
+    "huili": "1044",
     "jin": "1052",
     "jiuyuan": "1055",
     "kaesi": "1071",
@@ -1721,6 +1727,7 @@
     "nitsa": "1078",
     "nixia": "1078",
     "oneir": "1075",
+    "oneiroi": "1075",
     "rabbit": "1073",
     "radio": "1072",
     "sagiri": "1003",

@@ -534,21 +534,29 @@ impl DictPack {
     }
 
     fn resolve_lottery_banner_key(&self, occ: &BannerOccurrence) -> Option<String> {
-        let en_banners = self.locales.get("en").map(|d| &d.banners);
+        let has_banner = |key: &str| {
+            self.locales
+                .get("en")
+                .is_some_and(|d| d.banners.contains_key(key))
+                || self
+                    .locales
+                    .get("zh-Hans")
+                    .is_some_and(|d| d.banners.contains_key(key))
+        };
         if let Some(explicit) = occ.banner_key.as_deref().filter(|s| !s.is_empty()) {
             return Some(explicit.to_string());
         }
 
         let source_id = occ.source_id.as_str();
         if let Some(alias) = self.core.banner_key_aliases.get(source_id)
-            && en_banners.is_some_and(|b| b.contains_key(alias))
+            && has_banner(alias)
         {
             return Some(alias.clone());
         }
 
         if let Some(suffix) = source_id.strip_prefix("Lottery_") {
             let direct = format!("Lottery_Kachimingcheng_{}", suffix.to_ascii_lowercase());
-            if en_banners.is_some_and(|b| b.contains_key(&direct)) {
+            if has_banner(&direct) {
                 return Some(direct);
             }
             // CamelCase initials fallback (e.g. Lottery_AnHunQu -> Lottery_Kachimingcheng_ahq)
@@ -559,13 +567,13 @@ impl DictPack {
                 .collect();
             if initials.len() >= 2 {
                 let abbr = format!("Lottery_Kachimingcheng_{initials}");
-                if en_banners.is_some_and(|b| b.contains_key(&abbr)) {
+                if has_banner(&abbr) {
                     return Some(abbr);
                 }
             }
         }
 
-        if en_banners.is_some_and(|b| b.contains_key(source_id)) {
+        if has_banner(source_id) {
             return Some(source_id.to_string());
         }
         None
@@ -841,7 +849,67 @@ mod tests {
         assert!(featured_arcs.contains("fork_exe"));
         assert!(featured_arcs.len() >= 12);
 
-        // Verify all scheduled limited character banners resolve featured_item_id purely from core.json
+        // Verify v1.6 banner occurrences, featured character IDs, CN-first banner aliases, and paired Arc pools
+        let nixia = infos
+            .iter()
+            .find(|o| o.occurrence_id == "Lottery_Nixia@2026-12")
+            .expect("v1.6 Nixia banner should exist");
+        assert_eq!(nixia.version, "1.6");
+        assert_eq!(nixia.run_number, 1);
+        assert_eq!(nixia.featured_item_id.as_deref(), Some("1078"));
+        assert_eq!(
+            nixia.banner_key.as_deref(),
+            Some("Lottery_Kachimingcheng_Nitsa")
+        );
+        assert_eq!(
+            zh_banners
+                .get("Lottery_Kachimingcheng_Nitsa")
+                .map(String::as_str),
+            Some("流形理论")
+        );
+
+        let huili = infos
+            .iter()
+            .find(|o| o.occurrence_id == "Lottery_Huili@2027-01")
+            .expect("v1.6 Huili banner should exist");
+        assert_eq!(huili.version, "1.6");
+        assert_eq!(huili.run_number, 1);
+        assert_eq!(huili.featured_item_id.as_deref(), Some("1044"));
+        assert_eq!(
+            huili.banner_key.as_deref(),
+            Some("Lottery_Kachimingcheng_Eri")
+        );
+        assert_eq!(
+            zh_banners
+                .get("Lottery_Kachimingcheng_Eri")
+                .map(String::as_str),
+            Some("人偶的悖论")
+        );
+
+        let yiluoyi_rerun = infos
+            .iter()
+            .find(|o| o.occurrence_id == "Lottery_Yiluoyi@2026-12")
+            .expect("v1.6 Yiluoyi rerun should exist");
+        assert_eq!(yiluoyi_rerun.run_number, 2);
+
+        let canhong_rerun = infos
+            .iter()
+            .find(|o| o.occurrence_id == "Lottery_Canhong@2027-01")
+            .expect("v1.6 Canhong rerun should exist");
+        assert_eq!(canhong_rerun.run_number, 2);
+
+        assert!(
+            infos
+                .iter()
+                .any(|o| o.occurrence_id == "ForkLottery_Nixia@2026-12")
+        );
+        assert!(
+            infos
+                .iter()
+                .any(|o| o.occurrence_id == "ForkLottery_Huili@2027-01")
+        );
+
+        // Verify all scheduled limited character banners resolve featured_item_id and banner_key purely from core.json
         for occ in infos
             .iter()
             .filter(|o| o.pool_group == PoolGroup::LimitedCharacter)
@@ -849,6 +917,11 @@ mod tests {
             assert!(
                 occ.featured_item_id.is_some(),
                 "missing featured_item_id for {}",
+                occ.occurrence_id
+            );
+            assert!(
+                occ.banner_key.is_some(),
+                "missing banner_key for {}",
                 occ.occurrence_id
             );
         }

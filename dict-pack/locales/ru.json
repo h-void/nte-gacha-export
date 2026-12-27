@@ -15,6 +15,8 @@
     "ForkLottery_YeErMu": "Спецвыпуск «Эхо»",
     "ForkLottery_Yiluoyi": "Спецвыпуск «Врата грёз»",
     "ForkLottery_Zhenhong": "Спецвыпуск «Решимость»",
+    "Lottery_Kachimingcheng_Eri": "人偶的悖论",
+    "Lottery_Kachimingcheng_Nitsa": "流形理论",
     "Lottery_Kachimingcheng_ahq": "Угасающие грёзы",
     "Lottery_Kachimingcheng_canhong": "Соблазнительные тени",
     "Lottery_Kachimingcheng_changzhu": "Странные встречи",
@@ -26,7 +28,10 @@
     "Lottery_Kachimingcheng_xun": "Пьяный стиль Мисти",
     "Lottery_Kachimingcheng_yeermu": "Мечты андроида",
     "Lottery_Kachimingcheng_yiluoyi": "Путь к спасению",
+    "Lottery_kachimingcheng_heiyu": "Предсказанный финал",
+    "Lottery_kachimingcheng_zhenhong": "Перед рассветом",
     "MangHe_005": "Впереди открытые дороги",
+    "MangHe_006": "露营环游记",
     "MangHe_bsj2": "Рождённый для гонок"
   },
   "items": {
@@ -208,7 +213,7 @@
     },
     "Fashion_1051_rpg_level3_Base": {
       "name": "Дни славы",
-      "prefixed_name": "Предмет·Дни славы"
+      "prefixed_name": "Костюм·Дни славы"
     },
     "Fashion_1051_rpg_level3_Dye1": {
       "name": "Дни славы (Храброе сердце)",
@@ -220,7 +225,7 @@
     },
     "Fashion_1075_rpg_level2_Base": {
       "name": "Архимаг",
-      "prefixed_name": "Предмет·Архимаг"
+      "prefixed_name": "Костюм·Архимаг"
     },
     "Fashion_Glide_1004": {
       "name": "Томатный дуэт",
@@ -348,7 +353,7 @@
     },
     "Fashion_vehicleSkin_1052_V016": {
       "name": "金风迎客来-涂装",
-      "prefixed_name": "Предмет·金风迎客来-涂装"
+      "prefixed_name": "Детали модификации·金风迎客来-涂装"
     },
     "Fashion_vehicle_1004_V021": {
       "name": "番茄酱巡航-涂装",
@@ -556,7 +561,7 @@
     },
     "Vehicle045_Skin_3": {
       "name": "小心涂鸦-涂装",
-      "prefixed_name": "Предмет·小心涂鸦-涂装"
+      "prefixed_name": "Детали модификации·小心涂鸦-涂装"
     },
     "Vehicle054": {
       "name": "OFFLINE",
@@ -572,11 +577,11 @@
     },
     "WheelMark_10": {
       "name": "拟真态火焰",
-      "prefixed_name": "Предмет·拟真态火焰"
+      "prefixed_name": "Детали модификации·拟真态火焰"
     },
     "WheelSmoke_10": {
       "name": "霓虹域界",
-      "prefixed_name": "Предмет·霓虹域界"
+      "prefixed_name": "Детали модификации·霓虹域界"
     },
     "fork_Arachne": {
       "name": "Вечный вальс",

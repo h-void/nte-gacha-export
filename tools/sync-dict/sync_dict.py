@@ -349,12 +349,13 @@ def build_core_items(
             src = ("vehicle_module", row)
         elif low in idx_inventory:
             canon, row = idx_inventory[low]
-            if low.startswith("fashion_character_"):
+            inv_type = str(row.get("ItemType") or "").upper()
+            if inv_type.endswith("ITEM_TYPE_FASHION") or low.startswith("fashion_character_"):
                 category = "outfit"
-            elif low.startswith("fashion_vehicle_"):
-                category = "vehicle_module"
-            elif "glider" in low or "huaxiang" in low:
+            elif inv_type.endswith("ITEM_TYPE_GLIDE") or "glider" in low or "huaxiang" in low:
                 category = "glider"
+            elif inv_type.endswith("ITEM_TYPE_VEHICLE_SKIN") or low.startswith("fashion_vehicle_"):
+                category = "vehicle_module"
             else:
                 category = "item"
             rarity = map_quality_to_rarity(row.get("ItemQuality"))
@@ -511,7 +512,10 @@ def build_lottery_character_map(
             if clean:
                 name_to_cid.setdefault(clean, cid)
 
-    # 3. Map every ForkLottery_* pool suffix to its character ID (cross-referencing LimitCurrencyID & UpList)
+    # 3. Map every ForkLottery_* pool suffix to its character ID:
+    #    First use authoritative DT_ForkItemData.ElementData.ExclusiveCharacterIDArray,
+    #    then fall back to LimitCurrencyID / UpList codename & English name matching.
+    fork_item_by_lower = {k.lower(): v for k, v in tables["fork_item"].items()}
     resolved: dict[str, str] = {}
     for cid_slug, cid in slug_to_cid.items():
         resolved[cid_slug] = cid
@@ -521,35 +525,68 @@ def build_lottery_character_map(
             continue
         suffix = pool_id[len("ForkLottery_") :].lower()
         candidates: list[str] = [suffix]
+        up_item_ids: list[str] = []
         limit_cur = row.get("LimitCurrencyID")
         if isinstance(limit_cur, str) and "_" in limit_cur:
             candidates.append(limit_cur.split("_", 1)[1].lower())
         for up_item in row.get("UpList") or []:
-            if isinstance(up_item, str) and "_" in up_item:
-                candidates.append(up_item.split("_", 1)[1].lower())
+            if isinstance(up_item, str):
+                up_item_ids.append(up_item)
+                if "_" in up_item:
+                    candidates.append(up_item.split("_", 1)[1].lower())
+        for reward in row.get("ShowRewards") or []:
+            if isinstance(reward, dict) and reward.get("IsUp") and isinstance(reward.get("ItemID"), str):
+                up_item_ids.append(reward["ItemID"])
 
         matched_cid = None
-        for cand in candidates:
-            matched_cid = slug_to_cid.get(cand) or name_to_cid.get(cand)
+        for up_id in up_item_ids:
+            fork_row = fork_item_by_lower.get(up_id.lower())
+            if not isinstance(fork_row, dict):
+                continue
+            elem = fork_row.get("ElementData")
+            if not isinstance(elem, dict):
+                continue
+            for excl_cid in elem.get("ExclusiveCharacterIDArray") or []:
+                if isinstance(excl_cid, str) and excl_cid.isdigit():
+                    matched_cid = excl_cid
+                    break
             if matched_cid:
                 break
+
+        if not matched_cid:
+            for cand in candidates:
+                matched_cid = slug_to_cid.get(cand) or name_to_cid.get(cand)
+                if matched_cid:
+                    break
         if matched_cid:
             resolved[suffix] = matched_cid
+            if isinstance(limit_cur, str) and "_" in limit_cur:
+                resolved.setdefault(limit_cur.split("_", 1)[1].lower(), matched_cid)
 
     return dict(sorted(resolved.items()))
 
 
 def build_banner_key_aliases(
     en_loc: dict[str, dict[str, str]],
+    zh_hans_loc: dict[str, dict[str, str]],
     occurrences: list[dict[str, Any]],
+    tables: dict[str, dict[str, dict[str, Any]]],
 ) -> dict[str, str]:
     """Derive non-trivial Lottery_* source_id -> ST_Ui banner title key aliases."""
-    st_ui = en_loc.get("ST_Ui", {})
-    kachi_keys = {k for k in st_ui if k.startswith("Lottery_Kachimingcheng_")}
+    kachi_lower_to_exact: dict[str, str] = {}
+    for loc_doc in (zh_hans_loc, en_loc):
+        for k in loc_doc.get("ST_Ui", {}):
+            if k.lower().startswith("lottery_kachimingcheng_"):
+                kachi_lower_to_exact[k.lower()] = k
+
+    fork_pool_by_suffix: dict[str, dict[str, Any]] = {}
+    for pool_id, row in tables.get("fork_pool", {}).items():
+        if pool_id.startswith("ForkLottery_"):
+            fork_pool_by_suffix[pool_id[len("ForkLottery_") :].lower()] = row
 
     aliases: dict[str, str] = {}
-    if "Lottery_Kachimingcheng_changzhu" in kachi_keys:
-        aliases["Lottery_Permanent"] = "Lottery_Kachimingcheng_changzhu"
+    if "lottery_kachimingcheng_changzhu" in kachi_lower_to_exact:
+        aliases["Lottery_Permanent"] = kachi_lower_to_exact["lottery_kachimingcheng_changzhu"]
 
     for occ in occurrences:
         source_id = occ.get("source_id")
@@ -558,15 +595,42 @@ def build_banner_key_aliases(
         if source_id in aliases:
             continue
         suffix = source_id[len("Lottery_") :]
-        direct = f"Lottery_Kachimingcheng_{suffix.lower()}"
-        if direct in kachi_keys:
+        direct_lower = f"lottery_kachimingcheng_{suffix.lower()}"
+        if direct_lower in kachi_lower_to_exact:
+            exact = kachi_lower_to_exact[direct_lower]
+            if exact != f"Lottery_Kachimingcheng_{suffix.lower()}":
+                aliases[source_id] = exact
             continue
-        # Match CamelCase initials (e.g. Lottery_AnHunQu -> Lottery_Kachimingcheng_ahq)
+
+        # Cross-reference paired ForkLottery_* pool's LimitCurrencyID / UpList codename
+        # (e.g. Lottery_Nixia -> WeaponGacha_Nitsa -> Lottery_Kachimingcheng_Nitsa,
+        #       Lottery_Huili -> WeaponGacha_Eri   -> Lottery_Kachimingcheng_Eri)
+        fork_row = fork_pool_by_suffix.get(suffix.lower())
+        matched_exact = None
+        if isinstance(fork_row, dict):
+            codenames: list[str] = []
+            limit_cur = fork_row.get("LimitCurrencyID")
+            if isinstance(limit_cur, str) and "_" in limit_cur:
+                codenames.append(limit_cur.split("_", 1)[1].lower())
+            for up_item in fork_row.get("UpList") or []:
+                if isinstance(up_item, str) and "_" in up_item:
+                    codenames.append(up_item.split("_", 1)[1].lower())
+            for code in codenames:
+                exact = kachi_lower_to_exact.get(f"lottery_kachimingcheng_{code}")
+                if exact:
+                    matched_exact = exact
+                    break
+        if matched_exact:
+            aliases[source_id] = matched_exact
+            continue
+
+        # Match CamelCase initials only when the exact localization key exists
+        # (e.g. Lottery_AnHunQu -> Lottery_Kachimingcheng_ahq)
         initials = "".join(ch.lower() for ch in suffix if ch.isupper())
         if len(initials) >= 2:
-            abbr_key = f"Lottery_Kachimingcheng_{initials}"
-            if abbr_key in kachi_keys:
-                aliases[source_id] = abbr_key
+            exact = kachi_lower_to_exact.get(f"lottery_kachimingcheng_{initials}")
+            if exact:
+                aliases[source_id] = exact
 
     return dict(sorted(aliases.items()))
 
@@ -655,11 +719,12 @@ def main() -> int:
                     f"Refusing to write dict-pack: item_count dropped from {prev_count} to {len(core_items)}"
                 )
 
-    # Load English fallback localization first (needed for character slug & banner alias derivation)
+    # Load English and Simplified Chinese localizations first (needed for character slug & CN-first banner keys)
     en_loc = loader.load_json("Localization/en/game.json") or {}
+    zh_hans_loc = loader.load_json("Localization/zh-Hans/game.json") or {}
     occurrences_list, inferred_game_version = load_banner_occurrences(args.occurrences)
     lottery_character_map = build_lottery_character_map(raw_tables, en_loc)
-    banner_key_aliases = build_banner_key_aliases(en_loc, occurrences_list)
+    banner_key_aliases = build_banner_key_aliases(en_loc, zh_hans_loc, occurrences_list, raw_tables)
 
     # Extract Fork UpGuaranteeCnt if uniform
     fork_up_pity = 80
@@ -744,7 +809,12 @@ def main() -> int:
 
     for locale in LOCALES:
         print(f"Building locale: {locale}...", file=sys.stderr)
-        loc = en_loc if locale == "en" else (loader.load_json(f"Localization/{locale}/game.json") or {})
+        if locale == "en":
+            loc = en_loc
+        elif locale == "zh-Hans":
+            loc = zh_hans_loc
+        else:
+            loc = loader.load_json(f"Localization/{locale}/game.json") or {}
 
         labels: dict[str, str] = {}
         for label_id, ns, key in LABEL_KEYS:
@@ -791,16 +861,26 @@ def main() -> int:
                 clean_text(loc.get("ST_Ui", {}).get(f"{mb_id}_title"))
                 or clean_text(loc.get("ST_Ui", {}).get(f"{mb_id}_name"))
                 or clean_text(en_loc.get("ST_Ui", {}).get(f"{mb_id}_title"))
+                or clean_text(zh_hans_loc.get("ST_Ui", {}).get(f"{mb_id}_title"))
             )
             if title:
                 loc_banners[mb_id] = title
-        # Monopoly banner titles from ST_Ui.Lottery_Kachimingcheng_*
+        # Monopoly banner titles from ST_Ui.Lottery_Kachimingcheng_* (with EN -> zh-Hans fallback for CN-first patches)
         st_ui = loc.get("ST_Ui", {})
-        for k, v in sorted(st_ui.items()):
-            if k.startswith("Lottery_Kachimingcheng_"):
-                cleaned = clean_text(v)
-                if cleaned:
-                    loc_banners[k] = cleaned
+        en_st_ui = en_loc.get("ST_Ui", {})
+        zh_st_ui = zh_hans_loc.get("ST_Ui", {})
+        all_kachi_keys = sorted(
+            {
+                k
+                for d in (st_ui, en_st_ui, zh_st_ui)
+                for k in d
+                if k.lower().startswith("lottery_kachimingcheng_")
+            }
+        )
+        for k in all_kachi_keys:
+            cleaned = clean_text(st_ui.get(k)) or clean_text(en_st_ui.get(k)) or clean_text(zh_st_ui.get(k))
+            if cleaned:
+                loc_banners[k] = cleaned
 
         locale_doc = {
             "schema": "nte-dict-locale",
