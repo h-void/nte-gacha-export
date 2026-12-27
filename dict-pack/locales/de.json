@@ -15,6 +15,8 @@
     "ForkLottery_YeErMu": "Echo-Spezialausgabe",
     "ForkLottery_Yiluoyi": "Traumtor-Spezialausgabe",
     "ForkLottery_Zhenhong": "Entschlossenheits-Spezialausgabe",
+    "Lottery_Kachimingcheng_Eri": "人偶的悖论",
+    "Lottery_Kachimingcheng_Nitsa": "流形理论",
     "Lottery_Kachimingcheng_ahq": "Verblassender Traum",
     "Lottery_Kachimingcheng_canhong": "Verlockende Schatten",
     "Lottery_Kachimingcheng_changzhu": "Sonderbare Begegnungen",
@@ -26,7 +28,10 @@
     "Lottery_Kachimingcheng_xun": "Nebeldunst-Stil",
     "Lottery_Kachimingcheng_yeermu": "Androidenträume",
     "Lottery_Kachimingcheng_yiluoyi": "Lebenslinie",
+    "Lottery_kachimingcheng_heiyu": "Prophezeites Finale",
+    "Lottery_kachimingcheng_zhenhong": "Vor Tagesanbruch",
     "MangHe_005": "Freie Fahrt voraus",
+    "MangHe_006": "露营环游记",
     "MangHe_bsj2": "Für Rennen geboren"
   },
   "items": {
@@ -208,7 +213,7 @@
     },
     "Fashion_1051_rpg_level3_Base": {
       "name": "Ruhmestage",
-      "prefixed_name": "Gegenstand·Ruhmestage"
+      "prefixed_name": "Outfit·Ruhmestage"
     },
     "Fashion_1051_rpg_level3_Dye1": {
       "name": "Ruhmestage – Mutherz",
@@ -220,7 +225,7 @@
     },
     "Fashion_1075_rpg_level2_Base": {
       "name": "Erzmagierin",
-      "prefixed_name": "Gegenstand·Erzmagierin"
+      "prefixed_name": "Outfit·Erzmagierin"
     },
     "Fashion_Glide_1004": {
       "name": "Tomaten-Duo",
@@ -348,7 +353,7 @@
     },
     "Fashion_vehicleSkin_1052_V016": {
       "name": "金风迎客来-涂装",
-      "prefixed_name": "Gegenstand·金风迎客来-涂装"
+      "prefixed_name": "Mod-Teile·金风迎客来-涂装"
     },
     "Fashion_vehicle_1004_V021": {
       "name": "番茄酱巡航-涂装",
@@ -556,7 +561,7 @@
     },
     "Vehicle045_Skin_3": {
       "name": "小心涂鸦-涂装",
-      "prefixed_name": "Gegenstand·小心涂鸦-涂装"
+      "prefixed_name": "Mod-Teile·小心涂鸦-涂装"
     },
     "Vehicle054": {
       "name": "OFFLINE",
@@ -572,11 +577,11 @@
     },
     "WheelMark_10": {
       "name": "拟真态火焰",
-      "prefixed_name": "Gegenstand·拟真态火焰"
+      "prefixed_name": "Mod-Teile·拟真态火焰"
     },
     "WheelSmoke_10": {
       "name": "霓虹域界",
-      "prefixed_name": "Gegenstand·霓虹域界"
+      "prefixed_name": "Mod-Teile·霓虹域界"
     },
     "fork_Arachne": {
       "name": "Ewiger Walzer",

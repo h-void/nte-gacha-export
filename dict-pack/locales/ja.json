@@ -15,6 +15,8 @@
     "ForkLottery_YeErMu": "反響特別号",
     "ForkLottery_Yiluoyi": "羊夢特別号",
     "ForkLottery_Zhenhong": "反逆特別号",
+    "Lottery_Kachimingcheng_Eri": "人偶的悖论",
+    "Lottery_Kachimingcheng_Nitsa": "流形理论",
     "Lottery_Kachimingcheng_ahq": "永き夢の目覚め",
     "Lottery_Kachimingcheng_canhong": "惑心の影",
     "Lottery_Kachimingcheng_changzhu": "奇縁物語",
@@ -26,7 +28,10 @@
     "Lottery_Kachimingcheng_xun": "独り酔い朧月流",
     "Lottery_Kachimingcheng_yeermu": "電脳の夢",
     "Lottery_Kachimingcheng_yiluoyi": "ラスト・リゾート",
+    "Lottery_kachimingcheng_heiyu": "終局のオラクル",
+    "Lottery_kachimingcheng_zhenhong": "夜明けの刻",
     "MangHe_005": "行く先はタンタン号",
+    "MangHe_006": "露营环游记",
     "MangHe_bsj2": "ファントムラン"
   },
   "items": {
@@ -208,7 +213,7 @@
     },
     "Fashion_1051_rpg_level3_Base": {
       "name": "白銀の聖騎士",
-      "prefixed_name": "アイテム·白銀の聖騎士"
+      "prefixed_name": "コスチューム·白銀の聖騎士"
     },
     "Fashion_1051_rpg_level3_Dye1": {
       "name": "白銀の聖騎士/緋心",
@@ -220,7 +225,7 @@
     },
     "Fashion_1075_rpg_level2_Base": {
       "name": "アークメイジ",
-      "prefixed_name": "アイテム·アークメイジ"
+      "prefixed_name": "コスチューム·アークメイジ"
     },
     "Fashion_Glide_1004": {
       "name": "ハッピートマト",
@@ -348,7 +353,7 @@
     },
     "Fashion_vehicleSkin_1052_V016": {
       "name": "金风迎客来-涂装",
-      "prefixed_name": "アイテム·金风迎客来-涂装"
+      "prefixed_name": "改造パーツ·金风迎客来-涂装"
     },
     "Fashion_vehicle_1004_V021": {
       "name": "番茄酱巡航-涂装",
@@ -556,7 +561,7 @@
     },
     "Vehicle045_Skin_3": {
       "name": "小心涂鸦-涂装",
-      "prefixed_name": "アイテム·小心涂鸦-涂装"
+      "prefixed_name": "改造パーツ·小心涂鸦-涂装"
     },
     "Vehicle054": {
       "name": "OFFLINE",
@@ -572,11 +577,11 @@
     },
     "WheelMark_10": {
       "name": "拟真态火焰",
-      "prefixed_name": "アイテム·拟真态火焰"
+      "prefixed_name": "改造パーツ·拟真态火焰"
     },
     "WheelSmoke_10": {
       "name": "霓虹域界",
-      "prefixed_name": "アイテム·霓虹域界"
+      "prefixed_name": "改造パーツ·霓虹域界"
     },
     "fork_Arachne": {
       "name": "永遠のワルツ",

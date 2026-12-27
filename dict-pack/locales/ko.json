@@ -15,6 +15,8 @@
     "ForkLottery_YeErMu": "에코 특간",
     "ForkLottery_Yiluoyi": "꿈의 문 특간",
     "ForkLottery_Zhenhong": "결의 특간",
+    "Lottery_Kachimingcheng_Eri": "人偶的悖论",
+    "Lottery_Kachimingcheng_Nitsa": "流形理论",
     "Lottery_Kachimingcheng_ahq": "단꿈에서 깨어날 때",
     "Lottery_Kachimingcheng_canhong": "현혹의 그림자",
     "Lottery_Kachimingcheng_changzhu": "기묘한 만남",
@@ -26,7 +28,10 @@
     "Lottery_Kachimingcheng_xun": "달빛 한 잔",
     "Lottery_Kachimingcheng_yeermu": "디지털 드림",
     "Lottery_Kachimingcheng_yiluoyi": "생명선",
+    "Lottery_kachimingcheng_heiyu": "예언의 마지막 순간",
+    "Lottery_kachimingcheng_zhenhong": "동틀 녘",
     "MangHe_005": "가는 길마다 탄탄대로",
+    "MangHe_006": "露营环游记",
     "MangHe_bsj2": "폭주의 그림자"
   },
   "items": {
@@ -208,7 +213,7 @@
     },
     "Fashion_1051_rpg_level3_Base": {
       "name": "수훈의 날",
-      "prefixed_name": "아이템·수훈의 날"
+      "prefixed_name": "코스튬·수훈의 날"
     },
     "Fashion_1051_rpg_level3_Dye1": {
       "name": "수훈의 날·적심",
@@ -220,7 +225,7 @@
     },
     "Fashion_1075_rpg_level2_Base": {
       "name": "아크메이지",
-      "prefixed_name": "아이템·아크메이지"
+      "prefixed_name": "코스튬·아크메이지"
     },
     "Fashion_Glide_1004": {
       "name": "토마토 듀오",
@@ -348,7 +353,7 @@
     },
     "Fashion_vehicleSkin_1052_V016": {
       "name": "金风迎客来-涂装",
-      "prefixed_name": "아이템·金风迎客来-涂装"
+      "prefixed_name": "튜닝 부품·金风迎客来-涂装"
     },
     "Fashion_vehicle_1004_V021": {
       "name": "番茄酱巡航-涂装",
@@ -556,7 +561,7 @@
     },
     "Vehicle045_Skin_3": {
       "name": "小心涂鸦-涂装",
-      "prefixed_name": "아이템·小心涂鸦-涂装"
+      "prefixed_name": "튜닝 부품·小心涂鸦-涂装"
     },
     "Vehicle054": {
       "name": "OFFLINE",
@@ -572,11 +577,11 @@
     },
     "WheelMark_10": {
       "name": "拟真态火焰",
-      "prefixed_name": "아이템·拟真态火焰"
+      "prefixed_name": "튜닝 부품·拟真态火焰"
     },
     "WheelSmoke_10": {
       "name": "霓虹域界",
-      "prefixed_name": "아이템·霓虹域界"
+      "prefixed_name": "튜닝 부품·霓虹域界"
     },
     "fork_Arachne": {
       "name": "영원한 왈츠",

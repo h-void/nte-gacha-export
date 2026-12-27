@@ -15,6 +15,8 @@
     "ForkLottery_YeErMu": "Spécial Écho",
     "ForkLottery_Yiluoyi": "Spécial Porte des rêves",
     "ForkLottery_Zhenhong": "Spécial Détermination",
+    "Lottery_Kachimingcheng_Eri": "人偶的悖论",
+    "Lottery_Kachimingcheng_Nitsa": "流形理论",
     "Lottery_Kachimingcheng_ahq": "Rêverie évanescente",
     "Lottery_Kachimingcheng_canhong": "Ombres fascinantes",
     "Lottery_Kachimingcheng_changzhu": "Rencontres étranges",
@@ -26,7 +28,10 @@
     "Lottery_Kachimingcheng_xun": "Style Pompette brumeux",
     "Lottery_Kachimingcheng_yeermu": "Rêves d’androïdes",
     "Lottery_Kachimingcheng_yiluoyi": "Le fil de vie",
+    "Lottery_kachimingcheng_heiyu": "Grand final annoncé",
+    "Lottery_kachimingcheng_zhenhong": "Avant l’aube",
     "MangHe_005": "La voie est libre devant nous",
+    "MangHe_006": "露营环游记",
     "MangHe_bsj2": "Né pour la course"
   },
   "items": {
@@ -208,7 +213,7 @@
     },
     "Fashion_1051_rpg_level3_Base": {
       "name": "Jours de gloire",
-      "prefixed_name": "Objet·Jours de gloire"
+      "prefixed_name": "Tenue·Jours de gloire"
     },
     "Fashion_1051_rpg_level3_Dye1": {
       "name": "Jours de gloire - Cœur vaillant",
@@ -220,7 +225,7 @@
     },
     "Fashion_1075_rpg_level2_Base": {
       "name": "Archimage",
-      "prefixed_name": "Objet·Archimage"
+      "prefixed_name": "Tenue·Archimage"
     },
     "Fashion_Glide_1004": {
       "name": "Duo de tomates",
@@ -348,7 +353,7 @@
     },
     "Fashion_vehicleSkin_1052_V016": {
       "name": "金风迎客来-涂装",
-      "prefixed_name": "Objet·金风迎客来-涂装"
+      "prefixed_name": "Pièces de rechange·金风迎客来-涂装"
     },
     "Fashion_vehicle_1004_V021": {
       "name": "番茄酱巡航-涂装",
@@ -556,7 +561,7 @@
     },
     "Vehicle045_Skin_3": {
       "name": "小心涂鸦-涂装",
-      "prefixed_name": "Objet·小心涂鸦-涂装"
+      "prefixed_name": "Pièces de rechange·小心涂鸦-涂装"
     },
     "Vehicle054": {
       "name": "OFFLINE",
@@ -572,11 +577,11 @@
     },
     "WheelMark_10": {
       "name": "拟真态火焰",
-      "prefixed_name": "Objet·拟真态火焰"
+      "prefixed_name": "Pièces de rechange·拟真态火焰"
     },
     "WheelSmoke_10": {
       "name": "霓虹域界",
-      "prefixed_name": "Objet·霓虹域界"
+      "prefixed_name": "Pièces de rechange·霓虹域界"
     },
     "fork_Arachne": {
       "name": "Valse éternelle",

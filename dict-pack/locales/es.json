@@ -15,6 +15,8 @@
     "ForkLottery_YeErMu": "Especial de Eco",
     "ForkLottery_Yiluoyi": "Especial de Portal de los Sueños",
     "ForkLottery_Zhenhong": "Especial de Determinación",
+    "Lottery_Kachimingcheng_Eri": "人偶的悖论",
+    "Lottery_Kachimingcheng_Nitsa": "流形理论",
     "Lottery_Kachimingcheng_ahq": "Sueño desvanecido",
     "Lottery_Kachimingcheng_canhong": "Sombras seductoras",
     "Lottery_Kachimingcheng_changzhu": "Encuentros misteriosos",
@@ -26,7 +28,10 @@
     "Lottery_Kachimingcheng_xun": "Estilo de embriaguez brumosa",
     "Lottery_Kachimingcheng_yeermu": "Sueños de androide",
     "Lottery_Kachimingcheng_yiluoyi": "Hilo de vida",
+    "Lottery_kachimingcheng_heiyu": "Final predestinado",
+    "Lottery_kachimingcheng_zhenhong": "Antes del Alba",
     "MangHe_005": "Caminos sin obstáculos",
+    "MangHe_006": "露营环游记",
     "MangHe_bsj2": "Nacido para las carreras"
   },
   "items": {
@@ -208,7 +213,7 @@
     },
     "Fashion_1051_rpg_level3_Base": {
       "name": "Días de gloria",
-      "prefixed_name": "Objeto·Días de gloria"
+      "prefixed_name": "Atuendo·Días de gloria"
     },
     "Fashion_1051_rpg_level3_Dye1": {
       "name": "Días de gloria: Corazón valiente",
@@ -220,7 +225,7 @@
     },
     "Fashion_1075_rpg_level2_Base": {
       "name": "Archimaga",
-      "prefixed_name": "Objeto·Archimaga"
+      "prefixed_name": "Atuendo·Archimaga"
     },
     "Fashion_Glide_1004": {
       "name": "Dúo tomate",
@@ -348,7 +353,7 @@
     },
     "Fashion_vehicleSkin_1052_V016": {
       "name": "金风迎客来-涂装",
-      "prefixed_name": "Objeto·金风迎客来-涂装"
+      "prefixed_name": "Piezas de modificación·金风迎客来-涂装"
     },
     "Fashion_vehicle_1004_V021": {
       "name": "番茄酱巡航-涂装",
@@ -556,7 +561,7 @@
     },
     "Vehicle045_Skin_3": {
       "name": "小心涂鸦-涂装",
-      "prefixed_name": "Objeto·小心涂鸦-涂装"
+      "prefixed_name": "Piezas de modificación·小心涂鸦-涂装"
     },
     "Vehicle054": {
       "name": "OFFLINE",
@@ -572,11 +577,11 @@
     },
     "WheelMark_10": {
       "name": "拟真态火焰",
-      "prefixed_name": "Objeto·拟真态火焰"
+      "prefixed_name": "Piezas de modificación·拟真态火焰"
     },
     "WheelSmoke_10": {
       "name": "霓虹域界",
-      "prefixed_name": "Objeto·霓虹域界"
+      "prefixed_name": "Piezas de modificación·霓虹域界"
     },
     "fork_Arachne": {
       "name": "Vals eterno",

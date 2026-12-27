@@ -28,6 +28,8 @@
     "Lottery_Kachimingcheng_xun": "独酌胧月流",
     "Lottery_Kachimingcheng_yeermu": "电子人之梦",
     "Lottery_Kachimingcheng_yiluoyi": "生命线",
+    "Lottery_kachimingcheng_heiyu": "预言终幕时",
+    "Lottery_kachimingcheng_zhenhong": "破晓前",
     "MangHe_005": "所行皆坦途",
     "MangHe_006": "露营环游记",
     "MangHe_bsj2": "骏影疾驰"
@@ -211,7 +213,7 @@
     },
     "Fashion_1051_rpg_level3_Base": {
       "name": "授勋日",
-      "prefixed_name": "道具·授勋日"
+      "prefixed_name": "时装·授勋日"
     },
     "Fashion_1051_rpg_level3_Dye1": {
       "name": "授勋日·赤心",
@@ -223,7 +225,7 @@
     },
     "Fashion_1075_rpg_level2_Base": {
       "name": "大魔导师",
-      "prefixed_name": "道具·大魔导师"
+      "prefixed_name": "时装·大魔导师"
     },
     "Fashion_Glide_1004": {
       "name": "好柿成双",
@@ -351,7 +353,7 @@
     },
     "Fashion_vehicleSkin_1052_V016": {
       "name": "金风迎客来-涂装",
-      "prefixed_name": "道具·金风迎客来-涂装"
+      "prefixed_name": "改装件·金风迎客来-涂装"
     },
     "Fashion_vehicle_1004_V021": {
       "name": "番茄酱巡航-涂装",
@@ -559,7 +561,7 @@
     },
     "Vehicle045_Skin_3": {
       "name": "小心涂鸦-涂装",
-      "prefixed_name": "道具·小心涂鸦-涂装"
+      "prefixed_name": "改装件·小心涂鸦-涂装"
     },
     "Vehicle054": {
       "name": "OFFLINE",
@@ -575,11 +577,11 @@
     },
     "WheelMark_10": {
       "name": "拟真态火焰",
-      "prefixed_name": "道具·拟真态火焰"
+      "prefixed_name": "改装件·拟真态火焰"
     },
     "WheelSmoke_10": {
       "name": "霓虹域界",
-      "prefixed_name": "道具·霓虹域界"
+      "prefixed_name": "改装件·霓虹域界"
     },
     "fork_Arachne": {
       "name": "永恒圆舞曲",
