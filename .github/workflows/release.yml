@@ -5,12 +5,19 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      portable_only_tag:
+        description: 'Existing release tag (e.g. v0.1.0) to build and upload only the Windows portable zip'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
 
 jobs:
   publish-tauri:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.portable_only_tag == '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -41,7 +48,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
       - run: pnpm install --frozen-lockfile
-      - uses: tauri-apps/tauri-action@v1
+      - id: tauri
+        uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -51,3 +59,71 @@ jobs:
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
+      - name: Package and upload Windows portable zip
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_ID: ${{ steps.tauri.outputs.releaseId }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $stageDir = Join-Path $env:RUNNER_TEMP "nte-portable"
+          Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $stageDir
+          New-Item -ItemType Directory -Path $stageDir | Out-Null
+          Copy-Item "target/release/nte-gacha-export.exe" (Join-Path $stageDir "NTE Gacha Export.exe")
+          $zipName = "NTE.Gacha.Export_${version}_x64-portable.zip"
+          $zipPath = Join-Path $env:RUNNER_TEMP $zipName
+          Remove-Item -Force -ErrorAction SilentlyContinue $zipPath
+          Compress-Archive -Path (Join-Path $stageDir "*") -DestinationPath $zipPath -CompressionLevel Optimal
+          if (-not $env:RELEASE_ID) {
+            throw "Missing releaseId output from tauri-action"
+          }
+          $assets = (gh api "repos/$env:GITHUB_REPOSITORY/releases/$env:RELEASE_ID/assets" | ConvertFrom-Json)
+          foreach ($asset in $assets) {
+            if ($asset.name -eq $zipName) {
+              gh api -X DELETE "repos/$env:GITHUB_REPOSITORY/releases/assets/$($asset.id)"
+            }
+          }
+          $uploadUrl = "https://uploads.github.com/repos/$env:GITHUB_REPOSITORY/releases/$env:RELEASE_ID/assets?name=$zipName"
+          curl.exe --fail-with-body -sS -X POST `
+            -H "Authorization: Bearer $env:GH_TOKEN" `
+            -H "Accept: application/vnd.github+json" `
+            -H "Content-Type: application/zip" `
+            --data-binary "@$zipPath" `
+            "$uploadUrl"
+
+  publish-windows-portable:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.portable_only_tag != '' }}
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.portable_only_tag }}
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: pnpm install --frozen-lockfile
+      - name: Build Windows standalone binary
+        run: pnpm tauri build --no-bundle
+      - name: Package and upload Windows portable zip
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PORTABLE_TAG: ${{ inputs.portable_only_tag }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $stageDir = Join-Path $env:RUNNER_TEMP "nte-portable"
+          Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $stageDir
+          New-Item -ItemType Directory -Path $stageDir | Out-Null
+          Copy-Item "target/release/nte-gacha-export.exe" (Join-Path $stageDir "NTE Gacha Export.exe")
+          $zipName = "NTE.Gacha.Export_${version}_x64-portable.zip"
+          $zipPath = Join-Path $env:RUNNER_TEMP $zipName
+          Remove-Item -Force -ErrorAction SilentlyContinue $zipPath
+          Compress-Archive -Path (Join-Path $stageDir "*") -DestinationPath $zipPath -CompressionLevel Optimal
+          gh release upload "$env:PORTABLE_TAG" "$zipPath" --clobber
